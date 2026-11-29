@@ -1686,7 +1686,7 @@
         "Automations that signed in as admin must switch to root with the new password. The ENTERPRISE_BOOTSTRAP_ADMIN_PASSWORD variable is no longer read.",
         "Do not go back to the 0.10.0 image on an upgraded database while the change is pending: it ignores the requirement, and root/root gets full access.",
         "Changing a password, by the user or by an administrator, immediately ends the open sessions of that account. With several server instances, an old session stays valid on the others for up to 30 seconds.",
-        "Every user can change their own password through POST /api/auth/password; today the screen only appears for the mandatory change. The change refuses, with a clear message, passwords longer than 72 bytes or containing control characters, and refused changes are recorded in the audit trail.",
+        "Every user can change their own password through POST /api/auth/password; today the screen only appears for the mandatory change. The change refuses, with a clear message, passwords longer than 72 bytes or containing control characters. The audit trail records attempts with a wrong current password and attempts blocked by the attempt limit.",
         "In production, use AxonBase 1.0.1 or newer."
       ]
     }

@@ -1686,7 +1686,7 @@
         "Automações que entravam com admin precisam passar a usar root com a senha nova. A variável ENTERPRISE_BOOTSTRAP_ADMIN_PASSWORD não é mais lida.",
         "Não volte para a imagem 0.10.0 sobre um banco atualizado com a troca pendente: ela ignora a exigência, e root/root passa a ter acesso completo.",
         "Trocar uma senha, pelo próprio usuário ou por um administrador, encerra na hora as sessões abertas dessa conta. Com várias instâncias do servidor, uma sessão antiga ainda vale por até 30 segundos nas demais.",
-        "Cada usuário pode trocar a própria senha pela rota POST /api/auth/password; a tela aparece hoje só na troca obrigatória. A troca recusa, com mensagem clara, senhas com mais de 72 bytes ou com caracteres de controle, e as trocas recusadas entram na trilha de auditoria.",
+        "Cada usuário pode trocar a própria senha pela rota POST /api/auth/password; a tela aparece hoje só na troca obrigatória. A troca recusa, com mensagem clara, senhas com mais de 72 bytes ou com caracteres de controle. Entram na trilha de auditoria as tentativas com a senha atual errada e as bloqueadas pelo limite de tentativas.",
         "Em produção, use o AxonBase 1.0.1 ou mais novo."
       ]
     }
