@@ -1452,7 +1452,7 @@
     }
   ],
   "changelog_title": "Histórico",
-  "changelog_intro": "Mudanças por versão. A versão atual é a 1.0.1.",
+  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.1, e a do AxonBase Enterprise é a 0.11.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1672,6 +1672,22 @@
         "Mudanças que podem quebrar aplicações: GET /export e axon export exigem administrador do banco; RELATE recusa o caractere |; as condições de leitura valem na leitura por id também para root e para o modo embutido; no motor embutido, LiveBus.Subscription ganhou dois componentes.",
         "Ao atualizar: faça um backup e confira os dados gravados antes, em especial escritas sobre variável, arestas e escritas filtradas por coluna com índice COLUMNAR. A atualização não revê o que já foi gravado. Em cluster, as correções só valem por completo depois que o último nó for trocado.",
         "PERMISSIONS ainda não é uma fronteira de isolamento completa. Veja a página Limitações da 1.0.1."
+      ]
+    },
+    {
+      "version": "Enterprise 0.11.0",
+      "date": "2026-11-28",
+      "changes": [
+        "AxonBase Enterprise (o painel): o administrador passa a ser root, o mesmo nome do usuário principal do AxonBase. A senha inicial é root, e a troca é obrigatória no primeiro acesso. Até a troca, o servidor recusa todas as rotas, menos entrar, renovar a sessão, trocar a senha e sair. A nova senha precisa ter no mínimo 8 caracteres e no máximo 72 bytes.",
+        "Atenção: a atualização muda a conta do administrador e pode trocar a senha dela por uma senha pública. Troque a senha logo depois de atualizar, antes de abrir o painel para a rede, porque até lá quem alcançar o painel pode entrar com root/root, definir a própria senha e ficar com a conta.",
+        "Instalação com admin ativo, de papel ADMIN, e sem root: a migração do banco, que roda sozinha na subida, renomeia admin para root, substitui a senha atual por root, deixa a troca pendente e encerra todas as sessões dessa conta. Histórico e auditoria ficam.",
+        "Havendo um usuário root, nada muda e as contas mantêm as senhas que tinham. Com admin removido, desativado ou rebaixado, também nada muda e nenhuma conta é criada.",
+        "Antes de atualizar: faça um backup do banco do painel (voltar de versão exige restaurá-lo), atualize o agente e o servidor juntos e, se o deploy/.env define ENTERPRISE_IMAGE_TAG, informe 0.11.0.",
+        "Automações que entravam com admin precisam passar a usar root com a senha nova. A variável ENTERPRISE_BOOTSTRAP_ADMIN_PASSWORD não é mais lida.",
+        "Não volte para a imagem 0.10.0 sobre um banco atualizado com a troca pendente: ela ignora a exigência, e root/root passa a ter acesso completo.",
+        "Trocar uma senha, pelo próprio usuário ou por um administrador, encerra na hora as sessões abertas dessa conta. Com várias instâncias do servidor, uma sessão antiga ainda vale por até 30 segundos nas demais.",
+        "Cada usuário pode trocar a própria senha pela rota POST /api/auth/password; a tela aparece hoje só na troca obrigatória. A troca recusa, com mensagem clara, senhas com mais de 72 bytes ou com caracteres de controle. Entram na trilha de auditoria as tentativas com a senha atual errada e as bloqueadas pelo limite de tentativas.",
+        "Em produção, use o AxonBase 1.0.1 ou mais novo."
       ]
     }
   ],

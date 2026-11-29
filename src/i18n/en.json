@@ -1452,7 +1452,7 @@
     }
   ],
   "changelog_title": "Changelog",
-  "changelog_intro": "Changes by version. The current release is 1.0.1.",
+  "changelog_intro": "Changes by version. The current AxonBase release is 1.0.1, and the current AxonBase Enterprise release is 0.11.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1672,6 +1672,22 @@
         "Changes that may break applications: GET /export and axon export require a database administrator; RELATE refuses the | character; read conditions apply to reads by record id for root and embedded mode too; in the embedded engine, LiveBus.Subscription gained two components.",
         "Upgrading: take a backup and check the data written before, especially writes on a variable, edges and writes filtered by a column with a COLUMNAR index. The upgrade does not revisit what was already written. In a cluster, the fixes only fully apply after the last node is replaced.",
         "PERMISSIONS is still not a complete isolation boundary. See the 1.0.1 limitations page."
+      ]
+    },
+    {
+      "version": "Enterprise 0.11.0",
+      "date": "2026-11-28",
+      "changes": [
+        "AxonBase Enterprise (the panel): the administrator is now root, the same name as the main AxonBase user. The initial password is root, and changing it is mandatory on first sign-in. Until it is changed, the server refuses every route except signing in, refreshing the session, changing the password and signing out. The new password needs at least 8 characters and at most 72 bytes.",
+        "Warning: the upgrade changes the administrator account and may replace its password with a public one. Change the password right after upgrading, before exposing the panel to the network, because until then anyone who reaches the panel can sign in with root/root, set their own password and keep the account.",
+        "Installation with an active admin, holding the ADMIN role, and no root: the database migration, which runs on its own at startup, renames admin to root, replaces the current password with root, leaves the change pending and ends all sessions of that account. History and audit records are kept.",
+        "If a root user exists, nothing changes and the accounts keep their passwords. If admin was removed, disabled or demoted, nothing changes either and no account is created.",
+        "Before upgrading: back up the panel database (going back to an earlier version requires restoring it), upgrade the agent and the server together and, if deploy/.env sets ENTERPRISE_IMAGE_TAG, set it to 0.11.0.",
+        "Automations that signed in as admin must switch to root with the new password. The ENTERPRISE_BOOTSTRAP_ADMIN_PASSWORD variable is no longer read.",
+        "Do not go back to the 0.10.0 image on an upgraded database while the change is pending: it ignores the requirement, and root/root gets full access.",
+        "Changing a password, by the user or by an administrator, immediately ends the open sessions of that account. With several server instances, an old session stays valid on the others for up to 30 seconds.",
+        "Every user can change their own password through POST /api/auth/password; today the screen only appears for the mandatory change. The change refuses, with a clear message, passwords longer than 72 bytes or containing control characters. The audit trail records attempts with a wrong current password and attempts blocked by the attempt limit.",
+        "In production, use AxonBase 1.0.1 or newer."
       ]
     }
   ],
