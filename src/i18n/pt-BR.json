@@ -920,7 +920,7 @@
     },
     {
       "name": "Embeddings: texto para vetor com um provedor HTTP",
-      "desc": "DEFINE EMBEDDING nome PROVIDER http URL '...' MODEL '...' DIMENSION n [KEY ENV 'VAR'] [TIMEOUT s] [BATCH n] [DOCUMENT PREFIX '...'] [QUERY PREFIX '...'] [SEND DIMENSION] [AUTH HEADER '...'] descreve um provedor que fala o formato /v1/embeddings (OpenAI, Ollama, llama.cpp, vLLM). Só existe o provedor http; para privacidade, aponte a URL para um modelo seu, por exemplo o Ollama. A chave de API nunca é guardada: KEY ENV guarda só o NOME de uma variável de ambiente lida pelo servidor. O nome default é o usado por vector::embed('texto') (apelido vector::fromstr) quando nenhum outro embedding é indicado. DEFINE FIELD f ON TABLE t TYPE vector<N> EMBEDDING e FROM origem faz o campo se preencher sozinho em CREATE e UPDATE (só recalcula quando o texto de origem muda; um vetor informado na mão é mantido; se o provedor estiver fora do ar a escrita falha e nada é gravado). campo @@ 'texto' num campo assim transforma o texto em vetor com o embedding do próprio campo e devolve os registros mais próximos primeiro (10 por padrão sem ORDER BY e LIMIT), e funciona dentro de uma busca híbrida. REEMBED TABLE t [FIELD f] [DRY RUN] regera os vetores; o DRY RUN só estima linhas, caracteres e tokens. As dimensões do embedding, do campo e do índice HNSW precisam coincidir. Respostas 429 e 5xx são repetidas com espera crescente (Retry-After respeitado). Variáveis do servidor: AXON_EMBEDDING_ALLOWED_HOSTS e AXON_EMBEDDING_CONCURRENCY. Com provedor externo, os textos gravados e buscados saem do seu servidor e são cobrados por token.",
+      "desc": "DEFINE EMBEDDING nome PROVIDER http URL '...' MODEL '...' DIMENSION n [KEY ENV 'VAR'] [TIMEOUT s] [BATCH n] [DOCUMENT PREFIX '...'] [QUERY PREFIX '...'] [SEND DIMENSION] [AUTH HEADER '...'] descreve um provedor que fala o formato /v1/embeddings (OpenAI, Ollama, llama.cpp, vLLM). Só existe o provedor http; para privacidade, aponte a URL para um modelo seu, por exemplo o Ollama. A chave de API nunca é guardada: KEY ENV guarda só o NOME de uma variável de ambiente lida pelo servidor. O nome default é o usado por vector::embed('texto') (apelido vector::fromstr) quando nenhum outro embedding é indicado. DEFINE FIELD f ON TABLE t TYPE vector<N> EMBEDDING e FROM origem faz o campo se preencher sozinho em CREATE e UPDATE (só recalcula quando o texto de origem muda; um vetor informado na mão é mantido; se o provedor estiver fora do ar a escrita falha e nada é gravado). campo @@ 'texto' num campo assim transforma o texto em vetor com o embedding do próprio campo e devolve os registros mais próximos primeiro (10 por padrão sem ORDER BY e LIMIT), e funciona dentro de uma busca híbrida. REEMBED TABLE t [FIELD f] [DRY RUN] regera os vetores; o DRY RUN só estima linhas, caracteres e tokens. As dimensões do embedding, do campo e do índice HNSW precisam coincidir. Respostas 429 e 5xx são repetidas com espera crescente (Retry-After respeitado). Variáveis do servidor: AXON_EMBEDDING_ALLOWED_HOSTS e AXON_EMBEDDING_CONCURRENCY. Com provedor externo, os textos gravados e buscados saem do seu servidor e são cobrados por token. Desde a 1.0.2, KEY ENV recusa nomes iniciados por AXON_, e AXON_EMBEDDING_ALLOWED_ENV, uma lista separada por vírgulas, limita as variáveis que podem ser citadas. Em sessão somente leitura, o texto do vector::embed e do @@ precisa estar escrito na consulta ou numa variável, cada pedido envia no máximo 4 textos diferentes de até 8.000 caracteres, e essas chamadas usam 2 vagas próprias (AXON_EMBEDDING_READ_MAX_CALLS, AXON_EMBEDDING_READ_MAX_CHARS e AXON_EMBEDDING_READ_CONCURRENCY).",
       "example": "DEFINE EMBEDDING default PROVIDER http URL 'https://api.openai.com/v1/embeddings' MODEL 'text-embedding-3-small' DIMENSION 1536 KEY ENV 'OPENAI_API_KEY';\n\nDEFINE TABLE artigo SCHEMAFULL;\nDEFINE FIELD corpo ON TABLE artigo TYPE string;\nDEFINE FIELD emb ON TABLE artigo TYPE vector<1536> EMBEDDING default FROM corpo;\nCREATE INDEX artigo_vetor ON TABLE artigo COLUMNS emb HNSW DIMENSION 1536 DIST cosine;\n\nCREATE artigo:1 CONTENT {titulo: 'Motoristas por perto', corpo: 'Como achar os motoristas num raio de dois quilômetros.'};\nSELECT titulo FROM artigo WHERE emb @@ 'quem está perto de mim de carro' LIMIT 3;\n\nLET $q = vector::embed('rede de amigos');\nREEMBED TABLE artigo DRY RUN;"
     },
     {
@@ -935,7 +935,7 @@
     },
     {
       "name": "Live query",
-      "desc": "LIVE SELECT envia mudanças pela conexão WebSocket. Em tabela com PERMISSIONS, o aviso só é enviado quando a condição de leitura de quem assinou autoriza o registro, e um $parâmetro do filtro vem de quem assinou.",
+      "desc": "LIVE SELECT envia mudanças pela conexão WebSocket. Em tabela com PERMISSIONS, o aviso só é enviado quando a condição de leitura de quem assinou autoriza o registro, e um $parâmetro do filtro vem de quem assinou. Uma sessão somente leitura (papel viewer ou Axon-Role-Cap: viewer) não abre LIVE SELECT nem usa KILL.",
       "example": "LIVE SELECT * FROM person DIFF;"
     }
   ],
@@ -1344,7 +1344,7 @@
   "jdbc_url_code": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev",
   "jdbc_driver_title": "Dependência",
   "jdbc_driver_desc": "Adicione o módulo axonbase-jdbc ao classpath da aplicação.",
-  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.0.1</version>\n</dependency>",
+  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.0.3</version>\n</dependency>",
   "jdbc_datagrip_title": "DataGrip e DBeaver",
   "jdbc_datagrip_desc": "Use a classe com.axonbase.jdbc.AxonDriver e a URL JDBC do AxonBase.",
   "jdbc_examples_title": "Consulta",
@@ -1452,7 +1452,7 @@
     }
   ],
   "changelog_title": "Histórico",
-  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.1, e a do AxonBase Enterprise é a 0.11.0.",
+  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.3, e a do AxonBase Enterprise é a 0.11.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1671,7 +1671,7 @@
         "Índice COLUMNAR: a igualdade, a construção e a redefinição deixam de devolver resultados errados ou incompletos, e nomes acentuados passam a funcionar. Índices criados antes da 0.7.0 e nunca recriados devem ser apagados e criados de novo para voltar a ser usados.",
         "Mudanças que podem quebrar aplicações: GET /export e axon export exigem administrador do banco; RELATE recusa o caractere |; as condições de leitura valem na leitura por id também para root e para o modo embutido; no motor embutido, LiveBus.Subscription ganhou dois componentes.",
         "Ao atualizar: faça um backup e confira os dados gravados antes, em especial escritas sobre variável, arestas e escritas filtradas por coluna com índice COLUMNAR. A atualização não revê o que já foi gravado. Em cluster, as correções só valem por completo depois que o último nó for trocado.",
-        "PERMISSIONS ainda não é uma fronteira de isolamento completa. Veja a página Limitações da 1.0.1."
+        "PERMISSIONS ainda não é uma fronteira de isolamento completa. Veja a página de limitações."
       ]
     },
     {
@@ -1689,6 +1689,29 @@
         "Cada usuário pode trocar a própria senha pela rota POST /api/auth/password; a tela aparece hoje só na troca obrigatória. A troca recusa, com mensagem clara, senhas com mais de 72 bytes ou com caracteres de controle. Entram na trilha de auditoria as tentativas com a senha atual errada e as bloqueadas pelo limite de tentativas.",
         "Em produção, use o AxonBase 1.0.1 ou mais novo."
       ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-30",
+      "changes": [
+        "Versão de segurança. Recomendada para quem está na 1.0.1, em especial onde uma credencial somente de leitura é entregue a usuários, programas ou agentes. O formato gravado em disco não muda.",
+        "Segurança: o KEY ENV do DEFINE EMBEDDING deixava um administrador de um banco de dados receber variáveis de ambiente do servidor, entre elas a senha do usuário raiz. Nomes AXON_ agora são recusados.",
+        "Segurança: o Axon-Role-Cap era ignorado no WebSocket e agora vale para a conexão inteira. Um programa SECURITY DEFINER não tira mais a restrição de somente leitura de quem chama.",
+        "Sessão somente leitura: ler um nome inexistente não cria nada; ligação entre bancos de dados, LIVE SELECT e KILL são recusados; embeddings em consulta têm limites.",
+        "INFO FOR ROOT exige escopo ROOT, e INFO FOR NAMESPACE lista só o que o token alcança.",
+        "Ao atualizar: embeddings com a chave em variável AXON_ param de funcionar, também nas escritas, até a variável ser renomeada. Aplicações em tempo real que entram como viewer precisam de outro papel."
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-30",
+      "changes": [
+        "Cada caso da auditoria por IA pertence ao banco de dados em que foi aberto. Depois de um reinício, a aprovação de um caso podia executar o comando no banco de dados errado.",
+        "Um caso gravado antes sem o banco de dados de origem só pode ser negado. Decida os casos pendentes antes de atualizar.",
+        "A rota /table responde a falta de permissão com 400 e erro em JSON, e não mais com 500.",
+        "O CANCEL repõe o catálogo de uma sessão que passou a só ler no meio de uma transação.",
+        "Validada com o AxonBase Enterprise 0.11.0."
+      ]
     }
   ],
   "sdk_overview_title": "SDKs",
@@ -1697,32 +1720,32 @@
     {
       "name": "Java",
       "desc": "SDK de referência no módulo axonbase-sdk-java.",
-      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.0.1"
+      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.0.3"
     },
     {
       "name": "Node.js",
       "desc": "Cliente TypeScript para Node.js.",
-      "install": "npm install @axonbase/sdk@1.0.1"
+      "install": "npm install @axonbase/sdk@1.0.3"
     },
     {
       "name": "Python",
       "desc": "Cliente assíncrono em Python.",
-      "install": "python -m pip install axonbase-sdk==1.0.1"
+      "install": "python -m pip install axonbase-sdk==1.0.3"
     },
     {
       "name": "Go",
       "desc": "Cliente para Go.",
-      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.0.1"
+      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.0.3"
     },
     {
       "name": ".NET",
       "desc": "Cliente C# para .NET.",
-      "install": "dotnet add package AxonBase.Sdk --version 1.0.1"
+      "install": "dotnet add package AxonBase.Sdk --version 1.0.3"
     },
     {
       "name": "Rust",
       "desc": "Cliente Rust assíncrono.",
-      "install": "cargo add axonbase-sdk@1.0.1"
+      "install": "cargo add axonbase-sdk@1.0.3"
     },
     {
       "name": "PHP",
@@ -1732,7 +1755,7 @@
     {
       "name": "Ruby / Rails",
       "desc": "Cliente Ruby para Rails.",
-      "install": "gem install axonbase-sdk -v 1.0.1"
+      "install": "gem install axonbase-sdk -v 1.0.3"
     }
   ],
   "sdk_java_title": "SDK Java",
@@ -2200,10 +2223,10 @@
   "search_ft_query_desc": "Use o operador @@ para a busca textual: todos os termos precisam aparecer. search::score() devolve a pontuação BM25, para a projeção e o ORDER BY (no WHERE ela ainda vale 0). search::highlight(campo) devolve o texto com as palavras encontradas entre <em> e </em>. Sem ORDER BY, o resultado não vem ordenado por relevância.",
   "search_ft_query_code": "SELECT id, titulo,\n       search::score() AS relevancia,\n       search::highlight(corpo) AS trecho\n  FROM artigos\n WHERE corpo @@ 'aprendizado de máquina'\n ORDER BY relevancia DESC\n LIMIT 20;",
   "search_ft_limits_title": "Limites que vale conhecer",
-  "search_ft_limits_desc": "Na versão 1.0.1, além de consultar o índice, o @@ confere o texto: cada palavra digitada (sem diferenciar maiúsculas) precisa aparecer no campo, inclusive as palavras vazias. Não há remoção de acentos, busca por frase, OR entre termos, tolerância a erros de digitação nem peso por campo. O stemmer corta um sufixo de uma lista curta e ajuda pouco: motorista não acha motoristas, nem o contrário. O índice e a pontuação valem quando o @@ é a condição inteira ou uma parte ligada por AND; com OR, ou sem índice SEARCH pronto, há só comparação de texto e search::score() vale 0. Tabelas particionadas recusam índices SEARCH, e o gateway de shards recusa a busca textual.",
+  "search_ft_limits_desc": "Na versão 1.0.3, além de consultar o índice, o @@ confere o texto: cada palavra digitada (sem diferenciar maiúsculas) precisa aparecer no campo, inclusive as palavras vazias. Não há remoção de acentos, busca por frase, OR entre termos, tolerância a erros de digitação nem peso por campo. O stemmer corta um sufixo de uma lista curta e ajuda pouco: motorista não acha motoristas, nem o contrário. O índice e a pontuação valem quando o @@ é a condição inteira ou uma parte ligada por AND; com OR, ou sem índice SEARCH pronto, há só comparação de texto e search::score() vale 0. Tabelas particionadas recusam índices SEARCH, e o gateway de shards recusa a busca textual.",
   "search_ft_docker_title": "Setup Docker para Busca Textual",
   "search_ft_docker_desc": "Exemplo com Docker Compose: sobe o servidor, entra como root e cria o analisador, o índice e dados de amostra pela rota /sql.",
-  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER meu_analisador LOWERCASE STOPWORDS \"de\", \"a\", \"o\";\n#   CREATE INDEX artigos_corpo ON TABLE artigos COLUMNS corpo SEARCH ANALYZER meu_analisador;\n#   CREATE artigos:1 CONTENT {titulo: \"Intro a ML\", corpo: \"Aprendizado de máquina está transformando indústrias\"};\n#   SELECT titulo, search::score() AS relevancia FROM artigos WHERE corpo @@ \"aprendizado\" ORDER BY relevancia DESC;\n# '",
+  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.3\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER meu_analisador LOWERCASE STOPWORDS \"de\", \"a\", \"o\";\n#   CREATE INDEX artigos_corpo ON TABLE artigos COLUMNS corpo SEARCH ANALYZER meu_analisador;\n#   CREATE artigos:1 CONTENT {titulo: \"Intro a ML\", corpo: \"Aprendizado de máquina está transformando indústrias\"};\n#   SELECT titulo, search::score() AS relevancia FROM artigos WHERE corpo @@ \"aprendizado\" ORDER BY relevancia DESC;\n# '",
   "search_vector_subtitle": "Substitua Qdrant e Pinecone: busca HNSW nativa do vizinho mais próximo com dimensões e funções de distância configuráveis.",
   "search_vector_scenario_title": "Cenário: Embeddings de Produtos com IA",
   "search_vector_scenario_desc": "Um agente de IA construído com LangChain transforma descrições de produtos em vetores de 384 dimensões. Quando um usuário pergunta por itens similares, o agente precisa de busca semântica sobre esses embeddings. O AxonBase atende com um índice HNSW nativo, sem um banco vetorial separado.",
@@ -2217,7 +2240,7 @@
   "search_vector_hybrid_desc": "Com um índice SEARCH no texto e um HNSW no vetor, um WHERE com exatamente as duas condições, content @@ 'termos' AND embedding @@ $q, ativa a busca híbrida: o texto escolhe os candidatos e search::score() soma o BM25 normalizado (0 a 1) à similaridade do cosseno (0 a 1). Ordene por essa pontuação. Com uma terceira condição, a pontuação volta a ser só a do texto.",
   "search_vector_hybrid_code": "CREATE ANALYZER simples LOWERCASE;\nCREATE INDEX knowledge_content ON TABLE knowledge_chunks COLUMNS content SEARCH ANALYZER simples;\n\nLET $q = [0.11, 0.44, 0.76, 0.35];\nSELECT id, content, search::score() AS score\n  FROM knowledge_chunks\n WHERE content @@ 'busca vetorial' AND embedding @@ $q\n ORDER BY score DESC\n LIMIT 5;",
   "search_vector_embeddings_title": "Embeddings gerados pelo banco",
-  "search_vector_embeddings_desc": "Com DEFINE EMBEDDING (provedor http, formato /v1/embeddings), um campo gera o próprio vetor a partir de um texto em CREATE e UPDATE. A chave fica numa variável de ambiente do servidor. campo @@ 'texto' converte a consulta com o mesmo modelo e, sem ORDER BY, devolve os mais próximos (10 se não houver LIMIT). Com outro ORDER BY, o @@ vetorial não seleciona vizinhos. vector::embed() devolve o vetor e REEMBED TABLE o regera (DRY RUN estima o custo). Se o provedor falhar, a escrita falha. Definir embeddings exige administrador, mas REEMBED não exige e ignora PERMISSIONS. Limite os destinos com AXON_EMBEDDING_ALLOWED_HOSTS.",
+  "search_vector_embeddings_desc": "Com DEFINE EMBEDDING (provedor http, formato /v1/embeddings), um campo gera o próprio vetor a partir de um texto em CREATE e UPDATE. A chave fica numa variável de ambiente do servidor. campo @@ 'texto' converte a consulta com o mesmo modelo e, sem ORDER BY, devolve os mais próximos (10 se não houver LIMIT). Com outro ORDER BY, o @@ vetorial não seleciona vizinhos. vector::embed() devolve o vetor e REEMBED TABLE o regera (DRY RUN estima o custo). Se o provedor falhar, a escrita falha. Definir embeddings exige administrador, mas REEMBED não exige e ignora PERMISSIONS. Limite os destinos com AXON_EMBEDDING_ALLOWED_HOSTS. KEY ENV recusa variáveis AXON_, e AXON_EMBEDDING_ALLOWED_ENV limita os nomes aceitos. Uma sessão somente leitura só converte texto fixo ou variável, com limite de quantidade e tamanho.",
   "search_vector_embeddings_code": "DEFINE EMBEDDING default PROVIDER http\n  URL 'https://api.openai.com/v1/embeddings' MODEL 'text-embedding-3-small' DIMENSION 1536\n  KEY ENV 'OPENAI_API_KEY';\n\nDEFINE FIELD emb ON TABLE artigo TYPE vector<1536> EMBEDDING default FROM corpo;\nCREATE INDEX artigo_vetor ON TABLE artigo COLUMNS emb HNSW DIMENSION 1536 DIST cosine;\n\nCREATE artigo:1 CONTENT {titulo: 'Motoristas por perto', corpo: 'Como achar os motoristas num raio de dois quilômetros.'};\nSELECT titulo FROM artigo WHERE emb @@ 'quem está perto de mim de carro' LIMIT 3;\n\nREEMBED TABLE artigo DRY RUN;",
   "search_vector_roadmap_title": "Planejado: pipeline de PDFs do S3 para busca vetorial",
   "search_vector_roadmap_desc": "Este fluxo e uma proposta futura e nao esta disponivel. O codigo S3 atual do AxonBase executa backup e restauracao de snapshots; ele nao descobre objetos para ingestao nem extrai texto de PDFs.",
@@ -2242,7 +2265,7 @@
   "search_vector_roadmap_python": "# PSEUDOCODIGO ILUSTRATIVO: recurso planejado, nao executavel\n# Nenhuma API de PDF do AxonBase e importada ou existe neste exemplo.\ns3 = configured_s3_client(credentials)\nfor object_ref in s3.discover_objects(bucket, suffix='.pdf'):\n    pdf_bytes = s3.download(object_ref)\n    text = extract_pdf_text(pdf_bytes)\n    chunks = deterministic_chunks(text, size=800, overlap=120)\n    embeddings = embedding_provider.embed_documents(chunks)  # LangChain/Agno na aplicacao\n\n    document_id = insert_document(object_ref, text)\n    for position, (chunk, embedding) in enumerate(zip(chunks, embeddings)):\n        insert_chunk_and_embedding(document_id, position, chunk, embedding)\n\ncreate_hnsw_index()\nresults = retrieve_nearest_chunks(query_embedding)",
   "search_vector_docker_title": "Exemplo Docker Compose",
   "search_vector_docker_desc": "Execute o AxonBase com busca vetorial para embeddings de IA.",
-  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Exemplo\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
+  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.3\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Exemplo\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
   "search_geo_subtitle": "Substitua serviços dedicados de geo: indexação espacial nativa e consultas de distância em pontos GeoJSON para busca de localização em tempo real.",
   "search_geo_scenario_title": "Cenário: App de Entrega",
   "search_geo_scenario_desc": "Um aplicativo de entrega de comida precisa encontrar restaurantes em um raio de 5 quilômetros da localização do usuário, ordenados por distância. O AxonBase substitui um serviço geo dedicado como MongoDB Geo ou Elastic Geo por um índice nativo sobre o H3, a grade hexagonal hierárquica da Uber.",
@@ -2268,7 +2291,7 @@
   "search_geo_migration_desc": "Índices GEO no formato geohash são reconstruídos em segundo plano, sem comando, quando a versão nova abre a base ou restaura um backup antigo. Durante a reconstrução o EXPLAIN mostra FULL_SCAN, com resultado correto e mais lento. Em cluster, todos os nós precisam rodar a mesma versão; vindo da 0.10.x ou anterior, atualize com todos parados. Ao voltar para a 0.10.x o índice geohash é refeito; em versões anteriores à 0.10, apague e recrie os índices GEO.",
   "search_geo_docker_title": "Setup Docker para Busca Geoespacial",
   "search_geo_docker_desc": "Exemplo completo de Docker Compose com autenticação, índice GEO em uma tabela de restaurantes e consulta de distância.",
-  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo do JWT}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
+  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.3\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo do JWT}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
   "search_graph_subtitle": "Substitua Neo4j e Dgraph: arestas direcionadas nativas com travessia AxonQL em uma única linha, sem JOINs.",
   "search_graph_scenario_title": "Cenário: Amigos de Amigos em Rede Social",
   "search_graph_scenario_desc": "Uma rede social precisa encontrar amigos de amigos para um motor de recomendação. Em um banco relacional tradicional, isso exige uma consulta com 3 JOINs. O AxonBase substitui um banco de grafo dedicado por arestas de adjacência nativas e uma linguagem de travessia concisa.",
@@ -2281,11 +2304,11 @@
   "search_graph_axonql_title": "AxonBase: AxonQL em 1 Linha",
   "search_graph_axonql_desc": "O AxonQL percorre arestas com setas: ->tipo->tabela segue as arestas que saem, <-tipo<-tabela as que chegam e <-> vale para os dois sentidos. Amigos de amigos cabem em uma linha, sem JOINs. A travessia não remove repetidos nem exclui o ponto de partida ou os amigos diretos. Quando o número de saltos não é fixo, use graph::connected, graph::path e graph::trail, que procuram o menor caminho (padrão: até 10 saltos, no sentido das setas).",
   "search_graph_axonql_code": "-- Rode em um banco vazio: CREATE recusa um registro que já existe\nCREATE person:1 CONTENT {name: \"Alice\"};\nCREATE person:2 CONTENT {name: \"Bob\"};\nCREATE person:3 CONTENT {name: \"Charlie\"};\nCREATE person:4 CONTENT {name: \"Diana\"};\n\nRELATE person:1->knows->person:2;\nRELATE person:2->knows->person:3;\nRELATE person:3->knows->person:4;\n\n-- Amigos de amigos de Alice, em uma linha\nSELECT ->knows->person->knows->person.name AS amigos_de_amigos FROM person:1;\n-- Resultado: {\"amigos_de_amigos\": \"Charlie\"}\n\n-- Alice alcança Diana? (3 saltos)\nRETURN graph::connected(person:1, person:4, \"knows\", 10);\n-- Resultado: true\n\n-- Menor caminho de Alice até Diana\nRETURN graph::path(person:1, person:4, \"knows\", 10);\n-- Resultado: [\"person:1\", \"person:2\", \"person:3\", \"person:4\"]\n\n-- Com 1 salto não chega\nRETURN graph::connected(person:1, person:4, \"knows\", 1);\n-- Resultado: false\n\n-- Contra o sentido das setas\nRETURN graph::connected(person:4, person:1, \"knows\", 10, \"in\");\n-- Resultado: true",
-  "search_graph_limits_title": "Limites na 1.0.1",
+  "search_graph_limits_title": "Limites na 1.0.3",
   "search_graph_limits_desc": "As PERMISSIONS de leitura valem para os campos de um registro ligado e no FETCH, mas a travessia, graph::connected e graph::path ainda mostram ids e ligações de registros negados. Numa tabela de aresta sem PERMISSIONS de escrita, quem grava cria arestas livremente, o que libera a leitura quando uma condição percorre o grafo. Data Rules não restringem RELATE e UNRELATE nem mascaram propriedades de aresta. Um record id guardado em um campo volta como texto: use arestas para o que precisa ser navegado e FETCH sobre a coluna calculada pela travessia. CANCEL SAGA não desfaz UNRELATE nem repõe as arestas removidas por um DELETE. Remover uma partição não apaga arestas. Em tabela dividida por shards, recurso experimental, o gateway recusa RELATE e travessias.",
   "search_graph_docker_title": "Setup Docker para Grafo",
   "search_graph_docker_desc": "Docker Compose com autenticação, que é o padrão: o servidor não sobe com a senha de root ou o segredo padrão. Entre em /signin, envie o token na requisição e rode o exemplo em um banco vazio.",
-  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
+  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.0.3\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
   "nav_search_ft": "Busca Textual",
   "nav_search_vector": "Busca Vetorial",
   "nav_search_geo": "Busca Geo",
@@ -2353,7 +2376,7 @@
   "jdbc_hibernate_title": "Dialeto Hibernate",
   "jdbc_hibernate_desc": "O AxonBaseDialect permite que o Hibernate ORM (versão 6.5+) persista entidades usando o driver JDBC com sql.translate=true. Adicione a dependência hibernate-core (escopo provided) e configure o dialeto, driver e URL. Todas as operações do Hibernate — persist, merge, remove, find, consultas HQL — funcionam de forma transparente. O esquema pode ser gerado automaticamente com hibernate.hbm2ddl.auto=create. O dialeto sobrescreve os mapeamentos de tipo, desabilita sequências e colunas de identidade, e configura time::now() como a função de timestamp atual.",
   "jdbc_hibernate_url": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true",
-  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.0.1</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
+  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.0.3</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
   "jdbc_hibernate_props": "# Configuração Hibernate\nhibernate.connection.driver_class = com.axonbase.jdbc.AxonDriver\nhibernate.connection.url = jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nhibernate.dialect = com.axonbase.jdbc.hibernate.AxonBaseDialect\nhibernate.hbm2ddl.auto = create",
   "jdbc_hibernate_entity": "@Entity\n@Table(name = \"person\")\npublic class Person {\n    @Id\n    public Long id;\n    @Column(name = \"name\")\n    public String name;\n    @Column(name = \"age\")\n    public Integer age;\n}",
   "jdbc_hibernate_crud": "SessionFactory sf = new Configuration()\n    .setProperty(\"hibernate.connection.driver_class\", \"com.axonbase.jdbc.AxonDriver\")\n    .setProperty(\"hibernate.connection.url\",\n        \"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\")\n    .setProperty(\"hibernate.dialect\", \"com.axonbase.jdbc.hibernate.AxonBaseDialect\")\n    .setProperty(\"hibernate.hbm2ddl.auto\", \"create\")\n    .addAnnotatedClass(Person.class)\n    .buildSessionFactory();\n\ntry (Session s = sf.openSession()) {\n    s.beginTransaction();\n    Person p = new Person();\n    p.id = System.nanoTime();\n    p.name = \"Alice\";\n    p.age = 30;\n    s.persist(p);\n    s.getTransaction().commit();\n}\n\n// HQL\nList<Person> results = sf.createSession()\n    .createQuery(\"from Person where age > :min\", Person.class)\n    .setParameter(\"min\", 25)\n    .list();\n\nsf.close();",
@@ -2387,7 +2410,7 @@
   "spring_intro": "O módulo spring-data-axonbase oferece um repositório Spring Data e um template programático para integrar aplicações Spring Boot com o AxonBase. Usa as anotações @AxonTable, @AxonId, @AxonField e @AxonEdge para mapear entidades Java para tabelas e relações de grafo.",
   "spring_dep_title": "Dependência Maven",
   "spring_dep_desc": "Adicione o módulo spring-data-axonbase ao classpath. Ele depende do axonbase-sdk-java e do spring-data-commons.",
-  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.0.1</version>\n</dependency>",
+  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.0.3</version>\n</dependency>",
   "spring_repo_title": "Repository (CRUD)",
   "spring_repo_desc": "SimpleAxonBaseRepository<T, ID> implementa Repository, CrudRepository e PagingAndSortingRepository. Métodos: save, findById, findAll, findAll(Sort), findAll(Pageable), count, deleteById, delete, existsById. Converte registros AxonQL em objetos Java automaticamente.",
   "spring_template_title": "AxonTemplate",
@@ -2416,7 +2439,7 @@
   "dblink_performance_title": "Performance",
   "dblink_performance_desc": "DATABASE LINK uses HTTP POST to the remote server's /sql endpoint. Connections are pooled and reused. The query is sent as-is with the remote namespace and database headers — the remote server executes it natively. Pushdown optimizations (WHERE, LIMIT, ORDER BY, JOIN, GROUP BY) are applied automatically: if all referenced columns belong to the same link, the entire filtered query is sent remotely, minimizing data transfer. For JOINs across different links, results are fetched in parallel and processed locally.",
   "dblink_notes_title": "Limitations",
-  "dblink_notes_desc": "DATABASE LINK aceita SELECT, CREATE, UPDATE, DELETE e RELATE. O nome do link deve ser um identificador válido ou uma string entre aspas. O servidor remoto precisa estar acessível pelo endpoint HTTP /sql. Dentro de uma SAGA, CREATE, UPDATE e DELETE via link exigem record ID explícito para que o orquestrador registre e compense o step. Configure user e password na definição do link para servidores protegidos.",
+  "dblink_notes_desc": "DATABASE LINK aceita SELECT, CREATE, UPDATE, DELETE e RELATE. O nome do link deve ser um identificador válido ou uma string entre aspas. O servidor remoto precisa estar acessível pelo endpoint HTTP /sql. Dentro de uma SAGA, CREATE, UPDATE e DELETE via link exigem record ID explícito para que o orquestrador registre e compense o step. Configure user e password na definição do link para servidores protegidos. Uma sessão somente leitura não consulta por uma ligação.",
   "nav_dblink": "DATABASE LINK",
   "nav_saga": "SAGA distribuída",
   "saga_title": "SAGA distribuída",
@@ -2503,7 +2526,7 @@
     "Funções que leem o armazenamento diretamente, como kv::, e consultas enviadas por DATABASE LINK.",
     "Instruções de esquema, como DROP TABLE, além de RELATE e UNRELATE, não são restringidas pela regra.",
     "Mensagens de erro, como a de índice único, podem revelar que um valor oculto existe.",
-    "Um programa declarado SECURITY DEFINER roda com as regras do dono.",
+    "Um programa declarado SECURITY DEFINER roda com as regras do dono. Quem só lê continua só lendo dentro dele.",
     "As rotas de backup e de gestão, que exigem papel administrativo."
   ],
   "data_rules_diagram_alt": "Diagrama de Data Rules: um usuário com uma regra atribuída envia uma consulta, o motor aplica o predicado como uma cláusula WHERE adicional, e apenas as linhas correspondentes são retornadas com campos sensíveis ocultos.",
@@ -2589,7 +2612,7 @@
   "ai_audit_resolve_desc": "A autorização executa o SQL original uma única vez com bypass de auditoria, evitando um novo caso para a mesma operação.",
   "ai_audit_resolve_code": "SET REASON AUDIT CASE 'a8d4...' 'Limpeza aprovada pela janela de manutenção';\nSET AUDIT CASE 'a8d4...' AUTHORIZED REASON 'Mudança registrada no ticket OPS-218';",
   "ai_audit_cases_title": "Consultar a trilha de auditoria",
-  "ai_audit_cases_desc": "AUDIT_CASES é uma tabela virtual com o SQL original, classificação, responsável, justificativa, resolução e eventos do caso.",
+  "ai_audit_cases_desc": "AUDIT_CASES é uma tabela virtual com o SQL original, classificação, responsável, justificativa, resolução e eventos do caso. Cada caso pertence ao banco de dados em que foi aberto. Uma sessão somente leitura com escopo menor que ROOT não lê esta tabela.",
   "ai_audit_cases_code": "SELECT hash, user, sql, classification, status, reason, resolved_by, resolved_at\nFROM AUDIT_CASES\nORDER BY created_at DESC;",
   "ai_audit_diagram_title": "Fluxo operacional do AI Audit",
   "ai_audit_diagram_policy": "Política AI Audit",
@@ -3088,7 +3111,7 @@
   ],
   "adminapi_ex_info_title": "Informações do servidor",
   "adminapi_ex_info_desc": "A resposta nunca inclui o segredo do JWT, a senha do root nem as chaves do S3. O objeto config está abreviado aqui.",
-  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.0.1\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
+  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.0.3\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
   "adminapi_ex_catalog_title": "Namespaces e tabelas",
   "adminapi_ex_catalog_desc": "index.kind é standard, unique, search, vector, geo ou columnar. schemaMode é SCHEMAFULL ou SCHEMALESS.",
   "adminapi_ex_catalog_code": "curl -s http://127.0.0.1:8000/admin/v1/namespaces -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"app\",\"databases\":[\"main\",\"other\"]}]\n\ncurl -s http://127.0.0.1:8000/admin/v1/databases/app/main/tables -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"person\",\"schemaMode\":\"SCHEMAFULL\",\n#   \"fields\":[{\"name\":\"name\",\"type\":\"string\"}],\n#   \"indexes\":[{\"name\":\"idx_name\",\"columns\":[\"name\"],\"kind\":\"unique\"}]}]",
@@ -3213,10 +3236,10 @@
   "security_rbac_scope": "O escopo tem regra própria: um usuário abaixo de ROOT nunca cria uma identidade de escopo maior que o seu, nem fora do seu namespace ou banco. A tentativa falha com: não é permitido criar identidade de escopo maior que o seu (no idioma do servidor). Um usuário bloqueado pela auditoria por IA não decide o caso de auditoria que o bloqueou.",
   "security_rbac_code": "-- Sessão de um usuário DATABASE cujos papéis são \"editor\" (nenhum reconhecido):\nCREATE person:1 CONTENT {name: \"Ana\"};          -- permitido pelas PERMISSIONS da tabela\nDEFINE USER bob ON DATABASE PASSWORD \"x\";       -- erro: operação exige o papel admin\n\n-- Sessão de um admin DATABASE de app/main:\nDEFINE USER bob ON DATABASE PASSWORD \"x\";       -- permitido\nDEFINE USER eve ON NAMESPACE PASSWORD \"x\";      -- erro: escopo maior que o seu",
   "security_readonly_title": "Viewer é somente leitura",
-  "security_readonly_desc": "Uma sessão cujo papel é explicitamente viewer é somente leitura, e o motor impõe isso: toda escrita e toda instrução de DDL (Data Definition Language) são recusadas, e kv::set e kv::del também. A regra vale em todas as rotas de dados: /sql (SQL, Structured Query Language), /rpc (RPC, Remote Procedure Call), /table, /graphql, /mcp (MCP, Model Context Protocol) e /import. Por HTTP (HyperText Transfer Protocol), uma escrita em /sql responde 400, /import responde 403 e, por RPC, o código de erro é -32002 com a mensagem sessão somente leitura: escrita recusada. As leituras continuam funcionando. A exceção é a identidade sem papel reconhecido (papel NONE): esses tokens legados, por exemplo os que os SDKs obtêm para um escopo DATABASE, se comportam como antes e não viram somente leitura.",
+  "security_readonly_desc": "Uma sessão cujo papel é explicitamente viewer é somente leitura, e o motor impõe isso: toda escrita e toda instrução de DDL (Data Definition Language) são recusadas, e kv::set e kv::del também. A regra vale em todas as rotas de dados: /sql (SQL, Structured Query Language), /rpc (RPC, Remote Procedure Call), /table, /graphql, /mcp (MCP, Model Context Protocol) e /import. Por HTTP (HyperText Transfer Protocol), uma escrita em /sql responde 400, /import responde 403 e, por RPC, o código de erro é -32002 com a mensagem sessão somente leitura: escrita recusada. As leituras continuam funcionando. A exceção é a identidade sem papel reconhecido (papel NONE): esses tokens legados, por exemplo os que os SDKs obtêm para um escopo DATABASE, se comportam como antes e não viram somente leitura. Desde a 1.0.2, uma sessão somente leitura também não cria tabela, banco de dados nem namespace ao ler um nome que não existe, não usa ligação entre bancos de dados, LIVE SELECT nem KILL, e envia ao provedor de embeddings só poucos textos curtos, escritos na consulta ou numa variável. Em qualquer sessão com identidade, INFO FOR ROOT exige escopo ROOT e INFO FOR NAMESPACE lista só os bancos de dados que o token alcança.",
   "security_readonly_code": "# $VIEWER_TOKEN é de um usuário DATABASE (loja/ops) cujo único papel é viewer\ncurl -s -X POST http://127.0.0.1:8000/sql \\\n  -H \"Authorization: Bearer $VIEWER_TOKEN\" -H \"Axon-Ns: loja\" -H \"Axon-Db: ops\" \\\n  -d 'SELECT * FROM itens'\n# 200\n\ncurl -s -X POST http://127.0.0.1:8000/sql \\\n  -H \"Authorization: Bearer $VIEWER_TOKEN\" -H \"Axon-Ns: loja\" -H \"Axon-Db: ops\" \\\n  -d 'DELETE itens:1'\n# 400 (sessão somente leitura); a mesma recusa vale para CREATE, UPDATE e kv::set\n\ncurl -s -X POST http://127.0.0.1:8000/import \\\n  -H \"Authorization: Bearer $VIEWER_TOKEN\" -H \"Axon-Ns: loja\" -H \"Axon-Db: ops\" \\\n  -d 'DELETE itens:1;'\n# 403",
   "security_cap_title": "Cabeçalho Axon-Role-Cap",
-  "security_cap_desc": "O cabeçalho Axon-Role-Cap permite ao chamador rebaixar o papel de uma única requisição. Os valores aceitos são viewer e operator. Ele só rebaixa, nunca eleva: um token que já está no teto ou abaixo dele passa sem mudança, e um token sem papel reconhecido não é afetado. Com viewer, a requisição é somente leitura. Com operator, a requisição funciona como admin sem as instruções que exigem o papel admin: usuários (DEFINE USER e afins), acesso, truststores JKS (Java KeyStore), regras de dados, definições de auditoria por IA, database links e sagas. Qualquer outro valor responde 400 em todas as rotas. O uso típico é um serviço intermediário que guarda um token poderoso, mas quer limitar o que cada chamada pode fazer, por exemplo um backend de relatórios que envia viewer em toda requisição.",
+  "security_cap_desc": "O cabeçalho Axon-Role-Cap permite ao chamador rebaixar o papel de uma única requisição. Os valores aceitos são viewer e operator. Ele só rebaixa, nunca eleva: um token que já está no teto ou abaixo dele passa sem mudança, e um token sem papel reconhecido não é afetado. Com viewer, a requisição é somente leitura. Com operator, a requisição funciona como admin sem as instruções que exigem o papel admin: usuários (DEFINE USER e afins), acesso, truststores JKS (Java KeyStore), regras de dados, definições de auditoria por IA, database links e sagas. Qualquer outro valor responde 400 em todas as rotas. O uso típico é um serviço intermediário que guarda um token poderoso, mas quer limitar o que cada chamada pode fazer, por exemplo um backend de relatórios que envia viewer em toda requisição. Desde a 1.0.2, ele também vale para a conexão WebSocket que o envia no pedido de abertura, e dentro de programas SECURITY DEFINER. Quem faz o pedido escolhe o teto: para dar a um programa acesso somente de leitura, use um token de serviço de escopo DATABASE com o papel viewer.",
   "security_cap_code": "# Token root, requisição limitada a somente leitura\ncurl -s -X POST http://127.0.0.1:8000/sql \\\n  -H \"Authorization: Bearer $ROOT_TOKEN\" -H \"Axon-Ns: loja\" -H \"Axon-Db: ops\" \\\n  -H \"Axon-Role-Cap: viewer\" -d 'DELETE itens:1'\n# 400 (somente leitura); com SELECT a resposta é 200\n\n# teto operator: escrita de dados funciona, definir usuário não\ncurl -s -X POST http://127.0.0.1:8000/sql \\\n  -H \"Authorization: Bearer $ROOT_TOKEN\" -H \"Axon-Ns: loja\" -H \"Axon-Db: ops\" \\\n  -H \"Axon-Role-Cap: operator\" -d 'DEFINE USER x ON DATABASE PASSWORD \"p\"'\n# 400\n\n# valor desconhecido\ncurl -s -X POST http://127.0.0.1:8000/sql \\\n  -H \"Authorization: Bearer $ROOT_TOKEN\" -H \"Axon-Role-Cap: admin\" -d 'SELECT 1'\n# 400",
   "security_use_title": "USE e o escopo do token",
   "security_use_desc": "O USE ns db agora respeita o escopo do token. Antes, um token DATABASE ou NAMESPACE podia trocar de namespace ou de banco com USE dentro de um lote SQL e ler dados fora do seu escopo. Agora o destino é verificado antes da troca, e um destino fora do escopo é recusado com o código de erro -32002. Um token ROOT continua podendo trocar para qualquer lugar.",
@@ -4010,7 +4033,7 @@
             "CREATE recusa um nome que já existe. CREATE OR REPLACE troca o programa e aumenta a versão, que o INFO FOR mostra junto com os parâmetros, o retorno, a docstring e o código-fonte. Um nome não muda de tipo: uma função não pode ser trocada por uma procedure.",
             "Nomes que colidem com a linguagem são reservados, por exemplo count, now, fn, math, string e db. Um erro de sintaxe aparece na criação do programa, não na primeira chamada.",
             "Nomes que começam com sublinhado são privados do package e não podem ser chamados de fora. INFO FOR PACKAGE lista as constantes e funções públicas.",
-            "SECURITY INVOKER (o padrão) roda com a identidade de quem chama. SECURITY DEFINER roda com a identidade do dono, então as Data Rules e as permissões são as do dono. Só um admin cria um programa DEFINER."
+            "SECURITY INVOKER (o padrão) roda com a identidade de quem chama. SECURITY DEFINER roda com a identidade do dono, então as Data Rules e as permissões são as do dono. Só um admin cria um programa DEFINER. Quem chama numa sessão somente leitura continua só lendo dentro de um programa DEFINER."
           ]
         }
       ]
@@ -4713,13 +4736,13 @@
   "backup_chain_title": "Backup em cadeia (formato v2)",
   "backup_chain_desc": "O backup completo e os incrementais formam uma cadeia. No restore, envie o completo seguido dos incrementais, na ordem, no mesmo corpo. O motor valida tudo antes de tocar na base: o primeiro segmento tem de ser completo, e o since de cada incremental tem de ser igual à versão do segmento anterior. Cadeia incompleta, fora de ordem, adulterada ou truncada responde com BACKUP_CHAIN_INVALID, BACKUP_CHECKSUM ou BACKUP_TRUNCATED e a base fica intacta. Restaurar só um incremental é recusado. Pelo AxonBase Enterprise o agente monta a cadeia e confere o sha256 de cada elo antes de enviar. Arquivos v1 ainda são aceitos, mas não escapam as chaves do índice COLUMNAR e perdem essas linhas em silêncio: refaça os backups v1 de tabelas com esse índice.",
   "backup_chain_code": "# completo, depois incrementais a partir da marca d'água devolvida em X-Axon-Backup-Version\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=full\" -H \"Authorization: Bearer $TOKEN\" -D full.h -o full.axbak\nWM=$(grep -i x-axon-backup-version full.h | tr -d '\\r' | awk '{print $2}')\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=incremental&since=$WM\" -H \"Authorization: Bearer $TOKEN\" -o inc1.axbak\n\n# restore: o corpo é a concatenação na ordem\ncat full.axbak inc1.axbak | curl -s -X POST \"http://127.0.0.1:8000/admin/v1/backups/restore?confirm=true&force=true\" -H \"Authorization: Bearer $TOKEN\" -H 'Content-Type: application/octet-stream' --data-binary @-",
-  "nav_limitations": "Limitações da 1.0.1",
-  "notice_text": "Antes de usar a 1.0.1 em produção, leia as limitações de segurança e a lista de recursos experimentais.",
+  "nav_limitations": "Limitações da 1.0.3",
+  "notice_text": "Antes de usar a 1.0.3 em produção, leia as limitações de segurança e a lista de recursos experimentais.",
   "notice_link": "Ver limitações",
-  "limitations_title": "Limitações da 1.0.1",
-  "limitations_intro": "Leia esta página antes de usar a 1.0.1 em produção. Ela reúne as limitações de segurança conhecidas, os recursos experimentais e o que ainda não foi verificado.",
+  "limitations_title": "Limitações da 1.0.3",
+  "limitations_intro": "Leia esta página antes de usar a 1.0.3 em produção. Ela reúne as limitações de segurança conhecidas, os recursos experimentais e o que ainda não foi verificado.",
   "limitations_security_title": "Limitações de segurança conhecidas",
-  "limitations_warning": "A 1.0.1 passa a aplicar a condição de leitura na leitura por id, no FETCH, na leitura de um registro ligado, no JOIN e no LIVE SELECT. Mesmo assim, PERMISSIONS ainda não é uma fronteira de isolamento completa: veja os casos abaixo.",
+  "limitations_warning": "Desde a 1.0.1, a condição de leitura vale na leitura por id, no FETCH, na leitura de um registro ligado, no JOIN e no LIVE SELECT. Mesmo assim, PERMISSIONS ainda não é uma fronteira de isolamento completa: veja os casos abaixo.",
   "limitations_col_issue": "Limitação",
   "limitations_col_action": "O que fazer",
   "limitations_security": [
@@ -4768,16 +4791,12 @@
       "Não dê escrita a quem não pode regravar a tabela inteira."
     ],
     [
-      "Um DATABASE LINK vale para todo o namespace: um usuário de banco consegue consultá-lo com a credencial gravada na ligação.",
+      "Um DATABASE LINK vale para todo o namespace: um usuário de banco de dados que não seja somente leitura consegue consultá-lo com a credencial gravada na ligação.",
       "Use na ligação uma credencial mínima e não a crie em namespace com usuários restritos."
     ],
     [
       "Numa consulta banco.tabela feita por identidade de namespace ou root, valem as PERMISSIONS e as Data Rules do banco da sessão.",
       "Para usuários sujeitos a regras, use identidade com escopo de banco."
-    ],
-    [
-      "Um usuário com papel viewer ainda grava a definição de uma tabela ao consultar uma tabela que não existe.",
-      "Revise o catálogo periodicamente com INFO FOR DATABASE."
     ],
     [
       "Data Rules não são uma fronteira completa de isolamento: a máscara não alcança campos aninhados, WHERE e ORDER BY permitem deduzir o valor, e a estimativa do EXPLAIN conta linhas ocultas.",
@@ -4798,6 +4817,18 @@
     [
       "Sem TLS entre o gateway e os shards, o segredo dos shards trafega em claro.",
       "Use TLS ou uma rede privada."
+    ],
+    [
+      "Casos da auditoria por IA e usuários bloqueados não são replicados no cluster. Achado por leitura do código, sem reprodução.",
+      "Depois de uma troca de líder, confira os casos pendentes e os bloqueios."
+    ],
+    [
+      "Enquanto um nó refaz o catálogo (definição replicada num seguidor, ou CANCEL depois de uma definição), uma consulta pode ignorar as PERMISSIONS de uma tabela. Achado por leitura do código, sem reprodução.",
+      "Não dependa só de PERMISSIONS durante mudanças de esquema em cluster. As Data Rules negam nesse intervalo."
+    ],
+    [
+      "Um programa SECURITY DEFINER troca a identidade na própria sessão de quem chama: numa conexão WebSocket com prazo de consulta, o pedido seguinte pode correr enquanto o programa ainda roda. Achado por leitura do código, sem reprodução.",
+      "Depois de um prazo esgotado, abra outra conexão."
     ]
   ],
   "limitations_experimental_title": "Recursos experimentais",
@@ -4841,12 +4872,12 @@
     "BEGIN SAGA com um nome sem definição é aceito, sem participantes.",
     "O pacote publicado para Spring Data não traz repositórios, template nem anotações.",
     "A escrita de registros novos em um nó ficou cerca de 12% mais lenta com 1 thread e 6% com 8 threads, comparada à 0.10.1.",
-    "Os portões de carga e de resiliência em máquinas dedicadas não foram executados no código desta versão, e a recuperação de desastre nunca foi testada contra um armazenamento S3 real.",
+    "Os portões de shards e de resiliência não foram executados no código desta versão, e a recuperação de desastre nunca foi testada contra um armazenamento S3 real.",
     "Num índice COLUMNAR de tabela com ids de texto, duas linhas podem receber a mesma chave, e uma apaga a entrada da outra: os agregados respondidos pelo índice contam uma linha a menos, e a igualdade pode deixá-la de fora. Recriar o índice não resolve.",
     "Uma consulta em andamento quando um índice COLUMNAR é redefinido ou apagado pode terminar com resultado parcial. Constatado por leitura do código, sem reprodução.",
-    "Na 1.0.1, a leitura por id, o FETCH e a leitura de um registro ligado numa tabela com PERMISSIONS ficaram mais lentos, porque agora avaliam a condição.",
-    "Na 1.0.1, o cluster em máquinas separadas e o custo do LIVE SELECT não foram verificados."
+    "Desde a 1.0.1, a leitura por id, o FETCH e a leitura de um registro ligado numa tabela com PERMISSIONS são mais lentos, porque avaliam a condição.",
+    "O custo do LIVE SELECT não foi medido. Os portões de desempenho do cluster passaram em três máquinas separadas com o código da 1.0.2; a atualização um nó de cada vez foi testada com os três nós numa máquina."
   ],
-  "limitations_full": "A lista completa e os passos de atualização estão nas notas da 1.0.1",
-  "spring_notice": "Atenção: na 1.0.1, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC."
+  "limitations_full": "A lista completa e os passos de atualização estão nas notas da 1.0.3",
+  "spring_notice": "Atenção: na 1.0.3, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC."
 }
