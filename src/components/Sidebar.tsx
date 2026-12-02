@@ -49,6 +49,10 @@ const sections = [
     { to: "/sdk/php", label: "nav_sdk_php" },
     { to: "/sdk/ruby", label: "nav_sdk_ruby" },
   ]},
+  { label: "nav_enterprise", links: [
+    { to: "/data-agent", label: "nav_data_agent" },
+    { to: "/data-agent/dashboards", label: "nav_data_dashboards" },
+  ] },
   { label: "nav_integration", links: [
     { to: "/database-link", label: "nav_dblink" },
     { to: "/saga", label: "nav_saga" },
