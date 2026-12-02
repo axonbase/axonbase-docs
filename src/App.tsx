@@ -25,6 +25,8 @@ import Activity from "./pages/Activity";
 import Performance from "./pages/Performance";
 import AxonPL from "./pages/AxonPL";
 import Scale from "./pages/Scale";
+import DataAgent from "./pages/DataAgent";
+import DataDashboards from "./pages/DataDashboards";
 import OperationAudit from "./pages/OperationAudit";
 import UseCases from "./pages/UseCases";
 import FAQ from "./pages/FAQ";
@@ -91,6 +93,8 @@ export default function App() {
         <Route path="/performance" element={<Performance />} />
         <Route path="/axonpl" element={<AxonPL />} />
         <Route path="/scale" element={<Scale />} />
+        <Route path="/data-agent" element={<DataAgent />} />
+        <Route path="/data-agent/dashboards" element={<DataDashboards />} />
         <Route path="/operation-audit" element={<OperationAudit />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/use-cases" element={<UseCases />} />

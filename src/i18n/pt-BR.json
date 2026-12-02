@@ -4881,5 +4881,242 @@
     "O custo do LIVE SELECT não foi medido. Os portões de desempenho do cluster passaram em três máquinas separadas com o código da 1.0.2; a atualização um nó de cada vez foi testada com os três nós numa máquina."
   ],
   "limitations_full": "A lista completa e os passos de atualização estão nas notas da 1.0.3",
-  "spring_notice": "Atenção: na 1.0.3, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC."
+  "spring_notice": "Atenção: na 1.0.3, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC.",
+  "nav_enterprise": "AxonBase Enterprise",
+  "nav_data_agent": "Data Agent",
+  "nav_data_dashboards": "Dashboards e agendamentos",
+  "dataagent_title": "Data Agent",
+  "dataagent_intro": "O Data Agent, a partir do AxonBase Enterprise 0.13.0, responde em linguagem natural a perguntas sobre os bancos de dados liberados para você. Ele só lê: não altera dados nem executa código.",
+  "dataagent_sections": [
+    {
+      "id": "requisitos",
+      "title": "O que é preciso",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "AxonBase Enterprise 0.13.0.",
+            "AxonBase 1.0.2 ou mais novo no cluster; use a 1.0.3 em produção.",
+            "Agente de cluster 0.12.0 ou mais novo, com credencial capaz de criar tokens de serviço.",
+            "Um provedor de modelo configurado: OpenAI, Anthropic, OpenRouter ou Ollama."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instalacao",
+      "title": "Instalação e atualização",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Faça antes uma cópia de segurança do banco de dados do painel. Nos arquivos da versão 0.13.0, o script abaixo acrescenta as chaves novas do deploy/.env e o segredo interno que faltarem, sem mudar os valores existentes. Quem define ENTERPRISE_IMAGE_TAG informa 0.13.0."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "./run-docker.sh"
+        },
+        {
+          "type": "p",
+          "text": "A pilha ganha o serviço data-agent, um PostgreSQL próprio dele e o contêiner de preparo do bucket no MinIO. O passo a passo manual e a cópia de segurança completa estão em https://github.com/axonbase/axonbase-enterprise/blob/v0.13.0/docs/atualizacao-data-agent.md"
+        }
+      ]
+    },
+    {
+      "id": "configuracao",
+      "title": "Primeiros passos",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "O administrador abre Configurações, cadastra o provedor em Modelos do data agent e escolhe os modelos liberados e o limite de consumo.",
+            "Em Grupos de Acesso, o administrador libera clusters ou bancos de dados a usuários ou grupos.",
+            "No menu Data Agent, crie um agente com Novo agente e escolha, entre os bancos de dados liberados, os que ele pode consultar.",
+            "Converse. Fechar a aba não interrompe a execução, e o botão Parar a cancela."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacidades",
+      "title": "O que o agente faz",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Mostra o esquema e exemplos, escreve e executa consultas AxonQL de leitura.",
+            "Guarda arquivos e memória por agente; os arquivos podem ser enviados, baixados e excluídos pela tela.",
+            "Gera relatórios em Word, Excel e PDF.",
+            "Cria dashboards e agendamentos.",
+            "Opcionalmente, espelha a pasta do agente no MinIO (opção Sincronizar com bucket)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internet",
+      "title": "Acesso à internet",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Começa desligado em cada agente. A busca depende também do SearXNG no ar e da permissão em Configurações:"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "echo \"DATA_AGENT_SEARXNG_URL=http://searxng:8080\" >> deploy/.env\ndocker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile search up -d"
+        }
+      ]
+    },
+    {
+      "id": "seguranca",
+      "title": "Segurança e privacidade",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cada consulta confere a liberação do usuário e usa uma credencial somente de leitura, limitada a um banco de dados, que vive pouco.",
+            "As consultas têm limites de linhas, tamanho e tempo, e são registradas na auditoria.",
+            "Ações como criar um agendamento ou publicar um dashboard pedem a sua aprovação.",
+            "Dados, arquivos e páginas podem conter instruções escritas para enganar o modelo. Ligue a internet só quando precisar.",
+            "Atenção: as mensagens, as instruções do agente e o resultado das ferramentas, inclusive as linhas lidas, são enviados ao provedor do modelo. Se os dados não podem sair da sua rede, use o Ollama local."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Limites padrão",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Variável",
+            "Padrão",
+            "O que limita"
+          ],
+          "rows": [
+            [
+              "DATA_AGENT_MAX_AGENTS_PER_USER",
+              "20",
+              "agentes por usuário"
+            ],
+            [
+              "DATA_AGENT_USER_QUOTA_MIB",
+              "1024",
+              "disco por usuário, em MiB (mebibytes)"
+            ],
+            [
+              "DATA_AGENT_SCHEDULE_MAX_PER_USER",
+              "10",
+              "agendamentos por usuário"
+            ],
+            [
+              "DATA_AGENT_SCHEDULE_TOKEN_BUDGET",
+              "200000",
+              "tokens por execução agendada"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "datadash_title": "Dashboards e agendamentos",
+  "datadash_intro": "Peça ao Data Agent um dashboard na conversa. Ele nasce temporário e, depois da sua aprovação, vai para o menu Dashboards.",
+  "datadash_sections": [
+    {
+      "id": "componentes",
+      "title": "Componentes e dados",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Há indicador, gráficos de linha, área, barra e pizza, tabela, texto e mapa. Os dados vêm de uma consulta AxonQL direta ou de uma base SQLite do próprio dashboard, para dados resumidos."
+        },
+        {
+          "type": "p",
+          "text": "Exemplo de pedido: Crie um dashboard de vendas por região, com subfiltro ao clicar na barra."
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Filtros e subfiltros",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Campos de texto livre, seleção única, seleção múltipla, data e número.",
+            "As opções de um filtro podem depender de outro, como as corridas de um motorista e destino.",
+            "Clicar em uma barra, fatia, ponto, linha de tabela ou elemento do mapa filtra os componentes ligados. Clicar de novo desfaz.",
+            "As escolhas ficam no endereço da página."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "title": "Linha do tempo e projeções",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma barra de tempo percorre anos, meses, dias ou instantes, com arraste, rolagem, setas e reprodução. Em projeções, como a de uma aposentadoria em 60 anos, parâmetros numéricos recalculam o cenário, e o realizado aparece separado do projetado. Projeção não é garantia."
+        }
+      ]
+    },
+    {
+      "id": "mapas",
+      "title": "Mapas e trajetos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "O mapa mostra pontos, linhas, áreas e trajetos. Um trajeto tem tocar, pausar, velocidade e horário atual, por exemplo: escolher destino, motorista e corrida e assistir ao percurso."
+        }
+      ]
+    },
+    {
+      "id": "compartilhar",
+      "title": "Versões e compartilhamento",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cada mudança pedida gera uma versão, e é possível voltar a uma anterior. Alterar um dashboard salvo pede aprovação.",
+            "O dono compartilha com usuários ou grupos. Quem recebe só vê e filtra.",
+            "Atenção: quem recebe vê os dados com o acesso do dono, mesmo sem liberação própria no banco de dados. Cada entrega é registrada.",
+            "Se o dono perder a liberação, o dashboard deixa de mostrar os dados e avisa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agendamentos",
+      "title": "Agendamentos",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "O agente cria o agendamento pela conversa, e ele só vale depois da sua aprovação.",
+            "O menu Schedules lista, pausa, retoma, exclui, roda na hora e mostra o histórico.",
+            "Expressão de cinco campos, com fuso e intervalo mínimo de 15 minutos.",
+            "Sem ninguém para aprovar, a execução agendada recusa ações que pedem aprovação e não usa a internet.",
+            "As bases dos dashboards podem ser atualizadas por agendamento ou pelo botão Atualizar dados."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limitacoes",
+      "title": "Limitações conhecidas",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Os eixos dos gráficos usam o formato inglês de número, mesmo com o painel em português.",
+            "Bases de dashboard com mais de 100.000 linhas falham.",
+            "No AxonBase 1.0.3, a conversão <string> id devolve o texto id; use type::string(id)."
+          ]
+        }
+      ]
+    }
+  ]
 }

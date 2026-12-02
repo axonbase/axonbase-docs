@@ -4881,5 +4881,242 @@
     "The cost of LIVE SELECT was not measured. The cluster performance gates passed on three separate machines with the 1.0.2 code; the rolling upgrade was tested with the three nodes on one machine."
   ],
   "limitations_full": "The full list and the upgrade steps are in the 1.0.3 release notes",
-  "spring_notice": "Warning: in 1.0.3 the published axonbase-spring-data package has no repositories, template or annotations. What this page describes does not work with the Maven Central package. For Java, use the SDK or the JDBC driver."
+  "spring_notice": "Warning: in 1.0.3 the published axonbase-spring-data package has no repositories, template or annotations. What this page describes does not work with the Maven Central package. For Java, use the SDK or the JDBC driver.",
+  "nav_enterprise": "AxonBase Enterprise",
+  "nav_data_agent": "Data Agent",
+  "nav_data_dashboards": "Dashboards and schedules",
+  "dataagent_title": "Data Agent",
+  "dataagent_intro": "The Data Agent, available since AxonBase Enterprise 0.13.0, answers natural language questions about the databases you were granted. It only reads: it never changes data or runs code.",
+  "dataagent_sections": [
+    {
+      "id": "requisitos",
+      "title": "Requirements",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "AxonBase Enterprise 0.13.0.",
+            "AxonBase 1.0.2 or newer on the cluster; use 1.0.3 in production.",
+            "Cluster agent 0.12.0 or newer, with a credential allowed to create service tokens.",
+            "A configured model provider: OpenAI, Anthropic, OpenRouter or Ollama."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instalacao",
+      "title": "Install and upgrade",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Back up the console database first. With the 0.13.0 files, the script below adds the missing deploy/.env keys and the internal secret without changing existing values. If you set ENTERPRISE_IMAGE_TAG, use 0.13.0."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "./run-docker.sh"
+        },
+        {
+          "type": "p",
+          "text": "The stack gains the data-agent service, its own PostgreSQL and the MinIO bucket setup container. Manual steps and the full backup procedure are in (Portuguese) https://github.com/axonbase/axonbase-enterprise/blob/v0.13.0/docs/atualizacao-data-agent.md"
+        }
+      ]
+    },
+    {
+      "id": "configuracao",
+      "title": "First steps",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "The administrator opens Settings, registers the provider under the data agent models and chooses the allowed models and usage limit.",
+            "In Access Groups, the administrator grants clusters or databases to users or groups.",
+            "In the Data Agent menu, create an agent and pick, among your granted databases, the ones it may query.",
+            "Chat. Closing the tab does not stop a run, and the Stop button cancels it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacidades",
+      "title": "What the agent does",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Shows schema and samples, writes and runs read-only AxonQL queries.",
+            "Keeps files and memory per agent; files can be uploaded, downloaded and deleted in the console.",
+            "Builds Word, Excel and PDF reports.",
+            "Creates dashboards and schedules.",
+            "Optionally mirrors the agent folder to MinIO (bucket sync option)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internet",
+      "title": "Internet access",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Off by default on each agent. Search also needs SearXNG running and the permission in Settings:"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "echo \"DATA_AGENT_SEARXNG_URL=http://searxng:8080\" >> deploy/.env\ndocker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile search up -d"
+        }
+      ]
+    },
+    {
+      "id": "seguranca",
+      "title": "Security and privacy",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Every query checks the user's grant and uses a short-lived, read-only credential limited to one database.",
+            "Queries have row, size and time limits, and are recorded in the audit trail.",
+            "Actions such as creating a schedule or publishing a dashboard require your approval.",
+            "Data, files and pages may contain instructions written to mislead the model. Enable internet access only when needed.",
+            "Note: messages, agent instructions and tool results, including the rows read, are sent to the model provider. If data cannot leave your network, use a local Ollama."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Default limits",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Variable",
+            "Default",
+            "Limits"
+          ],
+          "rows": [
+            [
+              "DATA_AGENT_MAX_AGENTS_PER_USER",
+              "20",
+              "agents per user"
+            ],
+            [
+              "DATA_AGENT_USER_QUOTA_MIB",
+              "1024",
+              "disk per user, in MiB (mebibytes)"
+            ],
+            [
+              "DATA_AGENT_SCHEDULE_MAX_PER_USER",
+              "10",
+              "schedules per user"
+            ],
+            [
+              "DATA_AGENT_SCHEDULE_TOKEN_BUDGET",
+              "200000",
+              "tokens per scheduled run"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "datadash_title": "Dashboards and schedules",
+  "datadash_intro": "Ask the Data Agent for a dashboard in the chat. It starts as temporary and, once you approve, moves to the Dashboards menu.",
+  "datadash_sections": [
+    {
+      "id": "componentes",
+      "title": "Components and data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are indicators, line, area, bar and pie charts, tables, text and maps. Data comes from a direct AxonQL query or from the dashboard's own SQLite base, for summarized data."
+        },
+        {
+          "type": "p",
+          "text": "Sample request: Create a sales by region dashboard, filtering when I click a bar."
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "title": "Filters and drill-down",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Free text, single select, multi-select, date and number fields.",
+            "A filter's options can depend on another, such as the rides of a driver and destination.",
+            "Clicking a bar, slice, point, table row or map element filters the linked components. Click again to undo.",
+            "Your choices are kept in the page address."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "title": "Timeline and projections",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A time bar walks through years, months, days or instants, with drag, scroll, arrow keys and playback. In projections, such as 60 years of retirement savings, numeric parameters recompute the scenario, and actual values are shown apart from projected ones. A projection is not a guarantee."
+        }
+      ]
+    },
+    {
+      "id": "mapas",
+      "title": "Maps and routes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Maps show points, lines, areas and routes. A route has play, pause, speed and current time, for example: pick a destination, driver and ride and watch the trip."
+        }
+      ]
+    },
+    {
+      "id": "compartilhar",
+      "title": "Versions and sharing",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Each requested change creates a version, and you can go back. Changing a saved dashboard requires approval.",
+            "The owner shares with users or groups. Recipients can only view and filter.",
+            "Note: recipients see the data with the owner's access, even without their own grant on the database. Each delivery is recorded.",
+            "If the owner loses the grant, the dashboard stops showing data and says so."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agendamentos",
+      "title": "Schedules",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "The agent creates the schedule from the chat, and it only takes effect after your approval.",
+            "The Schedules menu lists, pauses, resumes, deletes, runs now and shows history.",
+            "Five-field expression, with time zone and a minimum interval of 15 minutes.",
+            "With nobody to approve, a scheduled run refuses actions that need approval and does not use the internet.",
+            "Dashboard bases can be refreshed on a schedule or with the refresh button."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limitacoes",
+      "title": "Known limitations",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Chart axes use English number formatting.",
+            "Dashboard datasets above 100,000 rows fail.",
+            "In AxonBase 1.0.3, the <string> id cast returns the text id; use type::string(id)."
+          ]
+        }
+      ]
+    }
+  ]
 }
