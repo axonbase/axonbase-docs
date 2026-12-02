@@ -1452,7 +1452,7 @@
     }
   ],
   "changelog_title": "Histórico",
-  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.3, e a do AxonBase Enterprise é a 0.11.0.",
+  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.3, e a do AxonBase Enterprise é a 0.13.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
