@@ -1452,7 +1452,7 @@
     }
   ],
   "changelog_title": "Histórico",
-  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.3, e a do AxonBase Enterprise é a 0.11.0.",
+  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.0.3, e a do AxonBase Enterprise é a 0.13.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1712,7 +1712,9 @@
         "O CANCEL repõe o catálogo de uma sessão que passou a só ler no meio de uma transação.",
         "Validada com o AxonBase Enterprise 0.11.0."
       ]
-    }
+    },
+    {"version": "Enterprise 0.12.0", "date": "2026-12-01", "changes": ["AxonBase Enterprise (o painel): Grupos de Acesso. A liberação vale para um cluster inteiro ou para um só banco de dados, e o acesso a um banco de dados é somente leitura.", "Atenção: quem não é administrador passa a ver só o que foi liberado. Na atualização, a migração cria o grupo Acesso inicial, então ninguém perde acesso no dia. Ajuste o grupo depois.", "Preferências, histórico do console e consultas salvas passam a ser de cada usuário. Há configurações de provedores de modelos de IA, com chaves cifradas e limite de consumo. O menu Agentes passa a se chamar Agentes de cluster.", "Antes de atualizar: PostgreSQL do painel 15 ou mais novo, cópia de segurança do banco de dados do painel e, se o deploy/.env define ENTERPRISE_IMAGE_TAG, informe 0.12.0. Liberar um só banco de dados exige AxonBase 1.0.2 ou mais novo e o agente de cluster 0.12.0."]},
+    {"version": "Enterprise 0.13.0", "date": "2026-12-02", "changes": ["AxonBase Enterprise: chega o Data Agent, que responde perguntas sobre os dados liberados, sempre em somente leitura, com arquivos e memória por agente e acesso opcional à internet.", "Dashboards criados pelo agente: filtros, subfiltro ao clicar em gráficos e tabelas, projeções com barra de tempo, mapas com trajeto e reprodução, versões e compartilhamento.", "Relatórios em Word, Excel e PDF, sincronização opcional da pasta do agente com o MinIO e menu Schedules para agendamentos. Agendar, publicar e alterar um dashboard salvo pedem aprovação.", "As mensagens da conversa, as instruções do agente e o resultado das ferramentas, inclusive as linhas lidas dos bancos de dados liberados, são enviados ao provedor do modelo configurado.", "Antes de atualizar: faça uma cópia de segurança do banco de dados do painel. A pilha ganha os contêineres data-agent, data-agent-postgres e data-agent-minio-init, chaves novas no deploy/.env e o segredo deploy/secrets/data_agent_token (run-docker.sh e run.sh acrescentam o que falta). Informe 0.13.0 em ENTERPRISE_IMAGE_TAG, se definido.", "Limitações: os eixos dos gráficos usam o formato inglês de número, e bases de dashboard com mais de 100.000 linhas falham."]}
   ],
   "sdk_overview_title": "SDKs",
   "sdk_overview_intro": "Os SDKs usam JSON-RPC sobre WebSocket e negociam a versão 1 do protocolo no handshake hello.",
