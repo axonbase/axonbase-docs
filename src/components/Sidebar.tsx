@@ -90,6 +90,10 @@ export default function Sidebar({ open, onNavigate }: { open: boolean; onNavigat
   return (
     <nav className={`sidebar${open ? " open" : ""}`} aria-label="Documentation navigation">
       <div className="sidebar-logo"><span className="brand-mark">A</span> AxonBase <em>Docs</em></div>
+      <div className="sidebar-section">
+        <div className="sidebar-label">AxonBase Academy</div>
+        <a className="sidebar-link" href="https://academy.axondatabase.com" target="_blank" rel="noreferrer">{t("nav_academy")} ↗</a>
+      </div>
       {sections.map((sec) => (
         <div key={sec.label} className="sidebar-section">
           <div className="sidebar-label">{t(sec.label)}</div>

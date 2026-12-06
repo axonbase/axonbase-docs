@@ -40,3 +40,5 @@ th { background: var(--surface); font-weight: 600; }
 .release-notice { border-color: #f9ab00; background: #fef7e0; color: #3d3000; }
 :root.dark .release-notice, :root.dark .main-content .release-warning { background: #3d3520; color: #fdd663; }
 :root.dark .release-notice a { color: #fdd663; }
+.academy-link { padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+@media (max-width: 760px) { .academy-link { display: none; } }
