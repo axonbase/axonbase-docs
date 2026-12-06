@@ -5216,10 +5216,6 @@
         {
           "type": "p",
           "text": "Cada treinamento tem o próprio certificado, com um endereço de verificação que qualquer pessoa pode abrir."
-        },
-        {
-          "type": "p",
-          "text": "Nesta fase inicial, os certificados são emitidos marcados como amostra."
         }
       ]
     },
@@ -5230,6 +5226,165 @@
         {
           "type": "p",
           "text": "A plataforma funciona em português do Brasil e em inglês. Os vídeos atuais estão em português."
+        }
+      ]
+    }
+  ],
+  "nav_enterprise_about": "O que é o AxonBase Enterprise?",
+  "enterprise_title": "O que é o AxonBase Enterprise?",
+  "enterprise_intro": "Um painel web para operar vários bancos de dados e clusters AxonBase em um só lugar. A versão atual é a 0.13.0.",
+  "enterprise_sections": [
+    {
+      "id": "como-funciona",
+      "title": "Como funciona",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ao lado de cada nó do AxonBase roda um agente de cluster. É o agente que abre a conexão para o painel, então os clusters não precisam expor portas de gestão."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "AxonBase  ->  axonbase-agent  ->  AxonBase Enterprise (api + web)"
+        },
+        {
+          "type": "p",
+          "text": "As imagens do agente, da API, da interface web e do Data Agent são publicadas no Docker Hub."
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "title": "Trabalho com os dados",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Workspace de dados em tela cheia: árvore do esquema, consoles AxonQL, resultados e plano de execução.",
+            "Navegador de dados: navegar, filtrar e editar registros e inspecionar o esquema.",
+            "Mapa para campos geográficos, com busca espacial.",
+            "Grafo de relações entre registros.",
+            "Programas AxonPL: editor, execução, depurador, consultas e perfil.",
+            "Embeddings e analisadores de busca.",
+            "Histórico e consultas salvas por usuário."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observar",
+      "title": "Monitoramento",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Visão geral da saúde de todos os clusters.",
+            "Topologia: líder do Raft, atraso dos seguidores e estado dos agentes.",
+            "Métricas em série temporal por nó.",
+            "Logs ao vivo e busca nos últimos 7 dias.",
+            "Atividade: consultas lentas, o que está em execução, sessões, transações e conflitos.",
+            "Alertas com eventos, regras e canais por e-mail, Slack ou webhook."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proteger",
+      "title": "Proteção dos dados",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Backups"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Backup lógico agendado, com incrementais, retenção e restauração em cadeia.",
+            "Backup físico em nó único com RocksDB, com verificação diária.",
+            "Restauração a um instante (PITR, Point-In-Time Recovery), apenas em nó único; precisa ser ligada no AxonBase."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Segurança e auditoria"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Usuários do banco de dados, tokens de serviço, Data Rules, truststores e certificados perto de vencer.",
+            "AI Audit: revisão de comandos retidos, usuários bloqueados e operações.",
+            "Transações SAGA: execuções, definições e cancelamento com compensação.",
+            "Trilha de auditoria do próprio painel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-agent",
+      "title": "Data Agent",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Responde em linguagem natural a perguntas sobre os dados liberados, sempre em somente leitura."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Arquivos e memória por agente, com acesso opcional à internet.",
+            "Dashboards com filtros, projeções, mapas, versões e compartilhamento.",
+            "Relatórios em Word, Excel e PDF.",
+            "Agendamentos.",
+            "Provedores de modelo: OpenAI, Anthropic, OpenRouter ou Ollama."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "As conversas e as linhas lidas dos bancos de dados liberados são enviadas ao provedor de modelo configurado. Os detalhes estão nas páginas Data Agent e Dashboards e agendamentos."
+        }
+      ]
+    },
+    {
+      "id": "administrar",
+      "title": "Administração",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Vários clusters, com inscrição de agentes por token e configuração remota.",
+            "Usuários e papéis do painel.",
+            "Grupos de Acesso: liberação por cluster ou por banco de dados (o acesso a um só banco de dados é somente leitura).",
+            "Preferências por usuário e configurações de provedores de modelos, com chaves cifradas e limite de consumo.",
+            "Interface em português e inglês."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requisitos",
+      "title": "Requisitos e primeiro acesso",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "AxonBase 1.0.2 ou mais novo para todos os recursos; use a 1.0.5 em produção.",
+            "Docker Compose para subir o painel.",
+            "O primeiro acesso é com o usuário root e a senha root, e a troca é obrigatória. Troque antes de abrir o painel para a rede."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Limites conhecidos",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Restauração a um instante ainda não existe em cluster.",
+            "A verificação diária do backup físico não restaura o backup para testá-lo.",
+            "Um usuário sem liberação ainda vê os itens de menu de cluster; o servidor recusa o acesso.",
+            "Shards, partições por tempo, TTL (Time To Live), camada fria e prioridade por tipo de carga são experimentais no motor."
+          ]
         }
       ]
     }

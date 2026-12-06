@@ -5216,10 +5216,6 @@
         {
           "type": "p",
           "text": "Each training has its own certificate, with a verification address anyone can open."
-        },
-        {
-          "type": "p",
-          "text": "In this early stage, certificates are issued marked as samples."
         }
       ]
     },
@@ -5230,6 +5226,165 @@
         {
           "type": "p",
           "text": "The platform works in Brazilian Portuguese and English. Current videos are in Portuguese."
+        }
+      ]
+    }
+  ],
+  "nav_enterprise_about": "What is AxonBase Enterprise?",
+  "enterprise_title": "What is AxonBase Enterprise?",
+  "enterprise_intro": "A web console to operate several AxonBase databases and clusters in one place. The current version is 0.13.0.",
+  "enterprise_sections": [
+    {
+      "id": "como-funciona",
+      "title": "How it works",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A cluster agent runs next to each AxonBase node. The agent opens the connection to the console, so clusters do not need to expose management ports."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "code": "AxonBase  ->  axonbase-agent  ->  AxonBase Enterprise (api + web)"
+        },
+        {
+          "type": "p",
+          "text": "The images for the agent, API, web interface and Data Agent are published on Docker Hub."
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "title": "Working with data",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Full-screen data workspace: schema tree, AxonQL consoles, results and execution plan.",
+            "Data browser: browse, filter and edit records and inspect the schema.",
+            "Map for geographic fields, with spatial search.",
+            "Graph of relations between records.",
+            "AxonPL programs: editor, execution, debugger, queries and profile.",
+            "Embeddings and search analyzers.",
+            "Per-user history and saved queries."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observar",
+      "title": "Monitoring",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Health overview of all clusters.",
+            "Topology: Raft leader, follower lag and agent status.",
+            "Time-series metrics per node.",
+            "Live logs and search over the last 7 days.",
+            "Activity: slow queries, running statements, sessions, transactions and conflicts.",
+            "Alerts with events, rules and channels by e-mail, Slack or webhook."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proteger",
+      "title": "Data protection",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Backups"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Scheduled logical backup, with incrementals, retention and chain restore.",
+            "Physical backup on a single node with RocksDB, with daily verification.",
+            "Point-In-Time Recovery (PITR), single node only; must be enabled in AxonBase."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Security and audit"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Database users, service tokens, Data Rules, truststores and certificates close to expiry.",
+            "AI Audit: review of held statements, blocked users and operations.",
+            "SAGA transactions: runs, definitions and cancellation with compensation.",
+            "Audit trail of the console itself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-agent",
+      "title": "Data Agent",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Answers questions in natural language about the data you were granted, always read-only."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Files and memory per agent, with optional internet access.",
+            "Dashboards with filters, projections, maps, versions and sharing.",
+            "Reports in Word, Excel and PDF.",
+            "Schedules.",
+            "Model providers: OpenAI, Anthropic, OpenRouter or Ollama."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Conversations and rows read from the granted databases are sent to the configured model provider. See the Data Agent and Dashboards and schedules pages for details."
+        }
+      ]
+    },
+    {
+      "id": "administrar",
+      "title": "Administration",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Multiple clusters, with token-based agent enrollment and remote configuration.",
+            "Console users and roles.",
+            "Access Groups: grants per cluster or per database (single-database access is read-only).",
+            "Per-user preferences and model provider settings, with encrypted keys and usage limits.",
+            "Interface in Portuguese and English."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requisitos",
+      "title": "Requirements and first access",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "AxonBase 1.0.2 or newer for every feature; use 1.0.5 in production.",
+            "Docker Compose to run the console.",
+            "First access is user root with password root, and changing it is mandatory. Change it before exposing the console to the network."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "title": "Known limitations",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Point-In-Time Recovery is not available in clusters yet.",
+            "The daily physical backup verification does not restore the backup to test it.",
+            "A user without grants still sees the cluster menu items; the server denies access.",
+            "Shards, time partitions, TTL (Time To Live), cold tier and workload priority are experimental in the engine."
+          ]
         }
       ]
     }

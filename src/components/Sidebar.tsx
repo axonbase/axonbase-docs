@@ -50,6 +50,7 @@ const sections = [
     { to: "/sdk/ruby", label: "nav_sdk_ruby" },
   ]},
   { label: "nav_enterprise", links: [
+    { to: "/enterprise", label: "nav_enterprise_about" },
     { to: "/data-agent", label: "nav_data_agent" },
     { to: "/data-agent/dashboards", label: "nav_data_dashboards" },
   ] },
