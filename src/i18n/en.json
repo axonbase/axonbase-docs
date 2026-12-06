@@ -5152,5 +5152,86 @@
       ]
     }
   ],
-  "nav_academy": "Courses and certificate"
+  "nav_academy": "What is the Academy",
+  "academy_button": "Open AxonBase Academy",
+  "academy_title": "AxonBase Academy",
+  "academy_intro": "The AxonBase training area: video and text lessons, per-topic tests and a publicly verifiable certificate.",
+  "academy_sections": [
+    {
+      "id": "o-que-e",
+      "title": "What it is",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A web platform to learn AxonBase in the right order, from the first container to advanced queries. Each training is split into topics, and each topic into short lessons."
+        },
+        {
+          "type": "p",
+          "text": "The main commands come with the lessons as text, so you can reproduce them on your computer."
+        }
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "title": "How it works",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Create your account, confirm your e-mail and complete your profile.",
+            "Pick a training and watch the lessons; your progress is saved.",
+            "Take the test at the end of each topic: 10 questions, passing score 8.0.",
+            "After 3 failed attempts there is a 60-minute wait before trying again.",
+            "Finish the required lessons and pass every test to issue the certificate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treinamentos",
+      "title": "Trainings",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The first ones are:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "01. First steps",
+            "02. AxonQL fundamentals",
+            "03. Advanced AxonQL"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The catalogue plans ten trainings, including search, distributed transactions, security, administration, AxonBase Enterprise and clustering. The platform shows the ones already published."
+        }
+      ]
+    },
+    {
+      "id": "certificado",
+      "title": "Certificate",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each training has its own certificate, with a verification address anyone can open."
+        },
+        {
+          "type": "p",
+          "text": "In this early stage, certificates are issued marked as samples."
+        }
+      ]
+    },
+    {
+      "id": "idiomas",
+      "title": "Languages",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The platform works in Brazilian Portuguese and English. Current videos are in Portuguese."
+        }
+      ]
+    }
+  ]
 }

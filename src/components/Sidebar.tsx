@@ -92,7 +92,7 @@ export default function Sidebar({ open, onNavigate }: { open: boolean; onNavigat
       <div className="sidebar-logo"><span className="brand-mark">A</span> AxonBase <em>Docs</em></div>
       <div className="sidebar-section">
         <div className="sidebar-label">AxonBase Academy</div>
-        <a className="sidebar-link" href="https://academy.axondatabase.com" target="_blank" rel="noreferrer">{t("nav_academy")} ↗</a>
+        <NavLink to="/academy" className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`} onClick={onNavigate}>{t("nav_academy")}</NavLink>
       </div>
       {sections.map((sec) => (
         <div key={sec.label} className="sidebar-section">

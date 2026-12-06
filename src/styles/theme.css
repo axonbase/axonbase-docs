@@ -42,3 +42,4 @@ th { background: var(--surface); font-weight: 600; }
 :root.dark .release-notice a { color: #fdd663; }
 .academy-link { padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; }
 @media (max-width: 760px) { .academy-link { display: none; } }
+.main-content a.btn.primary { color: var(--primary-foreground); }
