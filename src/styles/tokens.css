@@ -1,0 +1,19 @@
+/* Tokens de design iguais aos do AxonBase Academy. */
+:root {
+  --background: #ffffff; --foreground: #202124; --surface: #f8f9fa; --surface-2: #f1f3f4;
+  --text-2: #3c4043; --muted-foreground: #5f6368; --border: #dadce0;
+  --primary: #1967d2; --primary-hover: #185abc; --primary-foreground: #ffffff;
+  --nav-selected: #e8f0fe; --success: #1e8e3e; --code: #202124; --sidebar-w: 270px;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --elev-1: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 1px 3px 1px rgb(60 64 67 / 15%);
+  color-scheme: light;
+}
+:root.dark {
+  --background: #202124; --foreground: #e8eaed; --surface: #292a2d; --surface-2: #303134;
+  --text-2: #bdc1c6; --muted-foreground: #9aa0a6; --border: #3c4043;
+  --primary: #8ab4f8; --primary-hover: #aecbfa; --primary-foreground: #202124;
+  --nav-selected: #394457; --success: #81c995; --code: #171717;
+  --elev-1: 0 1px 2px 0 rgb(0 0 0 / 60%), 0 1px 3px 1px rgb(0 0 0 / 30%);
+  color-scheme: dark;
+}
