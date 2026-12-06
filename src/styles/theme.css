@@ -1,0 +1,42 @@
+/* Acabamento no estilo do Academy: console plano, 14 px, bordas finas. */
+body { background: var(--background); color: var(--foreground); font: 14px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+code, pre, .code-tab-content code, .code-tab-btn, .lang-btn, .topbar-meta { font-family: var(--font-mono) !important; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.topbar { background: var(--background); backdrop-filter: none; }
+.topbar-brand { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.brand-mark { border-radius: 4px; background: var(--primary); color: var(--primary-foreground); font: 700 14px/1 var(--font-sans); }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.lang-switcher { background: var(--background); border-radius: 4px; }
+.lang-btn.active { background: var(--nav-selected); color: var(--primary); }
+.theme-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; color: var(--muted-foreground); font: 500 12px/1 var(--font-sans); cursor: pointer; }
+.theme-btn:hover { background: var(--surface-2); color: var(--foreground); }
+.sidebar { background: var(--background); padding-top: 16px; }
+.sidebar-label { font-size: 11px; font-weight: 500; letter-spacing: .05em; color: var(--muted-foreground); }
+.sidebar-link { margin-right: 12px; padding: 6px 12px 6px 22px; border-left: 0; border-radius: 0 999px 999px 0; color: var(--text-2); font-weight: 400; }
+.sidebar-link:hover { background: var(--surface-2); color: var(--foreground); }
+.sidebar-link.active { background: var(--nav-selected); color: var(--primary); font-weight: 500; }
+.main-content { padding-top: 32px; }
+.main-content h1, .hero h1, .use-cases-page .hero h1 { color: var(--foreground); font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
+.main-content h2, .quick-start-copy h2 { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.main-content h3 { font-size: 15px; font-weight: 600; }
+.main-content :not(pre) > code { background: var(--surface-2); color: var(--foreground); }
+.code-tabs { border-color: var(--border) !important; border-radius: 8px; box-shadow: none !important; background: var(--code); }
+.code-tabs-header { background: var(--code) !important; }
+.code-tab-content pre code.hljs { background: transparent; }
+th { background: var(--surface); font-weight: 600; }
+.hero, .home-page .hero, .use-cases-page .hero { display: block; min-height: 0; margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+.hero::after, .hero::before, .home-page .hero::before, .use-cases-page .hero::before, .home-page .features-section::before { display: none; }
+.hero .eyebrow, .home-page .hero .eyebrow, .use-cases-page .hero .eyebrow { width: fit-content; margin-bottom: 8px; padding: 0; border: 0; background: none; color: var(--muted-foreground); font: 500 11px/1.4 var(--font-sans); letter-spacing: .05em; }
+.hero .subtitle, .use-cases-page .hero .subtitle { margin-top: 8px; color: var(--muted-foreground); font-size: 15px; }
+.hero-actions { margin-top: 16px; }
+.btn { border-radius: 4px; font-weight: 500; }
+.btn.primary, .use-cases-cta-actions .btn.primary { border: 0; background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
+.btn.secondary, .home-page .btn.secondary:hover { border: 1px solid var(--border); background: transparent; color: var(--primary); }
+.home-page .btn:hover, .feature-card:hover, .sql-functions-page :is(.function-category-card, .functions-category-card):hover { transform: none; }
+.feature-card:hover { box-shadow: var(--elev-1); }
+.hero .architecture-diagram { height: auto; margin-top: 24px; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+/* Diagramas têm cores próprias, desenhadas para fundo claro. */
+:root.dark :is(.page figure:not(.landing-engine), .page svg[aria-labelledby], .saga-flow-diagram, .storage-lifecycle-diagram, .ai-audit-diagram) { background-color: #f8f9fa; color: #202124; }
+.release-notice { border-color: #f9ab00; background: #fef7e0; color: #3d3000; }
+:root.dark .release-notice, :root.dark .main-content .release-warning { background: #3d3520; color: #fdd663; }
+:root.dark .release-notice a { color: #fdd663; }
