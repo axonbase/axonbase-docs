@@ -61,6 +61,7 @@ import SearchColumnar from "./pages/Search/Columnar";
 import Rust from "./pages/SDK/Rust";
 import Landing from "./pages/Landing";
 import Academy from "./pages/Academy";
+import Enterprise from "./pages/Enterprise";
 import Limitations from "./pages/Limitations";
 
 export default function App() {
@@ -70,6 +71,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/docs" element={<Home />} />
         <Route path="/academy" element={<Academy />} />
+        <Route path="/enterprise" element={<Enterprise />} />
         <Route path="/limitations" element={<Limitations />} />
         <Route path="/getting-started" element={<GettingStarted />} />
         <Route path="/installation" element={<Installation />} />
