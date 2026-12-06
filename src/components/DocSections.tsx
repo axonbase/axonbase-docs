@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import CodeTabs from "./CodeTabs";
@@ -36,7 +36,7 @@ function renderBlock(block: Block, key: number) {
 }
 
 /** Pagina de documentacao montada a partir das chaves `${prefix}_title`, `${prefix}_intro` e `${prefix}_sections`. */
-export default function DocSections({ prefix, className }: { prefix: string; className: string }) {
+export default function DocSections({ prefix, className, actions }: { prefix: string; className: string; actions?: ReactNode }) {
   const { t } = useTranslation();
   const { hash } = useLocation();
   useEffect(() => {
@@ -47,6 +47,7 @@ export default function DocSections({ prefix, className }: { prefix: string; cla
     <div className={`page ${className}`}>
       <h1>{t(`${prefix}_title`)}</h1>
       <p>{t(`${prefix}_intro`)}</p>
+      {actions}
       {sections.map((section) => (
         <section key={section.id} id={section.id}>
           <h2>{section.title}</h2>

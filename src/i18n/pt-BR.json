@@ -5152,5 +5152,86 @@
       ]
     }
   ],
-  "nav_academy": "Cursos e certificado"
+  "nav_academy": "O que é o Academy",
+  "academy_button": "Acessar o AxonBase Academy",
+  "academy_title": "AxonBase Academy",
+  "academy_intro": "A área de treinamento do AxonBase: aulas em vídeo e em texto, testes por tópico e certificado com verificação pública.",
+  "academy_sections": [
+    {
+      "id": "o-que-e",
+      "title": "O que é",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Uma plataforma na web para aprender o AxonBase na ordem certa, do primeiro contêiner às consultas avançadas. Cada treinamento é dividido em tópicos, e cada tópico em aulas curtas."
+        },
+        {
+          "type": "p",
+          "text": "Os principais comandos acompanham as aulas em texto, para você reproduzir no seu computador."
+        }
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "title": "Como funciona",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Crie sua conta, confirme o e-mail e complete o perfil.",
+            "Escolha um treinamento e assista às aulas; o progresso fica salvo.",
+            "Faça o teste ao fim de cada tópico: 10 questões, com nota mínima 8,0.",
+            "Depois de 3 reprovações, há uma espera de 60 minutos antes de tentar de novo.",
+            "Conclua as aulas obrigatórias e passe em todos os testes para emitir o certificado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treinamentos",
+      "title": "Treinamentos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Os primeiros são:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "01. Primeiros passos",
+            "02. AxonQL, fundamentos",
+            "03. AxonQL avançado"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "O catálogo prevê dez treinamentos, que incluem busca, transações distribuídas, segurança, administração, AxonBase Enterprise e cluster. A plataforma mostra os que já estão publicados."
+        }
+      ]
+    },
+    {
+      "id": "certificado",
+      "title": "Certificado",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cada treinamento tem o próprio certificado, com um endereço de verificação que qualquer pessoa pode abrir."
+        },
+        {
+          "type": "p",
+          "text": "Nesta fase inicial, os certificados são emitidos marcados como amostra."
+        }
+      ]
+    },
+    {
+      "id": "idiomas",
+      "title": "Idiomas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A plataforma funciona em português do Brasil e em inglês. Os vídeos atuais estão em português."
+        }
+      ]
+    }
+  ]
 }
