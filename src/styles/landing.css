@@ -68,3 +68,5 @@
   .landing-nav .landing-nav-link:not(.landing-nav-docs) { display: none; }
 }
 @media (max-width: 480px) { .landing-nav { flex-wrap: wrap; height: auto; padding-block: 12px; } .landing-nav > div { width: 100%; justify-content: space-between; } }
+/* O Academy fica visível no topo também em telas pequenas. */
+@media (max-width: 800px) { .landing-nav .landing-nav-link[href*="academy"] { display: inline-flex; } }
