@@ -12,7 +12,7 @@ export default function Layout() {
       <header className="topbar">
         <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span /><span /></button>
         <a className="topbar-brand" href="/docs"><span className="brand-mark">A</span><span>AxonBase</span><em>Docs</em></a>
-        <div className="topbar-meta"><span className="status-dot" />v1.0.5</div>
+        <div className="topbar-meta"><span className="status-dot" />v1.1.0</div>
         <div className="topbar-actions"><a className="academy-link" href="https://academy.axondatabase.com" target="_blank" rel="noreferrer">Academy ↗</a><LanguageSwitcher /><ThemeSwitcher /></div>
       </header>
       <Sidebar open={menuOpen} onNavigate={() => setMenuOpen(false)} />
