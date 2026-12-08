@@ -23,6 +23,7 @@ export default function JDBC() {
       <section>
         <h2>{t("jdbc_datagrip_title")}</h2>
         <p>{t("jdbc_datagrip_desc")}</p>
+        <CodeTabs tabs={[{ label: "Text", code: t("jdbc_datagrip_code"), language: "text" }]} />
       </section>
 
       <section>
