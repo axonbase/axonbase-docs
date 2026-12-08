@@ -1779,7 +1779,7 @@
         "Só o seletor TIMESTAMP: COMMIT e STATEMENT dão erro claro. Tabelas particionadas, LIVE SELECT, EXPLAIN e DATABASE LINK ficam de fora.",
         "Num cluster, líder e seguidores respondem igual. Snapshot, restauração lógica e reaplicação de journal sobem um piso no nó, e o backup lógico não inclui o histórico.",
         "AT e BEFORE deixam de dar erro. Quem usava o erro da 1.0.5 como sinal de que não havia histórico passa a receber o passado, com o recurso ligado.",
-        "O custo de escrita com o Time Travel ligado ainda não foi medido em máquina dedicada. Um banco de dados criado na 1.0.6 abre na 1.1.0, mas voltar para uma versão anterior depois da primeira abertura não foi testado."
+        "Em máquina dedicada do GCP, a vazão de escrita com o Time Travel ligado ficou de 7% a 24% abaixo da desligada. Um banco de dados criado na 1.0.6 abre na 1.1.0, mas voltar para uma versão anterior depois da primeira abertura não foi testado."
       ]
     }
   ],
@@ -4969,7 +4969,7 @@
   ],
   "limitations_other_title": "Outras limitações",
   "limitations_other": [
-    "O Time Travel está desligado por padrão e só guarda histórico a partir de quando é ligado. Ligado, cada escrita custa uma leitura e duas gravações pequenas por registro alterado, e esse custo ainda não foi medido em máquina dedicada.",
+    "O Time Travel está desligado por padrão e só guarda histórico a partir de quando é ligado. Ligado, cada escrita custa uma leitura e duas gravações pequenas por registro alterado, e a vazão de escrita ficou de 7% a 24% abaixo da desligada em máquina dedicada do GCP.",
     "Time Travel: só o seletor TIMESTAMP, sem tabelas particionadas, e a consulta no passado lê a tabela inteira, sem índice. O backup lógico não inclui o histórico.",
     "O GraphQL ignora os campos pedidos, os argumentos e as demais raízes da consulta.",
     "CANCEL SAGA não desfaz a escrita em registro com chave tipada, lista ou objeto: o comando devolve erro e a SAGA fica em COMPENSATING.",
@@ -5506,7 +5506,7 @@
   "sql_time_travel_how_title": "Como funciona e quanto custa",
   "sql_time_travel_how_desc": "Com o recurso ligado, cada escrita grava, no mesmo lote atômico, a imagem anterior de cada registro (ou a marca de que ele não existia), com o carimbo do commit. O estado de um registro no instante T é a imagem anterior da primeira alteração depois de T. Sem alteração depois de T, vale o valor atual.",
   "sql_time_travel_how_rules": [
-    "O custo é uma leitura do valor anterior e duas gravações pequenas por registro alterado, só nos bancos de dados ligados. O custo de escrita ligado ainda não foi medido em máquina dedicada.",
+    "O custo é uma leitura do valor anterior e duas gravações pequenas por registro alterado, só nos bancos de dados ligados. Em máquina dedicada do GCP, a vazão de escrita ligada ficou de 7% a 24% abaixo da desligada, conforme o número de escritores.",
     "O histórico ocupa disco: cada alteração guarda uma cópia do registro anterior durante a retenção. Acompanhe pelas métricas.",
     "O armazenamento em disco (RocksDB) e o em memória (--path memory) guardam o histórico. O armazenamento WAL (Write-Ahead Log) legado não guarda."
   ],

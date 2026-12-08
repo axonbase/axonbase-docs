@@ -1779,7 +1779,7 @@
         "Only the TIMESTAMP selector: COMMIT and STATEMENT give a clear error. Partitioned tables, LIVE SELECT, EXPLAIN and DATABASE LINK are left out.",
         "In a cluster, leader and followers answer the same. Snapshot, logical restore and journal replay raise a floor on the node, and the logical backup does not include the history.",
         "AT and BEFORE stop returning an error. Whoever used the 1.0.5 error as a sign that there was no history now gets the past, with the feature on.",
-        "The write cost with Time Travel on has not been measured on a dedicated machine yet. A database created on 1.0.6 opens on 1.1.0, but going back to an earlier version after the first open was not tested."
+        "On a dedicated GCP machine, write throughput with Time Travel on was 7% to 24% below the off case. A database created on 1.0.6 opens on 1.1.0, but going back to an earlier version after the first open was not tested."
       ]
     }
   ],
@@ -4969,7 +4969,7 @@
   ],
   "limitations_other_title": "Other limitations",
   "limitations_other": [
-    "Time Travel is off by default and only keeps history from the moment it is turned on. While on, each write costs one read and two small writes per changed record, and that cost has not been measured on a dedicated machine yet.",
+    "Time Travel is off by default and only keeps history from the moment it is turned on. While on, each write costs one read and two small writes per changed record, and write throughput was 7% to 24% below the off case on a dedicated GCP machine.",
     "Time Travel: only the TIMESTAMP selector, no partitioned tables, and a query on the past reads the whole table, with no index. The logical backup does not include the history.",
     "GraphQL ignores the requested fields, the arguments and the other query roots.",
     "CANCEL SAGA does not undo a write on a record whose key is a typed value, a list or an object: it returns an error and the saga stays in COMPENSATING.",
@@ -5506,7 +5506,7 @@
   "sql_time_travel_how_title": "How it works and what it costs",
   "sql_time_travel_how_desc": "While on, each write stores, in the same atomic batch, the previous image of each record (or a mark that it did not exist), with the commit stamp. The state of a record at moment T is the previous image of the first change after T. With no change after T, the current value applies.",
   "sql_time_travel_how_rules": [
-    "The cost is one read of the previous value and two small writes per changed record, only in the databases that are on. The write cost with it on has not been measured on a dedicated machine yet.",
+    "The cost is one read of the previous value and two small writes per changed record, only in the databases that are on. On a dedicated GCP machine, write throughput with it on was 7% to 24% below the off case, depending on the number of writers.",
     "History takes disk: each change keeps a copy of the previous record for the retention period. Watch the metrics.",
     "Disk storage (RocksDB) and in-memory storage (--path memory) keep history. The legacy WAL (Write-Ahead Log) storage does not."
   ],
