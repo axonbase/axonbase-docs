@@ -53,15 +53,15 @@
   "search_intro": "AxonBase offers four indexed search modalities: full-text, semantic vectors, geographic coordinates, and graph traversal. Each modality has its own index type and query operator in AxonQL.",
   "search_ft_title": "Full-Text Search with BM25 Ranking",
   "search_ft_desc": "The SEARCH index tokenizes text with a configurable analyzer (lowercase, stopwords, stemming) and indexes terms for BM25 (Best Matching 25) relevance search. The @@ operator activates the index, and search::score() and search::highlight() expose the relevance score and highlighted snippet in the projection.",
-  "search_ft_example": "CREATE ANALYZER en_analyzer LOWERCASE STEMMING STOPWORDS \"the\", \"a\", \"an\", \"of\", \"for\";\nCREATE INDEX article_body_search ON TABLE article COLUMNS body SEARCH ANALYZER en_analyzer;\nCREATE article:1 CONTENT {title: \"BM25 in AxonBase\", body: \"The BM25 algorithm calculates document relevance by term.\"};\nSELECT title, search::score() AS relevance, search::highlight(body) AS snippet FROM article WHERE body @@ \"bm25 relevance\" ORDER BY search::score() DESC;",
+  "search_ft_example": "DEFINE TABLE article SCHEMALESS;\nCREATE ANALYZER en_analyzer LOWERCASE STEMMING STOPWORDS \"the\", \"a\", \"an\", \"of\", \"for\";\nCREATE INDEX article_body_search ON TABLE article COLUMNS body SEARCH ANALYZER en_analyzer;\nCREATE article:1 CONTENT {title: \"BM25 in AxonBase\", body: \"The BM25 algorithm calculates document relevance by term.\"};\nSELECT title, search::score() AS relevance, search::highlight(body) AS snippet FROM article WHERE body @@ \"bm25 relevance\" ORDER BY search::score() DESC;",
   "search_ft_docker": "services:\n  axonbase:\n    image: axonbase\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_PATH: /data\n      AXON_BIND: 0.0.0.0\n      AXON_PORT: 8000\n    volumes: [data:/data]\nvolumes: {data:}",
   "search_vector_title": "Vector Search with HNSW",
   "search_vector_desc": "The HNSW (Hierarchical Navigable Small World) index organizes vectors into a multi-level structure for approximate nearest neighbor (ANN) search. Cosine similarity measures the angle between two vectors; the closer to 1, the greater the semantic similarity. The WHERE field @@ $vector operator activates the vector index when an HNSW index is defined on the field.",
-  "search_vector_example": "CREATE INDEX article_vec ON TABLE article COLUMNS embedding HNSW;\nCREATE article:1 CONTENT {title: \"RAG with AxonBase\", embedding: [0.12, 0.45, 0.78, 0.33]};\nLET $query = [0.11, 0.44, 0.76, 0.35];\nSELECT title, vector::distance::cosine(embedding, $query) AS dist FROM article WHERE embedding @@ $query ORDER BY vector::distance::cosine(embedding, $query) ASC LIMIT 5;",
+  "search_vector_example": "DEFINE TABLE article SCHEMALESS;\nCREATE INDEX article_vec ON TABLE article COLUMNS embedding HNSW DIMENSION 4 DIST cos;\nCREATE article:1 CONTENT {title: \"RAG with AxonBase\", embedding: [0.12, 0.45, 0.78, 0.33]};\nLET $query = [0.11, 0.44, 0.76, 0.35];\nSELECT title, vector::distance::cosine(embedding, $query) AS dist FROM article WHERE embedding @@ $query ORDER BY vector::distance::cosine(embedding, $query) ASC LIMIT 5;",
   "search_vector_docker": "services:\n  axonbase:\n    image: axonbase\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_PATH: /data\n      AXON_BIND: 0.0.0.0\n      AXON_PORT: 8000\n    volumes: [vec_data:/data]\nvolumes: {vec_data:}",
   "search_geo_title": "Geospatial Search with an H3 Index",
   "search_geo_desc": "The GEO index stores GeoJSON points in H3 hexagonal cells for proximity searches. geometry::point(lon, lat) builds a point and geo::distance() calculates the distance in meters between two points using the haversine formula. The index serves radius queries, nearest neighbors and geo::contains(); EXPLAIN shows GEO or GEO_KNN.",
-  "search_geo_example": "CREATE INDEX restaurant_geo ON TABLE restaurant COLUMNS location GEO;\nCREATE restaurant:1 CONTENT {name: \"Taco Mexican\", location: geometry::point(-43.2096, -22.9110)};\nCREATE restaurant:2 CONTENT {name: \"Sushi Carioca\", location: geometry::point(-43.1775, -22.9028)};\nLET $user_pos = geometry::point(-43.1965, -22.9055);\nSELECT name, geo::distance(location, $user_pos) AS distance_meters FROM restaurant WHERE location @@ $user_pos AND geo::distance(location, $user_pos) <= 5000 ORDER BY geo::distance(location, $user_pos) ASC;",
+  "search_geo_example": "DEFINE TABLE restaurant SCHEMALESS;\nCREATE INDEX restaurant_geo ON TABLE restaurant COLUMNS location GEO;\nCREATE restaurant:1 CONTENT {name: \"Taco Mexican\", location: geometry::point(-43.2096, -22.9110)};\nCREATE restaurant:2 CONTENT {name: \"Sushi Carioca\", location: geometry::point(-43.1775, -22.9028)};\nLET $user_pos = geometry::point(-43.1965, -22.9055);\nSELECT name, geo::distance(location, $user_pos) AS distance_meters FROM restaurant WHERE geo::distance(location, $user_pos) <= 5000 ORDER BY geo::distance(location, $user_pos) ASC;",
   "search_geo_docker": "services:\n  axonbase:\n    image: axonbase\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_PATH: /data\n      AXON_BIND: 0.0.0.0\n      AXON_PORT: 8000\n    volumes: [geo_data:/data]\nvolumes: {geo_data:}",
   "search_graph_title": "Graph Search with AxonQL",
   "search_graph_desc": "AxonQL treats graph relations as first-class citizens. RELATE creates a directed edge between two record identifiers. Traversal uses -> (outgoing), <- (incoming), and <-> (both) arrows followed by the edge type and destination table.",
@@ -755,7 +755,7 @@
     {
       "name": "CREATE INDEX",
       "desc": "Creates a UNIQUE, COUNT, SEARCH, GEO, COLUMNAR, or HNSW (vector) index. SEARCH requires a previously defined analyzer.",
-      "example": "CREATE INDEX email ON TABLE person COLUMNS email UNIQUE;\nCREATE INDEX body_search ON TABLE article COLUMNS body SEARCH ANALYZER plain;\nCREATE INDEX point_geo ON TABLE place COLUMNS point GEO;\nCREATE INDEX embedding_hnsw ON TABLE item COLUMNS embedding HNSW DIMENSION 128 DIST euclidean M 16;"
+      "example": "CREATE ANALYZER plain LOWERCASE;\nDEFINE TABLE person SCHEMALESS;\nDEFINE TABLE article SCHEMALESS;\nDEFINE TABLE place SCHEMALESS;\nDEFINE TABLE item SCHEMALESS;\nCREATE INDEX email ON TABLE person COLUMNS email UNIQUE;\nCREATE INDEX body_search ON TABLE article COLUMNS body SEARCH ANALYZER plain;\nCREATE INDEX point_geo ON TABLE place COLUMNS point GEO;\nCREATE INDEX embedding_hnsw ON TABLE item COLUMNS embedding HNSW DIMENSION 128 DIST euclidean M 16;"
     },
     {
       "name": "DROP INDEX",
@@ -770,7 +770,7 @@
     {
       "name": "CREATE ANALYZER",
       "desc": "Configures normalization for a SEARCH index, with optional LOWERCASE, STOPWORDS, and STEMMING.",
-      "example": "CREATE ANALYZER plain LOWERCASE;\nCREATE INDEX body_search ON TABLE article COLUMNS body SEARCH ANALYZER plain;"
+      "example": "DEFINE TABLE article SCHEMALESS;\nCREATE ANALYZER plain LOWERCASE;\nCREATE INDEX body_search ON TABLE article COLUMNS body SEARCH ANALYZER plain;"
     },
     {
       "name": "DROP ANALYZER",
@@ -856,7 +856,7 @@
   "sql_dql_intro": "SELECT reads tables, record identifiers, subqueries, and arrays. The query applies WHERE before ordering and the START/LIMIT window. Create a relationship with RELATE before using the label in a traversal.",
   "sql_dql_planner_title": "Sources and Execution Plan",
   "sql_dql_planner_desc": "EXPLAIN returns strategy, table, indexName when applicable, and examinedRows. The executor chooses UNIQUE_LOOKUP for equality on a field with a UNIQUE index; also recognizes FULLTEXT, GEO, VECTOR, and HYBRID in specific SELECT forms.",
-  "sql_dql_planner_code": "CREATE INDEX email_idx ON TABLE person COLUMNS email UNIQUE;\nEXPLAIN SELECT * FROM person WHERE email = \"ana@example.com\";\nEXPLAIN ANALYZE SELECT * FROM person WHERE email = \"ana@example.com\";",
+  "sql_dql_planner_code": "DEFINE TABLE person SCHEMALESS;\nCREATE INDEX email_idx ON TABLE person COLUMNS email UNIQUE;\nEXPLAIN SELECT * FROM person WHERE email = \"ana@example.com\";\nEXPLAIN ANALYZE SELECT * FROM person WHERE email = \"ana@example.com\";",
   "sql_dql_statements": [
     {
       "name": "Filter and Order",
@@ -916,7 +916,7 @@
     {
       "name": "Vector, hybrid and highlighted search",
       "desc": "WHERE field @@ $vector uses the HNSW index of a vector field together with ORDER BY vector::distance::cosine(field, $vector) LIMIT n, which picks the nearest neighbours. WHERE text_field @@ 'terms' AND vector_field @@ $vector is a hybrid search: BM25 filters and scores the text, and the vector similarity is added to search::score(). search::highlight(field) wraps the whole word that contains the matched stem in <em>. INFO FOR TABLE reports the kind of each index (UNIQUE, SEARCH, HNSW, GEO, COLUMNAR, COUNT) and the HNSW parameters, and INFO FOR DATABASE lists the analyzers.",
-      "example": "CREATE ANALYZER pt LOWERCASE STEMMING STOPWORDS \"de\", \"a\";\nCREATE INDEX artigo_texto ON TABLE artigo COLUMNS corpo SEARCH ANALYZER pt;\nCREATE INDEX artigo_vetor ON TABLE artigo COLUMNS emb HNSW DIMENSION 3 DIST cos;\n\nLET $q = [0.88, 0.12, 0.08];\nSELECT titulo, vector::similarity::cosine(emb, $q) AS similaridade FROM artigo WHERE emb @@ $q ORDER BY vector::distance::cosine(emb, $q) LIMIT 3;\nSELECT titulo, search::score() AS score, search::highlight(corpo) AS trecho FROM artigo WHERE corpo @@ 'motoristas' AND emb @@ $q ORDER BY search::score() DESC;"
+      "example": "DEFINE TABLE artigo SCHEMALESS;\nCREATE ANALYZER pt LOWERCASE STEMMING STOPWORDS \"de\", \"a\";\nCREATE INDEX artigo_texto ON TABLE artigo COLUMNS corpo SEARCH ANALYZER pt;\nCREATE INDEX artigo_vetor ON TABLE artigo COLUMNS emb HNSW DIMENSION 3 DIST cos;\n\nLET $q = [0.88, 0.12, 0.08];\nSELECT titulo, vector::similarity::cosine(emb, $q) AS similaridade FROM artigo WHERE emb @@ $q ORDER BY vector::distance::cosine(emb, $q) LIMIT 3;\nSELECT titulo, search::score() AS score, search::highlight(corpo) AS trecho FROM artigo WHERE corpo @@ 'motoristas' AND emb @@ $q ORDER BY search::score() DESC;"
     },
     {
       "name": "Embeddings: text to vector with an HTTP provider",
@@ -926,7 +926,7 @@
     {
       "name": "Aggregation from a columnar index",
       "desc": "When every column used by an aggregate SELECT (fields, WHERE, GROUP BY, HAVING, ORDER BY) has a COLUMNAR index on the table, the query is answered from the index entries without loading documents; EXPLAIN reports the COLUMNAR_AGG strategy. Using id, a column without a COLUMNAR index, a JOIN, table permissions or Data Rules reads the documents as before. An index that is still being built does not serve queries. Indexes created before 0.7.0 and never recreated do not keep the value in their entries: the query reads the documents until they are removed with DROP INDEX and created again. DROP INDEX name ON TABLE table is accepted and removes the index entries.",
-      "example": "CREATE INDEX venda_regiao ON TABLE venda COLUMNS regiao COLUMNAR;\nCREATE INDEX venda_valor ON TABLE venda COLUMNS valor COLUMNAR;\n\nSELECT regiao, count() AS vendas, sum(valor) AS faturamento FROM venda GROUP BY regiao;\nEXPLAIN SELECT regiao, sum(valor) FROM venda GROUP BY regiao;"
+      "example": "DEFINE TABLE venda SCHEMALESS;\nCREATE INDEX venda_regiao ON TABLE venda COLUMNS regiao COLUMNAR;\nCREATE INDEX venda_valor ON TABLE venda COLUMNS valor COLUMNAR;\n\nSELECT regiao, count() AS vendas, sum(valor) AS faturamento FROM venda GROUP BY regiao;\nEXPLAIN SELECT regiao, sum(valor) FROM venda GROUP BY regiao;"
     },
     {
       "name": "Reverse and Bidirectional Traversal",
@@ -1283,7 +1283,7 @@
   "auth_scopes_code": "CREATE USER app ON DATABASE PASSWORD \"password\" ROLES writer;\nGRANT ACCESS app_login ON DATABASE;",
   "auth_permissions_title": "Permissions",
   "auth_permissions_desc": "PERMISSIONS FOR controls operations per record. The read condition applies to SELECT, reads by record id, FETCH, linked records, JOIN, graph::trail and LIVE SELECT, in every session, including root, embedded mode and a server without authentication. It is still not a complete isolation boundary: see the limitations page.",
-  "auth_permissions_code": "CREATE TABLE person PERMISSIONS FOR SELECT TRUE, FOR CREATE WHERE $token.scope = \"ROOT\", FOR DELETE FALSE;",
+  "auth_permissions_code": "DEFINE TABLE person SCHEMALESS PERMISSIONS FOR select WHERE true FOR create WHERE $token.scope = \"ROOT\" FOR delete WHERE false;",
   "cert_title": "Digital Certificate",
   "cert_intro": "Certificate authentication combines a JKS trust anchor, a user linked to the store, and one of two proof methods: mTLS transport or JSON-RPC challenge.",
   "cert_root_title": "1. ROOT Administrative Limit",
@@ -1335,7 +1335,7 @@
   "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.0.5</version>\n</dependency>",
   "jdbc_datagrip_title": "DataGrip e DBeaver",
   "jdbc_datagrip_desc": "In DataGrip and DBeaver the driver needs the jar with all dependencies, axonbase-jdbc-1.0.5-all.jar. The axonbase-jdbc-1.0.5.jar without the -all does not include the SDK and fails with \"Driver class com.axonbase.sdk.AxonSdkException not found\". Register the jar, the com.axonbase.jdbc.AxonDriver class and the URL below.",
-  "jdbc_datagrip_code": "# 1. Download the jar with all dependencies (the -all one)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.0.5/axonbase-jdbc-1.0.5-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, then:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=the password set in AXON_ROOT_PASSWORD\n\n# 4. To test, use RETURN 1; (AxonQL does not accept SELECT without FROM)",
+  "jdbc_datagrip_code": "# 1. Download the jar with all dependencies (the -all one)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.0.5/axonbase-jdbc-1.0.5-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, then:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=the password set in AXON_ROOT_PASSWORD\n\n# 4. Up to 1.0.5, AxonQL does not accept SELECT without FROM.\n#    To test, use RETURN 1; and in DataGrip > Options set the\n#    keep-alive query to RETURN 1 (the default SELECT 'keep alive' fails)",
   "jdbc_examples_title": "Query",
   "jdbc_examples_desc": "The API follows java.sql.Connection and Statement interfaces.",
   "jdbc_example_java": "Class.forName(\"com.axonbase.jdbc.AxonDriver\");\ntry (Connection c = DriverManager.getConnection(\"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev\", \"root\", \"root\"); Statement s = c.createStatement(); ResultSet rs = s.executeQuery(\"SELECT * FROM person\")) {\n  while (rs.next()) System.out.println(rs.getString(\"name\"));\n}",
@@ -2252,7 +2252,7 @@
   "search_ft_bm25_desc": "BM25 (Best Matching 25) is the industry-standard ranking function used by Elasticsearch and Lucene. It scores documents by term frequency, inverse document frequency and field-length normalization (shorter fields weigh more). AxonBase implements BM25 natively, with fixed k1 = 1.2 and b = 0.75.",
   "search_ft_index_title": "Creating a Full-Text Index",
   "search_ft_index_desc": "Create an analyzer with the LOWERCASE, STEMMING and STOPWORDS options (you supply the word list), then a SEARCH index. Text is split into runs of letters, digits and _. Create one index per searched field. The index is stored in the database, updated on every write and, for tables above 10,000 rows (AXON_INDEX_INLINE_ROWS default), built in the background. Changing an analyzer does not reindex existing data: run CREATE INDEX again. With authentication on, defining analyzers requires a database administrator.",
-  "search_ft_index_code": "CREATE ANALYZER my_analyzer LOWERCASE STOPWORDS \"the\", \"a\", \"an\", \"of\";\n\nCREATE INDEX articles_title ON TABLE articles COLUMNS title SEARCH ANALYZER my_analyzer;\nCREATE INDEX articles_body ON TABLE articles COLUMNS body SEARCH ANALYZER my_analyzer;",
+  "search_ft_index_code": "DEFINE TABLE articles SCHEMALESS;\nCREATE ANALYZER my_analyzer LOWERCASE STOPWORDS \"the\", \"a\", \"an\", \"of\";\n\nCREATE INDEX articles_title ON TABLE articles COLUMNS title SEARCH ANALYZER my_analyzer;\nCREATE INDEX articles_body ON TABLE articles COLUMNS body SEARCH ANALYZER my_analyzer;",
   "search_ft_query_title": "Querying with BM25",
   "search_ft_query_desc": "Use the @@ operator for text search: every term must match. search::score() returns the BM25 score for the projection and ORDER BY (inside WHERE it is still 0). search::highlight(field) returns the text with matched words wrapped in <em> and </em>. Without ORDER BY, results are not sorted by relevance.",
   "search_ft_query_code": "SELECT id, title,\n       search::score() AS relevance,\n       search::highlight(body) AS snippet\n  FROM articles\n WHERE body @@ 'machine learning'\n ORDER BY relevance DESC\n LIMIT 20;",
@@ -2272,7 +2272,7 @@
   "search_vector_query_code": "LET $q = [0.11, 0.44, 0.76, 0.35];\n\nSELECT id, content, vector::distance::cosine(embedding, $q) AS distance\n  FROM knowledge_chunks\n ORDER BY vector::distance::cosine(embedding, $q) ASC\n LIMIT 5;",
   "search_vector_hybrid_title": "Hybrid Search: Text + Vector",
   "search_vector_hybrid_desc": "With a SEARCH index on the text and an HNSW index on the vector, a WHERE with exactly these two conditions, content @@ 'terms' AND embedding @@ $q, runs a hybrid search: text picks the candidates and search::score() adds normalized BM25 (0 to 1) to cosine similarity (0 to 1). Order by that score. With a third condition, the score is text only again.",
-  "search_vector_hybrid_code": "CREATE ANALYZER plain LOWERCASE;\nCREATE INDEX knowledge_content ON TABLE knowledge_chunks COLUMNS content SEARCH ANALYZER plain;\n\nLET $q = [0.11, 0.44, 0.76, 0.35];\nSELECT id, content, search::score() AS score\n  FROM knowledge_chunks\n WHERE content @@ 'vector search' AND embedding @@ $q\n ORDER BY score DESC\n LIMIT 5;",
+  "search_vector_hybrid_code": "DEFINE TABLE knowledge_chunks SCHEMALESS;\nCREATE ANALYZER plain LOWERCASE;\nCREATE INDEX knowledge_content ON TABLE knowledge_chunks COLUMNS content SEARCH ANALYZER plain;\n\nLET $q = [0.11, 0.44, 0.76, 0.35];\nSELECT id, content, search::score() AS score\n  FROM knowledge_chunks\n WHERE content @@ 'vector search' AND embedding @@ $q\n ORDER BY score DESC\n LIMIT 5;",
   "search_vector_embeddings_title": "Database-generated embeddings",
   "search_vector_embeddings_desc": "With DEFINE EMBEDDING (http provider, /v1/embeddings format), a field builds its own vector from a text on CREATE and UPDATE. The key stays in a server environment variable. field @@ 'text' embeds the query with the same model and, without ORDER BY, returns the nearest rows (10 if there is no LIMIT). With a different ORDER BY, the vector @@ does not select neighbors. vector::embed() returns the vector and REEMBED TABLE regenerates it (DRY RUN estimates cost). If the provider fails, the write fails. Defining embeddings requires an administrator, but REEMBED does not and ignores PERMISSIONS. Restrict destinations with AXON_EMBEDDING_ALLOWED_HOSTS. KEY ENV refuses AXON_ variables, and AXON_EMBEDDING_ALLOWED_ENV limits the accepted names. A read-only session embeds only fixed text or variables, with limits on count and size.",
   "search_vector_embeddings_code": "DEFINE EMBEDDING default PROVIDER http\n  URL 'https://api.openai.com/v1/embeddings' MODEL 'text-embedding-3-small' DIMENSION 1536\n  KEY ENV 'OPENAI_API_KEY';\n\nDEFINE FIELD emb ON TABLE article TYPE vector<1536> EMBEDDING default FROM body;\nCREATE INDEX article_vector ON TABLE article COLUMNS emb HNSW DIMENSION 1536 DIST cosine;\n\nCREATE article:1 CONTENT {title: 'Drivers nearby', body: 'How to find the drivers within two kilometers.'};\nSELECT title FROM article WHERE emb @@ 'who is close to me with a car' LIMIT 3;\n\nREEMBED TABLE article DRY RUN;",
@@ -2305,7 +2305,7 @@
   "search_geo_scenario_desc": "A food delivery app needs to find restaurants within a 5 km radius of the user's location, ordered by distance. AxonBase replaces a dedicated geo service like MongoDB Geo or Elastic Geo with a native index on H3, Uber's hierarchical hexagonal grid.",
   "search_geo_index_title": "Creating a GEO Index",
   "search_geo_index_desc": "Define a GEO index on a GeoJSON point field, with coordinates in longitude, latitude order. The index uses H3 hexagonal cells (resolution 10, edges of about 75 meters) and applies to the first declared column. On tables that already hold a lot of data it is built in the background; INFO FOR TABLE shows the progress and, until it finishes, queries scan the table.",
-  "search_geo_index_code": "CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n-- geometry::point(longitude, latitude)\nCREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};",
+  "search_geo_index_code": "DEFINE TABLE restaurant SCHEMALESS;\nCREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n-- geometry::point(longitude, latitude)\nCREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};",
   "search_geo_query_title": "Geographic queries that use the index",
   "search_geo_query_desc": "geo::distance() takes two GeoJSON points and returns the distance in meters. The index serves three forms: radius (geo::distance(field, point) with < or <=), nearest neighbors (ascending ORDER BY on the distance, with LIMIT) and geo::contains(polygon, field). The field is the first argument of geo::distance and the second of geo::contains, and the point, radius and polygon cannot depend on the row. Radius and polygon also work as one part of an AND. EXPLAIN shows GEO or GEO_KNN, and the whole WHERE is evaluated again on each document.",
   "search_geo_query_code": "LET $user_location = geometry::point(-46.6560, -23.5610);\n\n-- 5 km radius (EXPLAIN: GEO)\nSELECT name, geo::distance(location, $user_location) AS distance\nFROM restaurant\nWHERE geo::distance(location, $user_location) < 5000\nORDER BY distance;\n\n-- The 20 nearest (EXPLAIN: GEO_KNN)\nSELECT name, geo::distance(location, $user_location) AS distance\nFROM restaurant\nORDER BY distance\nLIMIT 20;\n\n-- Points inside a polygon (EXPLAIN: GEO)\nLET $area = geometry::polygon([[[-46.67,-23.57],[-46.62,-23.57],[-46.62,-23.54],[-46.67,-23.54],[-46.67,-23.57]]]);\nSELECT name FROM restaurant WHERE geo::contains($area, location);",
@@ -2350,11 +2350,11 @@
   "nav_search_columnar": "Columnar Index",
   "search_ft_diagram_alt": "Diagrama de busca textual BM25",
   "search_geo_diagram_alt": "Diagrama de busca geoespacial",
-  "search_overview_ft_code": "CREATE ANALYZER my_analyzer LOWERCASE STEMMING STOPWORDS \"the\";\nCREATE INDEX body_idx ON TABLE article COLUMNS body SEARCH ANALYZER my_analyzer;",
-  "search_overview_vector_code": "CREATE INDEX article_vec ON TABLE article COLUMNS embedding HNSW DIMENSION 384 DIST cos;",
-  "search_overview_geo_code": "CREATE INDEX restaurant_loc ON TABLE restaurant COLUMNS location GEO;",
+  "search_overview_ft_code": "DEFINE TABLE article SCHEMALESS;\nCREATE ANALYZER my_analyzer LOWERCASE STEMMING STOPWORDS \"the\";\nCREATE INDEX body_idx ON TABLE article COLUMNS body SEARCH ANALYZER my_analyzer;",
+  "search_overview_vector_code": "DEFINE TABLE article SCHEMALESS;\nCREATE INDEX article_vec ON TABLE article COLUMNS embedding HNSW DIMENSION 384 DIST cos;",
+  "search_overview_geo_code": "DEFINE TABLE restaurant SCHEMALESS;\nCREATE INDEX restaurant_loc ON TABLE restaurant COLUMNS location GEO;",
   "search_overview_graph_code": "SELECT ->friend->friend AS friends FROM user:1 FETCH friends;",
-  "search_overview_columnar_code": "CREATE INDEX age_idx ON TABLE users COLUMNS age COLUMNAR;\nSELECT count(), sum(age), avg(age) FROM users;",
+  "search_overview_columnar_code": "DEFINE TABLE users SCHEMALESS;\nCREATE INDEX age_idx ON TABLE users COLUMNS age COLUMNAR;\nSELECT count(), sum(age), avg(age) FROM users;",
   "search_columnar_title": "Columnar Index",
   "search_columnar_subtitle": "The columnar index answers aggregations (count, sum, avg, min, max, with GROUP BY) from its own entries when every column of the query has a COLUMNAR index; EXPLAIN shows COLUMNAR_AGG. It also serves equality (column = value), in which case EXPLAIN shows COLUMNAR and the matching documents are read.",
   "search_columnar_what_title": "What It Is",
@@ -2370,7 +2370,7 @@
   ],
   "search_columnar_create_title": "Creating a Columnar Index",
   "search_columnar_create_desc": "Use CREATE INDEX with the COLUMNAR keyword. The index accepts one or more columns. On large tables it is built in the background and only serves queries once it is ready. Indexes created before 0.7.0 and never recreated must be removed and created again to be used. Partitioned tables accept a COLUMNAR index, local to each partition.",
-  "search_columnar_create_code": "CREATE INDEX age_idx ON TABLE users COLUMNS age COLUMNAR;\nCREATE INDEX city_idx ON TABLE users COLUMNS city COLUMNAR;",
+  "search_columnar_create_code": "DEFINE TABLE users SCHEMALESS;\nCREATE INDEX age_idx ON TABLE users COLUMNS age COLUMNAR;\nCREATE INDEX city_idx ON TABLE users COLUMNS city COLUMNAR;",
   "search_columnar_agg_title": "Direct Aggregation",
   "search_columnar_agg_desc": "The query is answered from the index alone when every column in the fields, WHERE, GROUP BY, HAVING and ORDER BY has a COLUMNAR index. Using id or *, JOIN, FETCH, AT, table read permissions or Data Rules makes the engine read the documents. An equality filter on an indexed column takes the COLUMNAR path, which also reads documents. In ORDER BY and HAVING, an aggregate alias counts as a column without an index.",
   "search_columnar_agg_code": "SELECT count(), sum(age), avg(age) AS media, min(age), max(age) FROM users;",
@@ -3767,7 +3767,7 @@
       "WHERE uses MATCH over a field with a search index."
     ]
   ],
-  "perf_select_code": "CREATE INDEX email_idx ON TABLE person COLUMNS email UNIQUE;\n\nSELECT * FROM person WHERE email = \"ana@example.com\";            -- UNIQUE index\nSELECT * FROM person WHERE email = \"ana@example.com\" AND age > 18; -- not a single equality: no UNIQUE shortcut",
+  "perf_select_code": "DEFINE TABLE person SCHEMALESS;\nCREATE INDEX email_idx ON TABLE person COLUMNS email UNIQUE;\n\nSELECT * FROM person WHERE email = \"ana@example.com\";            -- UNIQUE index\nSELECT * FROM person WHERE email = \"ana@example.com\" AND age > 18; -- not a single equality: no UNIQUE shortcut",
   "perf_limit_title": "SELECT ... LIMIT reads in a stream",
   "perf_limit_desc": "When no index source applies, a SELECT with LIMIT reads the table in key order through an iterator and stops as soon as START + LIMIT documents pass WHERE, Data Rules and permissions. The query then costs about the size of the window, not the size of the table. RocksDB serves the iterator without holding the backend lock, so a long scan does not block writers. It applies only when all of these hold: FROM is a plain table, there is a LIMIT, and the statement has no ORDER BY, no JOIN, no GROUP BY, no aggregate function and no MATCH. Otherwise the whole table is read.",
   "perf_limit_code": "SELECT * FROM event LIMIT 10;                      -- streams, stops after 10 rows\nSELECT * FROM event WHERE level = \"error\" LIMIT 10; -- streams, stops after 10 matches\nSELECT * FROM event ORDER BY ts LIMIT 10;          -- ORDER BY: reads the whole table\nSELECT count() FROM event LIMIT 10;                -- aggregate: reads the whole table",
