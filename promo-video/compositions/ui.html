@@ -1,0 +1,267 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", system-ui, sans-serif; color: #202124; }
+    .abs { position: absolute; }
+    .title { position: absolute; left: 192px; top: 150px; font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+    .sub { position: absolute; left: 192px; top: 276px; width: 640px; font-size: 40px; line-height: 1.22; font-weight: 500; color: #3c4043; letter-spacing: -0.01em; }
+    .code { position: absolute; left: 192px; width: 700px; background: #202124; border-radius: 22px; box-shadow: 0 30px 64px rgba(32, 33, 36, 0.24); overflow: hidden; }
+    .code .bar { height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 26px; font-size: 26px; font-weight: 600; color: #9aa0a6; letter-spacing: -0.01em; }
+    .code .bar i { width: 14px; height: 14px; border-radius: 50%; background: #5f6368; display: block; }
+    .code .bar span { margin-left: 8px; }
+    .code pre { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; margin: 0; padding: 4px 28px 26px; font: 500 26px/1.5 "JetBrains Mono", monospace; color: #e8eaed; white-space: pre; min-height: 60px; }
+    .code .res { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; border-top: 1px solid #3c4043; padding: 18px 28px 20px; font: 600 28px/1.3 "JetBrains Mono", monospace; color: #81c995; white-space: pre; }
+    .k { color: #8ab4f8; } .s { color: #81c995; } .n { color: #fdd663; } .f { color: #f28b82; } .v { color: #c58af9; } .i { color: #fdd663; } .p { color: #bdc1c6; }
+    .tubelabel { position: absolute; top: 840px; width: 300px; margin-left: -150px; text-align: center; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+    .chunk { display: inline-block; margin: 0 30px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .wm { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; }
+    .nodelabel { position: absolute; font-size: 28px; font-weight: 700; color: #ffffff; margin-left: -80px; margin-top: -15px; width: 160px; text-align: center; line-height: 30px; letter-spacing: -0.01em; }
+    .tag { position: absolute; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; text-shadow: 0 0 10px #f4f6f8, 0 0 6px #f4f6f8, 0 0 3px #f4f6f8; }
+    .rescard { position: absolute; left: 840px; top: 612px; width: 888px; height: 340px; background: #ffffff; border-radius: 22px; box-shadow: 0 28px 60px rgba(32, 33, 36, 0.16); }
+    .row { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; position: absolute; left: 878px; font: 600 26px/1 "JetBrains Mono", monospace; white-space: pre; }
+    .ghost { visibility: hidden; }
+  </style>
+  <div id="root" data-composition-id="ui" data-width="1920" data-height="1080">
+
+    <!-- S1: a abertura -->
+    <div id="ui-s1" class="clip" data-start="0.5" data-duration="4.5" data-track-index="1">
+      <div id="s1-title" class="wm" style="top:930px; font-size:64px;"></div>
+    </div>
+
+    <!-- S2: os cinco bancos de dados e a cola -->
+    <div id="ui-s2" class="clip" data-start="5.6" data-duration="11.2" data-track-index="1">
+      <div id="tl0" class="tubelabel" style="left:360px"></div>
+      <div id="tl1" class="tubelabel" style="left:660px"></div>
+      <div id="tl2" class="tubelabel" style="left:960px"></div>
+      <div id="tl3" class="tubelabel" style="left:1260px"></div>
+      <div id="tl4" class="tubelabel" style="left:1560px"></div>
+      <div id="chunks" class="wm" style="top:934px; font-size:46px;"><span id="ch0" class="chunk"></span><span id="ch1" class="chunk"></span><span id="ch2" class="chunk" style="color:#d93025"></span></div>
+    </div>
+
+    <!-- S3: o motor -->
+    <div id="ui-s3" class="clip" data-start="19.0" data-duration="5.4" data-track-index="1">
+      <div id="s3-wm" class="wm" style="top:812px; font-size:112px;"></div>
+      <div id="s3-sub" class="wm" style="top:952px; font-size:42px; font-weight:500; color:#3c4043; letter-spacing:-0.01em;"></div>
+    </div>
+
+    <!-- P1: documentos -->
+    <div id="ui-p1" class="clip" data-start="24.0" data-duration="7.5" data-track-index="1">
+      <div id="p1-title" class="title" style="color:#1967d2"></div>
+      <div id="p1-sub" class="sub"></div>
+      <div id="p1-code" class="code" style="top:470px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p1-pre"></pre><div class="res" id="p1-res" style="opacity:0"></div></div>
+    </div>
+
+    <!-- P2: tabelas -->
+    <div id="ui-p2" class="clip" data-start="31.2" data-duration="7.5" data-track-index="1">
+      <div id="p2-title" class="title" style="color:#0e7f8c"></div>
+      <div id="p2-sub" class="sub"></div>
+      <div id="p2-code" class="code" style="top:500px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p2-pre"></pre><div class="res" id="p2-res" style="opacity:0"></div></div>
+    </div>
+
+    <!-- P3: grafo -->
+    <div id="ui-p3" class="clip" data-start="38.4" data-duration="7.5" data-track-index="1">
+      <div id="p3-title" class="title" style="color:#137333"></div>
+      <div id="p3-sub" class="sub"></div>
+      <div id="p3-code" class="code" style="top:480px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p3-pre"></pre><div class="res" id="p3-res" style="opacity:0"></div></div>
+      <div id="p3-n0" class="nodelabel"></div><div id="p3-n1" class="nodelabel"></div><div id="p3-n2" class="nodelabel"></div>
+    </div>
+
+    <!-- P4: mapa -->
+    <div id="ui-p4" class="clip" data-start="45.6" data-duration="7.5" data-track-index="1">
+      <div id="p4-title" class="title" style="color:#b06000"></div>
+      <div id="p4-sub" class="sub"></div>
+      <div id="p4-code" class="code" style="top:430px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p4-pre"></pre><div class="res" id="p4-res" style="opacity:0"></div></div>
+      <div id="p4-t0" class="tag" style="color:#b06000"></div>
+      <div id="p4-t1" class="tag" style="color:#1967d2"></div>
+      <div id="p4-t2" class="tag" style="color:#5f6368"></div>
+    </div>
+
+    <!-- P5: vetores -->
+    <div id="ui-p5" class="clip" data-start="52.8" data-duration="7.5" data-track-index="1">
+      <div id="p5-title" class="title" style="color:#6a3fc0"></div>
+      <div id="p5-sub" class="sub"></div>
+      <div id="p5-code" class="code" style="top:400px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p5-pre"></pre></div>
+      <div id="p5-t0" class="tag" style="color:#6a3fc0"></div>
+      <div id="p5-t1" class="tag" style="color:#6a3fc0"></div>
+      <div id="p5-t2" class="tag" style="color:#5f6368"></div>
+    </div>
+
+    <!-- P6: uma consulta só -->
+    <div id="ui-p6" class="clip" data-start="60.0" data-duration="7.5" data-track-index="1">
+      <div id="p6-title" class="title" style="top:56px; font-size:80px; color:#202124"></div>
+      <div id="p6-code" class="code" style="top:166px; left:192px; width:1536px"><div class="bar"><i></i><i></i><i></i><span>AxonQL</span></div><pre id="p6-pre"></pre></div>
+      <div id="p6-card" class="rescard"></div>
+      <div id="p6-r0" class="row"></div><div id="p6-r1" class="row"></div><div id="p6-r2" class="row"></div><div id="p6-r3" class="row"></div>
+    </div>
+
+    <!-- P7: fecho -->
+    <div id="ui-p7" class="clip" data-start="67.3" data-duration="7.2" data-track-index="1">
+      <div id="p7-wm" class="wm" style="top:520px; font-size:150px;"></div>
+      <div id="p7-claim" class="wm" style="top:704px; font-size:58px; font-weight:600; color:#202124; letter-spacing:-0.02em;"></div>
+      <div id="p7-url" class="wm" style="top:812px; font-size:44px; font-weight:600; color:#1967d2; letter-spacing:-0.01em;"></div>
+    </div>
+  </div>
+
+  <script>
+    const LANG = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables().lang) || "en";
+    const COPY = {
+      en: {
+        s1: "Your data comes in many shapes.",
+        tubes: ["Documents", "Tables", "Graphs", "Maps", "Vectors"],
+        chunks: ["5 databases", "5 query languages", "glue code between"],
+        s3wm: "AxonBase", s3sub: "One engine. One query language.",
+        t: [["Documents", "Store them exactly as they are."], ["Tables", "Or as rows, with the SQL you already know."], ["Graphs", "Follow relationships, hop by hop."], ["Maps", "Ask what is nearby."], ["Vectors", "Find what is similar."]],
+        p6: "One query.", end: "One engine. Every data model.", url: "axondatabase.com", rows: "rows", meters: "477 m", km: "5 km",
+      },
+      pt: {
+        s1: "Seus dados têm muitas formas.",
+        tubes: ["Documentos", "Tabelas", "Grafos", "Mapas", "Vetores"],
+        chunks: ["5 bancos de dados", "5 linguagens", "código de cola"],
+        s3wm: "AxonBase", s3sub: "Um motor. Uma linguagem de consulta.",
+        t: [["Documentos", "Guarde-os exatamente como são."], ["Tabelas", "Ou em linhas, com o SQL que você já conhece."], ["Grafos", "Siga as relações, salto a salto."], ["Mapas", "Pergunte o que está por perto."], ["Vetores", "Encontre o que é parecido."]],
+        p6: "Uma consulta.", end: "Um motor. Todos os modelos de dados.", url: "axondatabase.com", rows: "linhas", meters: "477 m", km: "5 km",
+      },
+    };
+    const C = COPY[LANG] || COPY.en;
+    const $ = (id) => document.getElementById(id);
+
+    /* ---- consultas AxonQL: todas rodaram no motor 1.0.5 ---- */
+    const Q = {
+      p1: "CREATE person:ana CONTENT {\n  name: 'Ana',\n  city: 'Recife',\n  tags: ['sql', 'graph']\n};",
+      p2: "SELECT * FROM customer\nWHERE city = 'Recife';",
+      p3: "SELECT ->friend->person\n       ->friend->person.name\nFROM person:ana;",
+      p4: "LET $here = geometry::point(\n  -34.88, -8.06);\nSELECT name,\n  geo::distance(location, $here)\n  AS meters\nFROM store\nWHERE geo::distance(location, $here)\n  <= 5000\nORDER BY meters;",
+      p5: "LET $q = [0.88, 0.12, 0.08];\nSELECT title,\n  vector::similarity::cosine(\n    embedding, $q) AS score\nFROM article\nORDER BY vector::distance::cosine(\n    embedding, $q)\nLIMIT 3;",
+      p6: "LET $here = geometry::point(-34.88, -8.06);\nLET $q = [0.88, 0.12, 0.08];\nSELECT name, ->friend->person.name AS friends,\n  (SELECT name, geo::distance(location, $here) AS meters\n   FROM store ORDER BY meters LIMIT 1) AS nearest_store,\n  (SELECT title FROM article\n   ORDER BY vector::distance::cosine(embedding, $q) LIMIT 1) AS read_next\nFROM person:ana;",
+    };
+    const RES = { p1: "person:ana", p3: "'Carol'", p4: "Centro  477.4 m" };
+
+    function classify(src) {
+      const cls = new Array(src.length).fill("p");
+      const re = /('[^']*')|(\$[a-z_]+)|([a-z_]+(?:::[a-z_]+)+)|(\b(?:CREATE|CONTENT|SELECT|FROM|WHERE|ORDER|BY|LIMIT|AS|LET)\b)|(\b[a-z_]+:[a-z_]+\b)|(-?\b\d+(?:\.\d+)?\b)/g;
+      let m;
+      while ((m = re.exec(src))) {
+        const c = m[1] ? "s" : m[2] ? "v" : m[3] ? "f" : m[4] ? "k" : m[5] ? "i" : "n";
+        for (let j = m.index; j < m.index + m[0].length; j++) cls[j] = c;
+      }
+      return cls;
+    }
+    const esc = (ch) => (ch === "<" ? "&lt;" : ch === "&" ? "&amp;" : ch);
+    function codeHtml(src, cls, n) {
+      let out = "", run = "", cur = "";
+      for (let j = 0; j < n; j++) {
+        if (cls[j] !== cur) { if (run) out += `<span class="${cur}">${run}</span>`; run = ""; cur = cls[j]; }
+        run += esc(src[j]);
+      }
+      if (run) out += `<span class="${cur}">${run}</span>`;
+      return out;
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const B = (k) => 0.04 + 2.4 * k;
+    const EASE_OUT = "power4.out";
+
+    /* digita o texto: n sobe de 0 ao total, tudo função do tempo da linha do tempo */
+    function typeInto(id, src, at, cps) {
+      const el = $(id), cls = classify(src), st = { n: 0 };
+      el.innerHTML = "";
+      tl.fromTo(st, { n: 0 }, { n: src.length, duration: src.length / cps, ease: "none", onUpdate: () => { el.innerHTML = codeHtml(src, cls, Math.round(st.n)); } }, at);
+      return at + src.length / cps;
+    }
+    const wipe = (id, at, d = 0.7, from = "left") =>
+      tl.fromTo("#" + id, { clipPath: from === "left" ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)" }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: "power3.out" }, at);
+    const outAt = (sel, at, d = 0.45) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, at);
+
+    /* ---------- S1 ---------- */
+    $("s1-title").textContent = C.s1;
+    wipe("s1-title", 0.6 - 0.5, 0.9);
+    outAt("#s1-title", 4.2 - 0.5);
+
+    /* ---------- S2 ---------- */
+    C.tubes.forEach((name, k) => {
+      const el = $("tl" + k); el.textContent = name; el.style.color = ["#1967d2", "#0e7f8c", "#137333", "#b06000", "#6a3fc0"][k];
+      tl.fromTo(el, { opacity: 0, y: 26, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.9)" }, 6.2 + k * 0.6);
+    });
+    const ch = [$("ch0"), $("ch1"), $("ch2")];
+    ch.forEach((el, k) => { el.textContent = C.chunks[k]; });
+    [9.2, 10.7, 12.2].forEach((t, k) => tl.fromTo(ch[k], { opacity: 0, scale: 0.7, y: 22 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.7)" }, t));
+    outAt("#ui-s2 .tubelabel, #chunks", 16.2, 0.5);
+
+    /* ---------- S3 ---------- */
+    $("s3-wm").textContent = C.s3wm; $("s3-sub").textContent = C.s3sub;
+    tl.fromTo("#s3-wm", { opacity: 0, scale: 0.86, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: "back.out(1.5)" }, 19.6);
+    wipe("s3-sub", 20.5, 0.9);
+    outAt("#ui-s3 .wm", 23.5, 0.6);
+
+    /* ---------- P1 a P5: o mesmo desenho, entradas diferentes ---------- */
+    const scenes = [
+      { id: "p1", s: B(10), q: Q.p1, res: RES.p1, resAt: 3.6, dir: "left" },
+      { id: "p2", s: B(13), q: Q.p2, res: null, resAt: 3.4, dir: "right" },
+      { id: "p3", s: B(16), q: Q.p3, res: RES.p3, resAt: 5.4, dir: "left" },
+      { id: "p4", s: B(19), q: Q.p4, res: RES.p4, resAt: 5.4, dir: "right" },
+      { id: "p5", s: B(22), q: Q.p5, res: null, resAt: 5.0, dir: "left" },
+    ];
+    scenes.forEach((sc, k) => { $(sc.id + "-title").textContent = C.t[k][0]; $(sc.id + "-sub").textContent = C.t[k][1]; });
+    scenes.forEach((sc, k) => {
+      const L = (t) => t;
+      wipe(sc.id + "-title", L(sc.s + 0.1), 0.8, sc.dir);
+      tl.fromTo("#" + sc.id + "-sub", { opacity: 0, x: sc.dir === "left" ? -40 : 40 }, { opacity: 1, x: 0, duration: 0.8, ease: EASE_OUT }, L(sc.s + 0.45));
+      tl.fromTo("#" + sc.id + "-code", { opacity: 0, x: -90, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "back.out(1.25)" }, L(sc.s + 0.8));
+      const end = typeInto(sc.id + "-pre", sc.q, L(sc.s + 1.5), Math.min(110, Math.max(34, sc.q.length / 3.3)));
+      if (sc.res) {
+        $(sc.id + "-res").textContent = "→ " + sc.res;
+        tl.fromTo("#" + sc.id + "-res", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT }, L(sc.s + sc.resAt));
+      }
+      if (sc.id === "p2") {
+        $("p2-res").textContent = "→ 3 " + C.rows;
+        tl.fromTo("#p2-res", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT }, L(sc.s + 3.7));
+      }
+      // saída: tudo some junto com a formação seguinte
+      tl.to("#ui-" + sc.id + " > *", { opacity: 0, duration: 0.5, ease: "power2.in" }, L(sc.s + 6.55));
+    });
+
+    /* rótulos que moram dentro do desenho */
+    const place = (id, x, y) => { const el = $(id); el.style.left = x + "px"; el.style.top = y + "px"; };
+    // grafo: nomes dos três nós principais
+    [["ana", 1085, 650], ["bob", 1290, 430], ["carol", 1520, 610]].forEach(([n, x, y], k) => {
+      const el = $("p3-n" + k); el.textContent = n; place("p3-n" + k, x, y);
+      tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT }, 38.4 + 1.2 + k * 0.15);
+    });
+    // mapa
+    const g = { user: [1262, 548], c: [1336, 496], ring: 232 };
+    $("p4-t0").textContent = "Centro · " + C.meters; place("p4-t0", g.c[0] + 36, g.c[1] - 70);
+    $("p4-t1").textContent = C.km; place("p4-t1", g.user[0] - 38, g.user[1] + g.ring + 14);
+    $("p4-t2").textContent = "Boa Viagem"; place("p4-t2", 1160, 826);
+    tl.fromTo("#p4-t1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT }, 45.6 + 3.5);
+    tl.fromTo("#p4-t0", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 45.6 + 4.3);
+    tl.fromTo("#p4-t2", { opacity: 0 }, { opacity: 0.85, duration: 0.5 }, 45.6 + 4.7);
+    // vetores: pontuações
+    const vt = [["Graphs  0.999", 1470, 340], ["Vectors  0.994", 1590, 512], ["Maps  0.256", 1105, 726]];
+    vt.forEach(([txt, x, y], k) => {
+      $("p5-t" + k).textContent = txt; place("p5-t" + k, x, y);
+      tl.fromTo("#p5-t" + k, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 52.8 + 4.2 + k * 0.3);
+    });
+
+    /* ---------- P6: a consulta única ---------- */
+    $("p6-title").textContent = C.p6;
+    wipe("p6-title", 60.1, 0.8);
+    tl.fromTo("#p6-code", { opacity: 0, y: -40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.3)" }, 60.5);
+    typeInto("p6-pre", Q.p6, 61.1, 118);
+    tl.fromTo("#p6-card", { opacity: 0, y: 50, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.2)" }, 63.0);
+    const AX_FIELD_Y = [664, 736, 808, 880];
+    const rows = [["name: ", "'Ana'", "#1967d2"], ["friends: ", "'Bob'", "#137333"], ["nearest_store: ", "[{ name: 'Centro', meters: 477.4 }]", "#b06000"], ["read_next: ", "[{ title: 'Graphs' }]", "#6a3fc0"]];
+    rows.forEach(([key, val, color], k) => {
+      const el = $("p6-r" + k); el.style.top = AX_FIELD_Y[k] - 14 + "px"; el.style.color = "#202124";
+      el.innerHTML = `<span style="color:${color}">${key}</span>${val}`;
+      tl.fromTo(el, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: EASE_OUT }, 63.5 + k * 0.28);
+    });
+    tl.to("#ui-p6 > *", { opacity: 0, duration: 0.5, ease: "power2.in" }, 66.85);
+
+    /* ---------- P7 ---------- */
+    $("p7-wm").textContent = "AxonBase"; $("p7-claim").textContent = C.end; $("p7-url").textContent = C.url;
+    tl.fromTo("#p7-wm", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "back.out(1.4)" }, 69.5);
+    wipe("p7-claim", 70.3, 0.9);
+    tl.fromTo("#p7-url", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: EASE_OUT }, 71.1);
+
+    window.__timelines["ui"] = tl;
+  </script>
+</template>

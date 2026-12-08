@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ThemeSwitcher from "../components/ThemeSwitcher";
 import ReleaseNotice from "../components/ReleaseNotice";
+import PromoFilm from "../components/PromoFilm";
 
 const connectors = [
   ["Java", "java/java-original.svg", "https://central.sonatype.com/artifact/com.axondatabase/axonbase-sdk-java"], ["Python", "python/python-original.svg", "https://pypi.org/project/axonbase-sdk/"],
@@ -49,7 +50,7 @@ export default function Landing() {
     <section className="landing-hero">
       <div className="landing-grid" />
       <div className="landing-hero-copy"><p className="landing-kicker">{copy.signal}</p><h1>{copy.hero}</h1><p>{copy.lead}</p><div className="landing-actions"><Link to="/docs" className="landing-primary">{copy.start} <b>→</b></Link><a href="https://github.com/axonbase/axonbase" target="_blank" rel="noreferrer" className="landing-secondary">{copy.github}</a></div></div>
-      <figure className="landing-engine"><img src="/images/landing/axonbase-data-core.png" alt="Núcleo abstrato de dados AxonBase" /><figcaption><span>AXONBASE ENGINE</span><b>01</b> SQL <b>02</b> VECTOR <b>03</b> TRANSACTIONS</figcaption></figure>
+      <PromoFilm />
     </section>
     <section className="landing-proof"><span>{copy.proof}</span><div><b>01</b> engine <b>02</b> protocol <b>03</b> operations</div></section>
     <section className="landing-section landing-academy" id="academy"><p className="landing-index">AXONBASE ACADEMY</p><h2>{copy.academyTitle}</h2><p>{copy.academyLead}</p><div className="landing-model-grid">{copy.academyPoints.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><div className="landing-actions"><a className="landing-primary" href="https://academy.axondatabase.com" target="_blank" rel="noreferrer">{copy.academyAction} <b>↗</b></a></div></section>
