@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.458
+Seus dados têm muitas formas.
+
+00:00:06.000 --> 00:00:06.943
+Documentos.
+
+00:00:06.943 --> 00:00:07.628
+Tabelas.
+
+00:00:07.628 --> 00:00:08.228
+Grafos.
+
+00:00:08.228 --> 00:00:08.743
+Mapas.
+
+00:00:08.743 --> 00:00:09.428
+Vetores.
+
+00:00:09.428 --> 00:00:16.542
+E você mantém cinco bancos de dados, com cinco linguagens e código de cola no meio.
+
+00:00:17.600 --> 00:00:22.476
+O AxonBase reúne tudo em um só motor, com uma só linguagem de consulta.
+
+00:00:24.600 --> 00:00:26.968
+Guarde documentos exatamente como são.
+
+00:00:31.800 --> 00:00:35.794
+Ou use tabelas e consulte com o SQL que você já conhece.
+
+00:00:38.900 --> 00:00:40.943
+Siga as relações por um grafo.
+
+00:00:46.100 --> 00:00:48.515
+Pergunte o que está por perto, no mapa.
+
+00:00:53.400 --> 00:00:55.722
+Encontre o que é parecido, com vetores.
+
+00:01:00.600 --> 00:01:03.015
+E peça tudo isso em uma única consulta.
+
+00:01:08.800 --> 00:01:09.505
+AxonBase.
+
+00:01:09.505 --> 00:01:12.562
+Um motor para todas as formas de dados.

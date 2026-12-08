@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.504
+Your data comes in many shapes.
+
+00:00:06.000 --> 00:00:06.797
+Documents.
+
+00:00:06.797 --> 00:00:07.354
+Tables.
+
+00:00:07.354 --> 00:00:07.912
+Graphs.
+
+00:00:07.912 --> 00:00:08.310
+Maps.
+
+00:00:08.310 --> 00:00:08.948
+Vectors.
+
+00:00:08.948 --> 00:00:14.684
+So you run five databases, with five languages and glue code in between.
+
+00:00:17.600 --> 00:00:21.640
+AxonBase brings them into one engine, with one query language.
+
+00:00:24.600 --> 00:00:26.876
+Store documents exactly as they are.
+
+00:00:31.800 --> 00:00:35.283
+Or keep them in tables, and query with the SQL you already know.
+
+00:00:38.900 --> 00:00:41.268
+Follow relationships through a graph.
+
+00:00:46.100 --> 00:00:47.958
+Ask what is nearby, on a map.
+
+00:00:53.400 --> 00:00:55.722
+Find what is similar, with vectors.
+
+00:01:00.600 --> 00:01:02.876
+Then ask for all of it in one query.
+
+00:01:08.800 --> 00:01:09.512
+AxonBase.
+
+00:01:09.512 --> 00:01:12.283
+One engine for every shape of data.

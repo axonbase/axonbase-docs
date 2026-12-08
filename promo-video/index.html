@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape" data-composition-variables='[{"id":"lang","type":"enum","label":"Language","default":"en","options":[{"value":"en","label":"English"},{"value":"pt","label":"Português (Brasil)"}]}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f4f6f8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="74.5" data-width="1920" data-height="1080">
+      <!-- o palco de partículas -->
+      <div id="world" data-composition-id="world" data-composition-src="compositions/world.html"
+           data-start="0" data-duration="74.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <!-- títulos, consultas AxonQL e rótulos -->
+      <div id="ui" data-composition-id="ui" data-composition-src="compositions/ui.html" data-variable-values='{"lang":"en"}'
+           data-start="0" data-duration="74.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- música: 100 BPM, um compasso = 2,4 s -->
+      <audio id="music" class="clip" src="assets/audio/musica-a.mp3" data-start="0" data-duration="74.5" data-track-index="5" data-volume="0.34" data-fade-out="2"></audio>
+      <!-- narração -->
+      <audio id="vo-s1" class="clip" src="assets/audio/voz-en-s1.mp3" data-start="0.6" data-duration="1.9" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/audio/voz-en-s2.mp3" data-start="6.0" data-duration="8.68" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/audio/voz-en-s3.mp3" data-start="17.6" data-duration="4.04" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p1" class="clip" src="assets/audio/voz-en-p1.mp3" data-start="24.6" data-duration="2.28" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p2" class="clip" src="assets/audio/voz-en-p2.mp3" data-start="31.8" data-duration="3.48" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p3" class="clip" src="assets/audio/voz-en-p3.mp3" data-start="38.9" data-duration="2.37" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p4" class="clip" src="assets/audio/voz-en-p4.mp3" data-start="46.1" data-duration="1.86" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p5" class="clip" src="assets/audio/voz-en-p5.mp3" data-start="53.4" data-duration="2.32" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p6" class="clip" src="assets/audio/voz-en-p6.mp3" data-start="60.6" data-duration="2.28" data-track-index="6" data-volume="1"></audio>
+      <audio id="vo-p7" class="clip" src="assets/audio/voz-en-p7.mp3" data-start="68.8" data-duration="3.48" data-track-index="6" data-volume="1"></audio>
+      <!-- efeitos: cada um tem uma causa visível -->
+      <audio id="sfx-cut" class="clip" src="assets/audio/sfx-impacto.mp3" data-start="16.77" data-duration="1.6" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="sfx-w1" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="23.77" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-w2" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="30.97" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-w3" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="38.17" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-w4" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="45.37" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-w5" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="52.57" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-w6" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="59.77" data-duration="1.2" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="sfx-mark" class="clip" src="assets/audio/sfx-subida.mp3" data-start="66.31" data-duration="3.0" data-track-index="7" data-volume="0.4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+  </div>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/scenes-intro.js"></script>
+  <script src="assets/js/scenes-proof1.js"></script>
+  <script src="assets/js/scenes-proof2.js"></script>
+  <script src="assets/js/stage.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["world"] = gsap.timeline({ paused: true });
+  </script>
+</template>
