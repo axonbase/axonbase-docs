@@ -1337,8 +1337,8 @@
   "cert_temp_flow_desc": "Conclua o login mTLS ou certificate.complete, use a credencial axontc_ com o mesmo usuário em signin e autentique a sessão com o JWT retornado. Gere uma credencial nova antes de uma conexão posterior se os 60 segundos já tiverem passado; uma credencial expirada, associada a outro usuário ou incompatível com o vínculo do certificado não gera sessão.",
   "cert_credential_code": "https://127.0.0.1:8443/certificate/login/icp_brasil?ns=test&db=dev",
   "cert_datagrip_title": "11. Configurar DataGrip com JDBC e mTLS",
-  "cert_datagrip_desc": "Use o artefato já distribuído axonbase-jdbc-1.1.0-all.jar e a classe com.axonbase.jdbc.AxonDriver. Para desenvolvimento local, use ws:// na porta 8080: não há TLS, certificado ou truststore para configurar. Gere uma credencial axontc_ imediatamente antes de Test Connection e use-a como senha. Para WSS na porta 8443, a JVM do DataGrip precisa confiar na CA do servidor, portanto informe o truststore com um caminho absoluto. Use WSS em ambientes onde a conexão precisa de TLS.",
-  "cert_datagrip_code": "# DataGrip > Driver\nDriver file: /caminho/absoluto/para/axonbase-jdbc-1.1.0-all.jar\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# Desenvolvimento local: DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8080/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=axontc_gerada_agora\n\n# WSS: crie um truststore persistente para o certificado do servidor.\nmkdir -p \"$HOME/.axonbase\"\nkeytool -importcert -noprompt -alias axonbase-dev-ca \\\n  -file /caminho/absoluto/para/axonbase/certs/ca/dev-ca.crt \\\n  -keystore \"$HOME/.axonbase/server-truststore.jks\" \\\n  -storepass changeit\n\n# DataGrip > General\nURL=jdbc:axonbase:wss://127.0.0.1:8443/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=axontc_gerada_agora\n\n# DataGrip > Options ou Advanced\ntruststore=/Users/seu-usuario/.axonbase/server-truststore.jks\ntruststorePassword=changeit",
+  "cert_datagrip_desc": "Use o artefato já distribuído axonbase-jdbc-1.1.1-all.jar e a classe com.axonbase.jdbc.AxonDriver. Para desenvolvimento local, use ws:// na porta 8080: não há TLS, certificado ou truststore para configurar. Gere uma credencial axontc_ imediatamente antes de Test Connection e use-a como senha. Para WSS na porta 8443, a JVM do DataGrip precisa confiar na CA do servidor, portanto informe o truststore com um caminho absoluto. Use WSS em ambientes onde a conexão precisa de TLS.",
+  "cert_datagrip_code": "# DataGrip > Driver\nDriver file: /caminho/absoluto/para/axonbase-jdbc-1.1.1-all.jar\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# Desenvolvimento local: DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8080/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=axontc_gerada_agora\n\n# WSS: crie um truststore persistente para o certificado do servidor.\nmkdir -p \"$HOME/.axonbase\"\nkeytool -importcert -noprompt -alias axonbase-dev-ca \\\n  -file /caminho/absoluto/para/axonbase/certs/ca/dev-ca.crt \\\n  -keystore \"$HOME/.axonbase/server-truststore.jks\" \\\n  -storepass changeit\n\n# DataGrip > General\nURL=jdbc:axonbase:wss://127.0.0.1:8443/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=axontc_gerada_agora\n\n# DataGrip > Options ou Advanced\ntruststore=/Users/seu-usuario/.axonbase/server-truststore.jks\ntruststorePassword=changeit",
   "jdbc_title": "Driver JDBC",
   "jdbc_intro": "JDBC (Java Database Connectivity) conecta aplicações Java e ferramentas SQL ao WebSocket JSON-RPC do AxonBase.",
   "jdbc_url_title": "URL JDBC",
@@ -1346,10 +1346,10 @@
   "jdbc_url_code": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev",
   "jdbc_driver_title": "Dependência",
   "jdbc_driver_desc": "Adicione o módulo axonbase-jdbc ao classpath da aplicação.",
-  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.0</version>\n</dependency>",
+  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.1</version>\n</dependency>",
   "jdbc_datagrip_title": "DataGrip e DBeaver",
-  "jdbc_datagrip_desc": "No DataGrip e no DBeaver, o driver precisa do jar com todas as dependências, o axonbase-jdbc-1.1.0-all.jar. O axonbase-jdbc-1.1.0.jar, sem o -all, não traz o SDK e falha com \"Driver class com.axonbase.sdk.AxonSdkException not found\". Cadastre o jar, a classe com.axonbase.jdbc.AxonDriver e a URL abaixo.",
-  "jdbc_datagrip_code": "# 1. Baixe o jar com todas as dependências (o -all)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.1.0/axonbase-jdbc-1.1.0-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, e depois:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=a senha definida em AXON_ROOT_PASSWORD\n\n# 4. Desde a 1.0.6, SELECT 1 e SELECT 'keep alive' funcionam.\n#    O teste de conexão e a consulta de keep-alive padrão do DataGrip\n#    não precisam ser trocados. Na 1.0.5 ou anterior, troque a\n#    consulta de keep-alive para RETURN 1.",
+  "jdbc_datagrip_desc": "No DataGrip e no DBeaver, o driver precisa do jar com todas as dependências, o axonbase-jdbc-1.1.1-all.jar. O axonbase-jdbc-1.1.1.jar, sem o -all, não traz o SDK e falha com \"Driver class com.axonbase.sdk.AxonSdkException not found\". Cadastre o jar, a classe com.axonbase.jdbc.AxonDriver e a URL abaixo. Use a 1.1.1 ou mais nova: na 1.1.0 a conexão passava e a consulta falhava.",
+  "jdbc_datagrip_code": "# 1. Baixe o jar com todas as dependências (o -all)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.1.1/axonbase-jdbc-1.1.1-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, e depois:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=a senha definida em AXON_ROOT_PASSWORD\n\n# 4. Desde a 1.0.6, SELECT 1 e SELECT 'keep alive' funcionam.\n#    O teste de conexão e a consulta de keep-alive padrão do DataGrip\n#    não precisam ser trocados. Na 1.0.5 ou anterior, troque a\n#    consulta de keep-alive para RETURN 1.",
   "jdbc_examples_title": "Consulta",
   "jdbc_examples_desc": "A API segue as interfaces java.sql.Connection e Statement.",
   "jdbc_example_java": "Class.forName(\"com.axonbase.jdbc.AxonDriver\");\ntry (Connection c = DriverManager.getConnection(\"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev\", \"root\", \"root\"); Statement s = c.createStatement(); ResultSet rs = s.executeQuery(\"SELECT * FROM person\")) {\n  while (rs.next()) System.out.println(rs.getString(\"name\"));\n}",
@@ -1455,7 +1455,7 @@
     }
   ],
   "changelog_title": "Histórico",
-  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.1.0, e a do AxonBase Enterprise é a 0.13.0.",
+  "changelog_intro": "Mudanças por versão. A versão atual do AxonBase é a 1.1.1, e a do AxonBase Enterprise é a 0.13.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1781,6 +1781,14 @@
         "AT e BEFORE deixam de dar erro. Quem usava o erro da 1.0.5 como sinal de que não havia histórico passa a receber o passado, com o recurso ligado.",
         "Em máquina dedicada do GCP, a vazão de escrita com o Time Travel ligado ficou de 7% a 24% abaixo da desligada. Um banco de dados criado na 1.0.6 abre na 1.1.0, mas voltar para uma versão anterior depois da primeira abertura não foi testado."
       ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-09",
+      "changes": [
+        "Driver JDBC: o resultado de uma consulta responde o que o DataGrip e o DBeaver perguntam antes de ler os valores (getType, concorrência, lote, getStatement). Na 1.1.0, o teste de conexão passava e a primeira consulta falhava com \"method getType not supported by this driver\".",
+        "O driver também lê datas, decimais e números curtos (getTimestamp, getBigDecimal, getShort, getObject com classe), e os métodos Large do Statement funcionam. O servidor não muda."
+      ]
     }
   ],
   "sdk_overview_title": "SDKs",
@@ -1789,32 +1797,32 @@
     {
       "name": "Java",
       "desc": "SDK de referência no módulo axonbase-sdk-java.",
-      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.1.0"
+      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.1.1"
     },
     {
       "name": "Node.js",
       "desc": "Cliente TypeScript para Node.js.",
-      "install": "npm install @axonbase/sdk@1.1.0"
+      "install": "npm install @axonbase/sdk@1.1.1"
     },
     {
       "name": "Python",
       "desc": "Cliente assíncrono em Python.",
-      "install": "python -m pip install axonbase-sdk==1.1.0"
+      "install": "python -m pip install axonbase-sdk==1.1.1"
     },
     {
       "name": "Go",
       "desc": "Cliente para Go.",
-      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.1.0"
+      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.1.1"
     },
     {
       "name": ".NET",
       "desc": "Cliente C# para .NET.",
-      "install": "dotnet add package AxonBase.Sdk --version 1.1.0"
+      "install": "dotnet add package AxonBase.Sdk --version 1.1.1"
     },
     {
       "name": "Rust",
       "desc": "Cliente Rust assíncrono.",
-      "install": "cargo add axonbase-sdk@1.1.0"
+      "install": "cargo add axonbase-sdk@1.1.1"
     },
     {
       "name": "PHP",
@@ -1824,7 +1832,7 @@
     {
       "name": "Ruby / Rails",
       "desc": "Cliente Ruby para Rails.",
-      "install": "gem install axonbase-sdk -v 1.1.0"
+      "install": "gem install axonbase-sdk -v 1.1.1"
     }
   ],
   "sdk_java_title": "SDK Java",
@@ -2292,10 +2300,10 @@
   "search_ft_query_desc": "Use o operador @@ para a busca textual: todos os termos precisam aparecer. search::score() devolve a pontuação BM25, para a projeção e o ORDER BY (no WHERE ela ainda vale 0). search::highlight(campo) devolve o texto com as palavras encontradas entre <em> e </em>. Sem ORDER BY, o resultado não vem ordenado por relevância.",
   "search_ft_query_code": "SELECT id, titulo,\n       search::score() AS relevancia,\n       search::highlight(corpo) AS trecho\n  FROM artigos\n WHERE corpo @@ 'aprendizado de máquina'\n ORDER BY relevancia DESC\n LIMIT 20;",
   "search_ft_limits_title": "Limites que vale conhecer",
-  "search_ft_limits_desc": "Na versão 1.1.0, além de consultar o índice, o @@ confere o texto: cada palavra digitada (sem diferenciar maiúsculas) precisa aparecer no campo, inclusive as palavras vazias. Não há remoção de acentos, busca por frase, OR entre termos, tolerância a erros de digitação nem peso por campo. O stemmer corta um sufixo de uma lista curta e ajuda pouco: motorista não acha motoristas, nem o contrário. O índice e a pontuação valem quando o @@ é a condição inteira ou uma parte ligada por AND; com OR, ou sem índice SEARCH pronto, há só comparação de texto e search::score() vale 0. Tabelas particionadas recusam índices SEARCH, e o gateway de shards recusa a busca textual.",
+  "search_ft_limits_desc": "Na versão 1.1.1, além de consultar o índice, o @@ confere o texto: cada palavra digitada (sem diferenciar maiúsculas) precisa aparecer no campo, inclusive as palavras vazias. Não há remoção de acentos, busca por frase, OR entre termos, tolerância a erros de digitação nem peso por campo. O stemmer corta um sufixo de uma lista curta e ajuda pouco: motorista não acha motoristas, nem o contrário. O índice e a pontuação valem quando o @@ é a condição inteira ou uma parte ligada por AND; com OR, ou sem índice SEARCH pronto, há só comparação de texto e search::score() vale 0. Tabelas particionadas recusam índices SEARCH, e o gateway de shards recusa a busca textual.",
   "search_ft_docker_title": "Setup Docker para Busca Textual",
   "search_ft_docker_desc": "Exemplo com Docker Compose: sobe o servidor, entra como root e cria o analisador, o índice e dados de amostra pela rota /sql.",
-  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.0\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER meu_analisador LOWERCASE STOPWORDS \"de\", \"a\", \"o\";\n#   CREATE INDEX artigos_corpo ON TABLE artigos COLUMNS corpo SEARCH ANALYZER meu_analisador;\n#   CREATE artigos:1 CONTENT {titulo: \"Intro a ML\", corpo: \"Aprendizado de máquina está transformando indústrias\"};\n#   SELECT titulo, search::score() AS relevancia FROM artigos WHERE corpo @@ \"aprendizado\" ORDER BY relevancia DESC;\n# '",
+  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER meu_analisador LOWERCASE STOPWORDS \"de\", \"a\", \"o\";\n#   CREATE INDEX artigos_corpo ON TABLE artigos COLUMNS corpo SEARCH ANALYZER meu_analisador;\n#   CREATE artigos:1 CONTENT {titulo: \"Intro a ML\", corpo: \"Aprendizado de máquina está transformando indústrias\"};\n#   SELECT titulo, search::score() AS relevancia FROM artigos WHERE corpo @@ \"aprendizado\" ORDER BY relevancia DESC;\n# '",
   "search_vector_subtitle": "Substitua Qdrant e Pinecone: busca HNSW nativa do vizinho mais próximo com dimensões e funções de distância configuráveis.",
   "search_vector_scenario_title": "Cenário: Embeddings de Produtos com IA",
   "search_vector_scenario_desc": "Um agente de IA construído com LangChain transforma descrições de produtos em vetores de 384 dimensões. Quando um usuário pergunta por itens similares, o agente precisa de busca semântica sobre esses embeddings. O AxonBase atende com um índice HNSW nativo, sem um banco vetorial separado.",
@@ -2334,7 +2342,7 @@
   "search_vector_roadmap_python": "# PSEUDOCODIGO ILUSTRATIVO: recurso planejado, nao executavel\n# Nenhuma API de PDF do AxonBase e importada ou existe neste exemplo.\ns3 = configured_s3_client(credentials)\nfor object_ref in s3.discover_objects(bucket, suffix='.pdf'):\n    pdf_bytes = s3.download(object_ref)\n    text = extract_pdf_text(pdf_bytes)\n    chunks = deterministic_chunks(text, size=800, overlap=120)\n    embeddings = embedding_provider.embed_documents(chunks)  # LangChain/Agno na aplicacao\n\n    document_id = insert_document(object_ref, text)\n    for position, (chunk, embedding) in enumerate(zip(chunks, embeddings)):\n        insert_chunk_and_embedding(document_id, position, chunk, embedding)\n\ncreate_hnsw_index()\nresults = retrieve_nearest_chunks(query_embedding)",
   "search_vector_docker_title": "Exemplo Docker Compose",
   "search_vector_docker_desc": "Execute o AxonBase com busca vetorial para embeddings de IA.",
-  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.0\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Exemplo\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
+  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Exemplo\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
   "search_geo_subtitle": "Substitua serviços dedicados de geo: indexação espacial nativa e consultas de distância em pontos GeoJSON para busca de localização em tempo real.",
   "search_geo_scenario_title": "Cenário: App de Entrega",
   "search_geo_scenario_desc": "Um aplicativo de entrega de comida precisa encontrar restaurantes em um raio de 5 quilômetros da localização do usuário, ordenados por distância. O AxonBase substitui um serviço geo dedicado como MongoDB Geo ou Elastic Geo por um índice nativo sobre o H3, a grade hexagonal hierárquica da Uber.",
@@ -2360,7 +2368,7 @@
   "search_geo_migration_desc": "Índices GEO no formato geohash são reconstruídos em segundo plano, sem comando, quando a versão nova abre a base ou restaura um backup antigo. Durante a reconstrução o EXPLAIN mostra FULL_SCAN, com resultado correto e mais lento. Em cluster, todos os nós precisam rodar a mesma versão; vindo da 0.10.x ou anterior, atualize com todos parados. Ao voltar para a 0.10.x o índice geohash é refeito; em versões anteriores à 0.10, apague e recrie os índices GEO.",
   "search_geo_docker_title": "Setup Docker para Busca Geoespacial",
   "search_geo_docker_desc": "Exemplo completo de Docker Compose com autenticação, índice GEO em uma tabela de restaurantes e consulta de distância.",
-  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.0\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo do JWT}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
+  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo do JWT}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
   "search_graph_subtitle": "Substitua Neo4j e Dgraph: arestas direcionadas nativas com travessia AxonQL em uma única linha, sem JOINs.",
   "search_graph_scenario_title": "Cenário: Amigos de Amigos em Rede Social",
   "search_graph_scenario_desc": "Uma rede social precisa encontrar amigos de amigos para um motor de recomendação. Em um banco relacional tradicional, isso exige uma consulta com 3 JOINs. O AxonBase substitui um banco de grafo dedicado por arestas de adjacência nativas e uma linguagem de travessia concisa.",
@@ -2373,11 +2381,11 @@
   "search_graph_axonql_title": "AxonBase: AxonQL em 1 Linha",
   "search_graph_axonql_desc": "O AxonQL percorre arestas com setas: ->tipo->tabela segue as arestas que saem, <-tipo<-tabela as que chegam e <-> vale para os dois sentidos. Amigos de amigos cabem em uma linha, sem JOINs. A travessia não remove repetidos nem exclui o ponto de partida ou os amigos diretos. Quando o número de saltos não é fixo, use graph::connected, graph::path e graph::trail, que procuram o menor caminho (padrão: até 10 saltos, no sentido das setas).",
   "search_graph_axonql_code": "-- Rode em um banco vazio: CREATE recusa um registro que já existe\nCREATE person:1 CONTENT {name: \"Alice\"};\nCREATE person:2 CONTENT {name: \"Bob\"};\nCREATE person:3 CONTENT {name: \"Charlie\"};\nCREATE person:4 CONTENT {name: \"Diana\"};\n\nRELATE person:1->knows->person:2;\nRELATE person:2->knows->person:3;\nRELATE person:3->knows->person:4;\n\n-- Amigos de amigos de Alice, em uma linha\nSELECT ->knows->person->knows->person.name AS amigos_de_amigos FROM person:1;\n-- Resultado: {\"amigos_de_amigos\": \"Charlie\"}\n\n-- Alice alcança Diana? (3 saltos)\nRETURN graph::connected(person:1, person:4, \"knows\", 10);\n-- Resultado: true\n\n-- Menor caminho de Alice até Diana\nRETURN graph::path(person:1, person:4, \"knows\", 10);\n-- Resultado: [\"person:1\", \"person:2\", \"person:3\", \"person:4\"]\n\n-- Com 1 salto não chega\nRETURN graph::connected(person:1, person:4, \"knows\", 1);\n-- Resultado: false\n\n-- Contra o sentido das setas\nRETURN graph::connected(person:4, person:1, \"knows\", 10, \"in\");\n-- Resultado: true",
-  "search_graph_limits_title": "Limites na 1.1.0",
+  "search_graph_limits_title": "Limites na 1.1.1",
   "search_graph_limits_desc": "As PERMISSIONS de leitura valem para os campos de um registro ligado e no FETCH, mas a travessia, graph::connected e graph::path ainda mostram ids e ligações de registros negados. Numa tabela de aresta sem PERMISSIONS de escrita, quem grava cria arestas livremente, o que libera a leitura quando uma condição percorre o grafo. Data Rules não restringem RELATE e UNRELATE nem mascaram propriedades de aresta. Um record id guardado em um campo volta como texto: use arestas para o que precisa ser navegado e FETCH sobre a coluna calculada pela travessia. CANCEL SAGA não desfaz UNRELATE nem repõe as arestas removidas por um DELETE. Remover uma partição não apaga arestas. Em tabela dividida por shards, recurso experimental, o gateway recusa RELATE e travessias.",
   "search_graph_docker_title": "Setup Docker para Grafo",
   "search_graph_docker_desc": "Docker Compose com autenticação, que é o padrão: o servidor não sobe com a senha de root ou o segredo padrão. Entre em /signin, envie o token na requisição e rode o exemplo em um banco vazio.",
-  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.0\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
+  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?defina a senha do root}\n      AXON_SECRET: ${AXON_SECRET:?defina o segredo dos tokens}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='escolha-uma-senha-forte'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Aguarde o servidor responder antes de entrar\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
   "nav_search_ft": "Busca Textual",
   "nav_search_vector": "Busca Vetorial",
   "nav_search_geo": "Busca Geo",
@@ -2445,7 +2453,7 @@
   "jdbc_hibernate_title": "Dialeto Hibernate",
   "jdbc_hibernate_desc": "O AxonBaseDialect permite que o Hibernate ORM (versão 6.5+) persista entidades usando o driver JDBC com sql.translate=true. Adicione a dependência hibernate-core (escopo provided) e configure o dialeto, driver e URL. Todas as operações do Hibernate — persist, merge, remove, find, consultas HQL — funcionam de forma transparente. O esquema pode ser gerado automaticamente com hibernate.hbm2ddl.auto=create. O dialeto sobrescreve os mapeamentos de tipo, desabilita sequências e colunas de identidade, e configura time::now() como a função de timestamp atual.",
   "jdbc_hibernate_url": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true",
-  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.0</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
+  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.1</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
   "jdbc_hibernate_props": "# Configuração Hibernate\nhibernate.connection.driver_class = com.axonbase.jdbc.AxonDriver\nhibernate.connection.url = jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nhibernate.dialect = com.axonbase.jdbc.hibernate.AxonBaseDialect\nhibernate.hbm2ddl.auto = create",
   "jdbc_hibernate_entity": "@Entity\n@Table(name = \"person\")\npublic class Person {\n    @Id\n    public Long id;\n    @Column(name = \"name\")\n    public String name;\n    @Column(name = \"age\")\n    public Integer age;\n}",
   "jdbc_hibernate_crud": "SessionFactory sf = new Configuration()\n    .setProperty(\"hibernate.connection.driver_class\", \"com.axonbase.jdbc.AxonDriver\")\n    .setProperty(\"hibernate.connection.url\",\n        \"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\")\n    .setProperty(\"hibernate.dialect\", \"com.axonbase.jdbc.hibernate.AxonBaseDialect\")\n    .setProperty(\"hibernate.hbm2ddl.auto\", \"create\")\n    .addAnnotatedClass(Person.class)\n    .buildSessionFactory();\n\ntry (Session s = sf.openSession()) {\n    s.beginTransaction();\n    Person p = new Person();\n    p.id = System.nanoTime();\n    p.name = \"Alice\";\n    p.age = 30;\n    s.persist(p);\n    s.getTransaction().commit();\n}\n\n// HQL\nList<Person> results = sf.createSession()\n    .createQuery(\"from Person where age > :min\", Person.class)\n    .setParameter(\"min\", 25)\n    .list();\n\nsf.close();",
@@ -2479,7 +2487,7 @@
   "spring_intro": "O módulo spring-data-axonbase oferece um repositório Spring Data e um template programático para integrar aplicações Spring Boot com o AxonBase. Usa as anotações @AxonTable, @AxonId, @AxonField e @AxonEdge para mapear entidades Java para tabelas e relações de grafo.",
   "spring_dep_title": "Dependência Maven",
   "spring_dep_desc": "Adicione o módulo spring-data-axonbase ao classpath. Ele depende do axonbase-sdk-java e do spring-data-commons.",
-  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.1.0</version>\n</dependency>",
+  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.1.1</version>\n</dependency>",
   "spring_repo_title": "Repository (CRUD)",
   "spring_repo_desc": "SimpleAxonBaseRepository<T, ID> implementa Repository, CrudRepository e PagingAndSortingRepository. Métodos: save, findById, findAll, findAll(Sort), findAll(Pageable), count, deleteById, delete, existsById. Converte registros AxonQL em objetos Java automaticamente.",
   "spring_template_title": "AxonTemplate",
@@ -3180,7 +3188,7 @@
   ],
   "adminapi_ex_info_title": "Informações do servidor",
   "adminapi_ex_info_desc": "A resposta nunca inclui o segredo do JWT, a senha do root nem as chaves do S3. O objeto config está abreviado aqui.",
-  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.1.0\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
+  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.1.1\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
   "adminapi_ex_catalog_title": "Namespaces e tabelas",
   "adminapi_ex_catalog_desc": "index.kind é standard, unique, search, vector, geo ou columnar. schemaMode é SCHEMAFULL ou SCHEMALESS.",
   "adminapi_ex_catalog_code": "curl -s http://127.0.0.1:8000/admin/v1/namespaces -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"app\",\"databases\":[\"main\",\"other\"]}]\n\ncurl -s http://127.0.0.1:8000/admin/v1/databases/app/main/tables -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"person\",\"schemaMode\":\"SCHEMAFULL\",\n#   \"fields\":[{\"name\":\"name\",\"type\":\"string\"}],\n#   \"indexes\":[{\"name\":\"idx_name\",\"columns\":[\"name\"],\"kind\":\"unique\"}]}]",
@@ -4840,11 +4848,11 @@
   "backup_chain_title": "Backup em cadeia (formato v2)",
   "backup_chain_desc": "O backup completo e os incrementais formam uma cadeia. No restore, envie o completo seguido dos incrementais, na ordem, no mesmo corpo. O motor valida tudo antes de tocar na base: o primeiro segmento tem de ser completo, e o since de cada incremental tem de ser igual à versão do segmento anterior. Cadeia incompleta, fora de ordem, adulterada ou truncada responde com BACKUP_CHAIN_INVALID, BACKUP_CHECKSUM ou BACKUP_TRUNCATED e a base fica intacta. Restaurar só um incremental é recusado. Pelo AxonBase Enterprise o agente monta a cadeia e confere o sha256 de cada elo antes de enviar. Arquivos v1 ainda são aceitos, mas não escapam as chaves do índice COLUMNAR e perdem essas linhas em silêncio: refaça os backups v1 de tabelas com esse índice.",
   "backup_chain_code": "# completo, depois incrementais a partir da marca d'água devolvida em X-Axon-Backup-Version\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=full\" -H \"Authorization: Bearer $TOKEN\" -D full.h -o full.axbak\nWM=$(grep -i x-axon-backup-version full.h | tr -d '\\r' | awk '{print $2}')\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=incremental&since=$WM\" -H \"Authorization: Bearer $TOKEN\" -o inc1.axbak\n\n# restore: o corpo é a concatenação na ordem\ncat full.axbak inc1.axbak | curl -s -X POST \"http://127.0.0.1:8000/admin/v1/backups/restore?confirm=true&force=true\" -H \"Authorization: Bearer $TOKEN\" -H 'Content-Type: application/octet-stream' --data-binary @-",
-  "nav_limitations": "Limitações da 1.1.0",
-  "notice_text": "Antes de usar a 1.1.0 em produção, leia as limitações de segurança e a lista de recursos experimentais.",
+  "nav_limitations": "Limitações da 1.1.1",
+  "notice_text": "Antes de usar a 1.1.1 em produção, leia as limitações de segurança e a lista de recursos experimentais.",
   "notice_link": "Ver limitações",
-  "limitations_title": "Limitações da 1.1.0",
-  "limitations_intro": "Leia esta página antes de usar a 1.1.0 em produção. Ela reúne as limitações de segurança conhecidas, os recursos experimentais e o que ainda não foi verificado.",
+  "limitations_title": "Limitações da 1.1.1",
+  "limitations_intro": "Leia esta página antes de usar a 1.1.1 em produção. Ela reúne as limitações de segurança conhecidas, os recursos experimentais e o que ainda não foi verificado.",
   "limitations_security_title": "Limitações de segurança conhecidas",
   "limitations_warning": "Desde a 1.0.1, a condição de leitura vale na leitura por id, no FETCH, na leitura de um registro ligado, no JOIN e no LIVE SELECT. Mesmo assim, PERMISSIONS ainda não é uma fronteira de isolamento completa: veja os casos abaixo.",
   "limitations_col_issue": "Limitação",
@@ -4975,7 +4983,7 @@
     "CANCEL SAGA não desfaz a escrita em registro com chave tipada, lista ou objeto: o comando devolve erro e a SAGA fica em COMPENSATING.",
     "BEGIN SAGA com um nome sem definição é aceito, sem participantes.",
     "O pacote publicado para Spring Data não traz repositórios, template nem anotações.",
-    "Na 1.0.5, a escrita de registros novos em um nó ficou cerca de 12% mais lenta com 1 thread e 6% com 8 threads, comparada à 0.10.1. Esse número não foi medido de novo na 1.1.0.",
+    "Na 1.0.5, a escrita de registros novos em um nó ficou cerca de 12% mais lenta com 1 thread e 6% com 8 threads, comparada à 0.10.1. Esse número não foi medido de novo na 1.1.1.",
     "Os portões de shards e de resiliência não foram executados no código desta versão, e a recuperação de desastre nunca foi testada contra um armazenamento S3 real.",
     "Num índice COLUMNAR de tabela com ids de texto, duas linhas podem receber a mesma chave, e uma apaga a entrada da outra: os agregados respondidos pelo índice contam uma linha a menos, e a igualdade pode deixá-la de fora. Recriar o índice não resolve.",
     "Uma consulta em andamento quando um índice COLUMNAR é redefinido ou apagado pode terminar com resultado parcial. Constatado por leitura do código, sem reprodução.",
@@ -4986,8 +4994,8 @@
     "SELECT * FROM numa tabela de arestas devolve lista vazia: leia as arestas por travessia.",
     "A consulta ao vivo não avisa quando um registro deixa de atender ao WHERE."
   ],
-  "limitations_full": "A lista completa e os passos de atualização estão nas notas da 1.1.0",
-  "spring_notice": "Atenção: na 1.1.0, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC.",
+  "limitations_full": "A lista completa e os passos de atualização estão nas notas da 1.1.1",
+  "spring_notice": "Atenção: na 1.1.1, o pacote axonbase-spring-data publicado não traz repositórios, template nem anotações. O que esta página descreve não funciona com o pacote do Maven Central. Para Java, use o SDK ou o driver JDBC.",
   "nav_enterprise": "AxonBase Enterprise",
   "nav_data_agent": "Data Agent",
   "nav_data_dashboards": "Dashboards e agendamentos",
@@ -5002,7 +5010,7 @@
           "type": "ul",
           "items": [
             "AxonBase Enterprise 0.13.0.",
-            "AxonBase 1.0.2 ou mais novo no cluster; use a 1.1.0 em produção.",
+            "AxonBase 1.0.2 ou mais novo no cluster; use a 1.1.1 em produção.",
             "Agente de cluster 0.12.0 ou mais novo, com credencial capaz de criar tokens de serviço.",
             "Um provedor de modelo configurado: OpenAI, Anthropic, OpenRouter ou Ollama."
           ]
@@ -5439,7 +5447,7 @@
         {
           "type": "ul",
           "items": [
-            "AxonBase 1.0.2 ou mais novo para todos os recursos; use a 1.1.0 em produção.",
+            "AxonBase 1.0.2 ou mais novo para todos os recursos; use a 1.1.1 em produção.",
             "Docker Compose para subir o painel.",
             "O primeiro acesso é com o usuário root e a senha root, e a troca é obrigatória. Troque antes de abrir o painel para a rede."
           ]
