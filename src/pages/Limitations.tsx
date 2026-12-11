@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-const NOTES_URL = "https://github.com/axonbase/axonbase/blob/v1.1.1/docs/notas-1.1.1.md";
+const NOTES_URL = "https://github.com/axonbase/axonbase/blob/v1.1.2/docs/notas-1.1.2.md";
 
 export default function Limitations() {
   const { t } = useTranslation();

@@ -1337,8 +1337,8 @@
   "cert_temp_flow_desc": "Complete mTLS login or certificate.complete, use the axontc_ credential with the same user in signin, and authenticate the session with the returned JWT.",
   "cert_credential_code": "https://127.0.0.1:8443/certificate/login/icp_brasil?ns=test&db=dev",
   "cert_datagrip_title": "11. Configure DataGrip with JDBC and mTLS",
-  "cert_datagrip_desc": "Use the already distributed axonbase-jdbc-1.1.1-all.jar artifact and the com.axonbase.jdbc.AxonDriver class. For local development, use ws:// on port 8080: there is no TLS, certificate, or truststore to configure. Generate an axontc_ credential immediately before Test Connection and use it as the password. For WSS on port 8443, the DataGrip JVM must trust the server CA, so provide the truststore using an absolute path. Use WSS where the connection needs TLS.",
-  "cert_datagrip_code": "# DataGrip > Driver\nDriver file: /absolute/path/to/axonbase-jdbc-1.1.1-all.jar\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# Local development: DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8080/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=newly_generated_axontc_\n\n# WSS: create a persistent truststore for the server certificate.\nmkdir -p \"$HOME/.axonbase\"\nkeytool -importcert -noprompt -alias axonbase-dev-ca \\\n  -file /absolute/path/to/axonbase/certs/ca/dev-ca.crt \\\n  -keystore \"$HOME/.axonbase/server-truststore.jks\" \\\n  -storepass changeit\n\n# DataGrip > General\nURL=jdbc:axonbase:wss://127.0.0.1:8443/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=newly_generated_axontc_\n\n# DataGrip > Options or Advanced\ntruststore=/Users/your-user/.axonbase/server-truststore.jks\ntruststorePassword=changeit",
+  "cert_datagrip_desc": "Use the already distributed axonbase-jdbc-1.1.2-all.jar artifact and the com.axonbase.jdbc.AxonDriver class. For local development, use ws:// on port 8080: there is no TLS, certificate, or truststore to configure. Generate an axontc_ credential immediately before Test Connection and use it as the password. For WSS on port 8443, the DataGrip JVM must trust the server CA, so provide the truststore using an absolute path. Use WSS where the connection needs TLS.",
+  "cert_datagrip_code": "# DataGrip > Driver\nDriver file: /absolute/path/to/axonbase-jdbc-1.1.2-all.jar\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# Local development: DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8080/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=newly_generated_axontc_\n\n# WSS: create a persistent truststore for the server certificate.\nmkdir -p \"$HOME/.axonbase\"\nkeytool -importcert -noprompt -alias axonbase-dev-ca \\\n  -file /absolute/path/to/axonbase/certs/ca/dev-ca.crt \\\n  -keystore \"$HOME/.axonbase/server-truststore.jks\" \\\n  -storepass changeit\n\n# DataGrip > General\nURL=jdbc:axonbase:wss://127.0.0.1:8443/rpc/ws?ns=test&db=dev\nUser=11111111111\nPassword=newly_generated_axontc_\n\n# DataGrip > Options or Advanced\ntruststore=/Users/your-user/.axonbase/server-truststore.jks\ntruststorePassword=changeit",
   "jdbc_title": "JDBC Driver",
   "jdbc_intro": "JDBC (Java Database Connectivity) connects Java applications and SQL tools to the AxonBase WebSocket JSON-RPC.",
   "jdbc_url_title": "URL JDBC",
@@ -1346,10 +1346,10 @@
   "jdbc_url_code": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev",
   "jdbc_driver_title": "Dependency",
   "jdbc_driver_desc": "Add the axonbase-jdbc module to the application classpath.",
-  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.1</version>\n</dependency>",
+  "jdbc_driver_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.2</version>\n</dependency>",
   "jdbc_datagrip_title": "DataGrip e DBeaver",
-  "jdbc_datagrip_desc": "In DataGrip and DBeaver the driver needs the jar with all dependencies, axonbase-jdbc-1.1.1-all.jar. The axonbase-jdbc-1.1.1.jar without the -all does not include the SDK and fails with \"Driver class com.axonbase.sdk.AxonSdkException not found\". Register the jar, the com.axonbase.jdbc.AxonDriver class and the URL below. Use 1.1.1 or newer: on 1.1.0 the connection passed and the query failed.",
-  "jdbc_datagrip_code": "# 1. Download the jar with all dependencies (the -all one)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.1.1/axonbase-jdbc-1.1.1-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, then:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=the password set in AXON_ROOT_PASSWORD\n\n# 4. Since 1.0.6, SELECT 1 and SELECT 'keep alive' work.\n#    The connection test and DataGrip's default keep-alive query\n#    do not need to change. On 1.0.5 or earlier, set the\n#    keep-alive query to RETURN 1.",
+  "jdbc_datagrip_desc": "In DataGrip and DBeaver the driver needs the jar with all dependencies, axonbase-jdbc-1.1.2-all.jar. The axonbase-jdbc-1.1.2.jar without the -all does not include the SDK and fails with \"Driver class com.axonbase.sdk.AxonSdkException not found\". Register the jar, the com.axonbase.jdbc.AxonDriver class and the URL below. Use 1.1.2 or newer: on 1.1.0 the connection passed and the query failed.",
+  "jdbc_datagrip_code": "# 1. Download the jar with all dependencies (the -all one)\nhttps://repo1.maven.org/maven2/com/axondatabase/axonbase-jdbc/1.1.2/axonbase-jdbc-1.1.2-all.jar\n\n# 2. DataGrip > Drivers > + > Driver Files, then:\nDriver class: com.axonbase.jdbc.AxonDriver\n\n# 3. DataGrip > General\nURL=jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\nUser=root\nPassword=the password set in AXON_ROOT_PASSWORD\n\n# 4. Since 1.0.6, SELECT 1 and SELECT 'keep alive' work.\n#    The connection test and DataGrip's default keep-alive query\n#    do not need to change. On 1.0.5 or earlier, set the\n#    keep-alive query to RETURN 1.",
   "jdbc_examples_title": "Query",
   "jdbc_examples_desc": "The API follows java.sql.Connection and Statement interfaces.",
   "jdbc_example_java": "Class.forName(\"com.axonbase.jdbc.AxonDriver\");\ntry (Connection c = DriverManager.getConnection(\"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev\", \"root\", \"root\"); Statement s = c.createStatement(); ResultSet rs = s.executeQuery(\"SELECT * FROM person\")) {\n  while (rs.next()) System.out.println(rs.getString(\"name\"));\n}",
@@ -1455,7 +1455,7 @@
     }
   ],
   "changelog_title": "Changelog",
-  "changelog_intro": "Changes by version. The current AxonBase release is 1.1.1, and the current AxonBase Enterprise release is 0.13.0.",
+  "changelog_intro": "Changes by version. The current AxonBase release is 1.1.2, and the current AxonBase Enterprise release is 0.13.0.",
   "changelog_versions": [
     {
       "version": "0.1.0-SNAPSHOT",
@@ -1789,6 +1789,16 @@
         "JDBC driver: query results now answer what DataGrip and DBeaver ask before reading values (getType, concurrency, fetch size, getStatement). On 1.1.0 the connection test passed and the first query failed with \"method getType not supported by this driver\".",
         "The driver also reads dates, decimals and short numbers (getTimestamp, getBigDecimal, getShort, getObject with a class), and the Large methods of Statement work. The server does not change."
       ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-12-11",
+      "changes": [
+        "Graphs: ->edge[WHERE ...] now filters the traversal. The condition used to be ignored. The filter cannot see edges hidden by FOR select.",
+        "Vector search with WHERE, PERMISSIONS or Data Rules returns the records that pass the filter, not only those among the index candidates.",
+        "REMOVE TABLE deletes what every index stored. A recreated table returned no results in vector search, and a columnar index still summed the removed values.",
+        "Python SDK: new axonbase.langchain and axonbase.agno adapters, synchronous and asynchronous, plus AxonBaseStore. The 1.1.1 LangChain adapter overwrote documents written without ids."
+      ]
     }
   ],
   "sdk_overview_title": "SDKs",
@@ -1797,32 +1807,32 @@
     {
       "name": "Java",
       "desc": "Reference SDK in the axonbase-sdk-java module.",
-      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.1.1"
+      "install": "mvn dependency:get -Dartifact=com.axondatabase:axonbase-sdk-java:1.1.2"
     },
     {
       "name": "Node.js",
       "desc": "TypeScript client for Node.js.",
-      "install": "npm install @axonbase/sdk@1.1.1"
+      "install": "npm install @axonbase/sdk@1.1.2"
     },
     {
       "name": "Python",
       "desc": "Async Python client.",
-      "install": "python -m pip install axonbase-sdk==1.1.1"
+      "install": "python -m pip install axonbase-sdk==1.1.2"
     },
     {
       "name": "Go",
       "desc": "Go client.",
-      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.1.1"
+      "install": "go get github.com/axonbase/axonbase/axonbase-sdk-go@v1.1.2"
     },
     {
       "name": ".NET",
       "desc": "C# client for .NET.",
-      "install": "dotnet add package AxonBase.Sdk --version 1.1.1"
+      "install": "dotnet add package AxonBase.Sdk --version 1.1.2"
     },
     {
       "name": "Rust",
       "desc": "Async Rust client.",
-      "install": "cargo add axonbase-sdk@1.1.1"
+      "install": "cargo add axonbase-sdk@1.1.2"
     },
     {
       "name": "PHP",
@@ -1832,7 +1842,7 @@
     {
       "name": "Ruby / Rails",
       "desc": "Ruby client for Rails.",
-      "install": "gem install axonbase-sdk -v 1.1.1"
+      "install": "gem install axonbase-sdk -v 1.1.2"
     }
   ],
   "sdk_java_title": "Java SDK",
@@ -2300,10 +2310,10 @@
   "search_ft_query_desc": "Use the @@ operator for text search: every term must match. search::score() returns the BM25 score for the projection and ORDER BY (inside WHERE it is still 0). search::highlight(field) returns the text with matched words wrapped in <em> and </em>. Without ORDER BY, results are not sorted by relevance.",
   "search_ft_query_code": "SELECT id, title,\n       search::score() AS relevance,\n       search::highlight(body) AS snippet\n  FROM articles\n WHERE body @@ 'machine learning'\n ORDER BY relevance DESC\n LIMIT 20;",
   "search_ft_limits_title": "Limits worth knowing",
-  "search_ft_limits_desc": "In 1.1.1, besides reading the index, @@ checks the text: every typed word (case-insensitive) must appear in the field, stopwords included. There is no accent folding, phrase search, OR between terms, typo tolerance or per-field boosting. The stemmer strips one suffix from a short list and helps little: in Portuguese, motorista does not find motoristas, nor the other way around. The index and the score apply when @@ is the whole condition or an AND part; with OR, or without a ready SEARCH index, only text comparison happens and search::score() is 0. Partitioned tables reject SEARCH indexes, and the shard gateway rejects text search.",
+  "search_ft_limits_desc": "In 1.1.2, besides reading the index, @@ checks the text: every typed word (case-insensitive) must appear in the field, stopwords included. There is no accent folding, phrase search, OR between terms, typo tolerance or per-field boosting. The stemmer strips one suffix from a short list and helps little: in Portuguese, motorista does not find motoristas, nor the other way around. The index and the score apply when @@ is the whole condition or an AND part; with OR, or without a ready SEARCH index, only text comparison happens and search::score() is 0. Partitioned tables reject SEARCH indexes, and the shard gateway rejects text search.",
   "search_ft_docker_title": "Docker Setup for Full-Text Search",
   "search_ft_docker_desc": "Docker Compose example: start the server, sign in as root and create the analyzer, the index and sample data through /sql.",
-  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER my_analyzer LOWERCASE STOPWORDS \"the\", \"a\", \"of\";\n#   CREATE INDEX articles_body ON TABLE articles COLUMNS body SEARCH ANALYZER my_analyzer;\n#   CREATE articles:1 CONTENT {title: \"Intro to ML\", body: \"Machine learning is transforming industries\"};\n#   SELECT title, search::score() AS relevance FROM articles WHERE body @@ \"learning\" ORDER BY relevance DESC;\n# '",
+  "search_ft_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.2\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE ANALYZER my_analyzer LOWERCASE STOPWORDS \"the\", \"a\", \"of\";\n#   CREATE INDEX articles_body ON TABLE articles COLUMNS body SEARCH ANALYZER my_analyzer;\n#   CREATE articles:1 CONTENT {title: \"Intro to ML\", body: \"Machine learning is transforming industries\"};\n#   SELECT title, search::score() AS relevance FROM articles WHERE body @@ \"learning\" ORDER BY relevance DESC;\n# '",
   "search_vector_subtitle": "Replace Qdrant and Pinecone: native HNSW nearest neighbor search with configurable dimensions and distance functions.",
   "search_vector_scenario_title": "Scenario: AI Product Embeddings",
   "search_vector_scenario_desc": "An AI agent built with LangChain embeds product descriptions into 384-dimensional vectors. When a user asks about similar items, the agent needs semantic search over those embeddings. AxonBase serves it with a native HNSW index, with no separate vector database.",
@@ -2311,7 +2321,7 @@
   "search_vector_hnsw_desc": "HNSW (Hierarchical Navigable Small World) builds a multi-layer graph whose upper layers are sparser. Search starts at the top and descends to the layer holding every vector, finding approximate neighbors without comparing the query to each record. Set DIMENSION and DIST (cosine, euclidean or manhattan; euclidean when DIST is omitted). After DIST you may add M (links per node, default 8), EFC (build candidates, default 32) and EFS (search candidates, default 32).",
   "search_vector_index_code": "-- use your model dimension (4 here, for the example only)\nCREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 4 DIST cos;",
   "search_vector_query_title": "Querying Vector Similarity",
-  "search_vector_query_desc": "Order by vector::distance::cosine() (lower is closer) and use LIMIT. The HNSW index is used when the function itself is the first ORDER BY term; ordering by the alias computes exact distances by reading the table. The query vector must match the index dimension, otherwise distances come back null with no error. Other WHERE filters may run after candidates are picked, so the query can return fewer rows than LIMIT. Without LIMIT, an index search returns at most the larger of EFS and 80.",
+  "search_vector_query_desc": "Order by vector::distance::cosine() (lower is closer) and use LIMIT. The HNSW index is used when the function itself is the first ORDER BY term; ordering by the alias computes exact distances by reading the table. The query vector must match the index dimension, otherwise distances come back null with no error. With other WHERE filters, if fewer index candidates than LIMIT pass them, the query reads the table and returns the complete answer. Without LIMIT, an index search returns at most the larger of EFS and 80.",
   "search_vector_query_code": "LET $q = [0.11, 0.44, 0.76, 0.35];\n\nSELECT id, content, vector::distance::cosine(embedding, $q) AS distance\n  FROM knowledge_chunks\n ORDER BY vector::distance::cosine(embedding, $q) ASC\n LIMIT 5;",
   "search_vector_hybrid_title": "Hybrid Search: Text + Vector",
   "search_vector_hybrid_desc": "With a SEARCH index on the text and an HNSW index on the vector, a WHERE with exactly these two conditions, content @@ 'terms' AND embedding @@ $q, runs a hybrid search: text picks the candidates and search::score() adds normalized BM25 (0 to 1) to cosine similarity (0 to 1). Order by that score. With a third condition, the score is text only again.",
@@ -2342,7 +2352,7 @@
   "search_vector_roadmap_python": "# PSEUDOCODIGO ILUSTRATIVO: recurso planejado, nao executavel\n# Nenhuma API de PDF do AxonBase e importada ou existe neste exemplo.\ns3 = configured_s3_client(credentials)\nfor object_ref in s3.discover_objects(bucket, suffix='.pdf'):\n    pdf_bytes = s3.download(object_ref)\n    text = extract_pdf_text(pdf_bytes)\n    chunks = deterministic_chunks(text, size=800, overlap=120)\n    embeddings = embedding_provider.embed_documents(chunks)  # LangChain/Agno na aplicacao\n\n    document_id = insert_document(object_ref, text)\n    for position, (chunk, embedding) in enumerate(zip(chunks, embeddings)):\n        insert_chunk_and_embedding(document_id, position, chunk, embedding)\n\ncreate_hnsw_index()\nresults = retrieve_nearest_chunks(query_embedding)",
   "search_vector_docker_title": "Docker Compose Example for Vector Search",
   "search_vector_docker_desc": "Run AxonBase with vector search for AI embeddings.",
-  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Example\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
+  "search_vector_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.2\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"axonbase_data:/data\"]\nvolumes:\n  axonbase_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE INDEX knowledge_embedding ON TABLE knowledge_chunks COLUMNS embedding HNSW DIMENSION 3 DIST cos;\n#   CREATE knowledge_chunks:doc1 CONTENT {content: \"Example\", embedding: [0.1, 0.2, 0.3]};\n#   SELECT id, content, vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) AS distance\n#     FROM knowledge_chunks ORDER BY vector::distance::cosine(embedding, [0.15, 0.25, 0.35]) LIMIT 5;\n# '",
   "search_geo_subtitle": "Replace dedicated geo services: native spatial indexing and distance queries on GeoJSON points for real-time location search.",
   "search_geo_scenario_title": "Scenario: Delivery App",
   "search_geo_scenario_desc": "A food delivery app needs to find restaurants within a 5 km radius of the user's location, ordered by distance. AxonBase replaces a dedicated geo service like MongoDB Geo or Elastic Geo with a native index on H3, Uber's hierarchical hexagonal grid.",
@@ -2368,7 +2378,7 @@
   "search_geo_migration_desc": "GEO indexes in the geohash format are rebuilt in the background, with no command, when the new version opens the database or restores an old backup. During the rebuild EXPLAIN shows FULL_SCAN, with correct but slower results. In a cluster, every node must run the same version; coming from 0.10.x or earlier, upgrade with all of them stopped. Going back to 0.10.x rebuilds the geohash index; on versions before 0.10, drop and recreate the GEO indexes.",
   "search_geo_docker_title": "Docker Setup for Geospatial Search",
   "search_geo_docker_desc": "Complete Docker Compose example with authentication, a GEO index on a restaurant table and a distance query.",
-  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the JWT secret}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
+  "search_geo_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.2\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the JWT secret}\n    volumes: [geo_data:/data]\nvolumes:\n  geo_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin \\\n#   -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql \\\n#   -H \"Authorization: Bearer $TOKEN\" -H 'Axon-Ns: app' -H 'Axon-Db: main' \\\n#   --data-binary 'CREATE INDEX restaurant_location ON TABLE restaurant COLUMNS location GEO;\n#     CREATE restaurant CONTENT {name: \"Pizza Place\", location: geometry::point(-46.6333, -23.5505)};\n#     SELECT name, geo::distance(location, geometry::point(-46.6560, -23.5610)) AS dist FROM restaurant;'",
   "search_graph_subtitle": "Replace Neo4j and Dgraph: native directed adjacency edges with single-line AxonQL traversal, no JOINs.",
   "search_graph_scenario_title": "Scenario: Friend-of-Friend in Social Network",
   "search_graph_scenario_desc": "A social network needs to find friends of friends for a recommendation engine. In a traditional relational database, this requires 3 JOINs. AxonBase replaces a dedicated graph database with native adjacency edges and a concise traversal language.",
@@ -2381,11 +2391,11 @@
   "search_graph_axonql_title": "AxonBase: AxonQL in 1 Line",
   "search_graph_axonql_desc": "AxonQL walks edges with arrows: ->type->table follows outgoing edges, <-type<-table follows incoming ones and <-> covers both directions. Friends of friends fit in one line, with no JOINs. Traversal does not remove duplicates, nor does it exclude the starting record or direct friends. When the number of hops is not fixed, use graph::connected, graph::path and graph::trail, which look for the shortest path (default: up to 10 hops, along the arrows).",
   "search_graph_axonql_code": "-- Run on an empty database: CREATE refuses a record that already exists\nCREATE person:1 CONTENT {name: \"Alice\"};\nCREATE person:2 CONTENT {name: \"Bob\"};\nCREATE person:3 CONTENT {name: \"Charlie\"};\nCREATE person:4 CONTENT {name: \"Diana\"};\n\nRELATE person:1->knows->person:2;\nRELATE person:2->knows->person:3;\nRELATE person:3->knows->person:4;\n\n-- Alice's friends of friends, in one line\nSELECT ->knows->person->knows->person.name AS friends_of_friends FROM person:1;\n-- Result: {\"friends_of_friends\": \"Charlie\"}\n\n-- Can Alice reach Diana? (3 hops)\nRETURN graph::connected(person:1, person:4, \"knows\", 10);\n-- Result: true\n\n-- Shortest path from Alice to Diana\nRETURN graph::path(person:1, person:4, \"knows\", 10);\n-- Result: [\"person:1\", \"person:2\", \"person:3\", \"person:4\"]\n\n-- 1 hop is not enough\nRETURN graph::connected(person:1, person:4, \"knows\", 1);\n-- Result: false\n\n-- Against the arrow direction\nRETURN graph::connected(person:4, person:1, \"knows\", 10, \"in\");\n-- Result: true",
-  "search_graph_limits_title": "Limits in 1.1.1",
+  "search_graph_limits_title": "Limits in 1.1.2",
   "search_graph_limits_desc": "Read PERMISSIONS apply to the fields of a linked record and to FETCH, but traversals, graph::connected and graph::path still show the ids and links of denied records. On an edge table without write PERMISSIONS, any writer can create edges, which grants reading when a condition walks the graph. Data rules do not restrict RELATE and UNRELATE and do not mask edge properties. A record id stored in a field is read back as text: use edges for anything you need to navigate, and FETCH on the column computed by the traversal. CANCEL SAGA does not undo UNRELATE nor restore edges removed by a DELETE. Dropping a partition does not remove edges. On a sharded table, an experimental feature, the gateway refuses RELATE and traversals.",
   "search_graph_docker_title": "Docker Setup for Graph",
   "search_graph_docker_desc": "Docker Compose with authentication, which is the default: the server does not start with the default root password or secret. Sign in at /signin, send the token with the request and run the example on an empty database.",
-  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.1\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
+  "search_graph_docker_code": "services:\n  axonbase:\n    image: axonbase/axonbase:1.1.2\n    ports: [\"8000:8000\"]\n    environment:\n      AXON_ROOT_PASSWORD: ${AXON_ROOT_PASSWORD:?set the root password}\n      AXON_SECRET: ${AXON_SECRET:?set the token secret}\n    volumes: [\"graph_data:/data\"]\nvolumes:\n  graph_data:\n\n# export AXON_ROOT_PASSWORD='choose-a-strong-password'\n# export AXON_SECRET=\"$(openssl rand -hex 32)\"\n# docker compose up -d\n# Wait until the server responds before signing in\n# TOKEN=$(curl -s -X POST http://127.0.0.1:8000/signin -H 'Content-Type: application/json' \\\n#   -d \"{\\\"user\\\":\\\"root\\\",\\\"pass\\\":\\\"$AXON_ROOT_PASSWORD\\\"}\" | jq -r .token)\n# curl -X POST http://127.0.0.1:8000/sql -H \"Authorization: Bearer $TOKEN\" \\\n#   -H 'Axon-Ns: app' -H 'Axon-Db: main' --data-binary '\n#   CREATE TABLE user (name STRING);\n#   CREATE user:1 CONTENT {name: \"Alice\"};\n#   CREATE user:2 CONTENT {name: \"Bob\"};\n#   RELATE user:1->friend->user:2;\n#   SELECT VALUE ->friend->user FROM user:1;\n# '",
   "nav_search_ft": "Full-Text Search",
   "nav_search_vector": "Vector Search",
   "nav_search_geo": "Geo Search",
@@ -2435,17 +2445,17 @@
   "search_graph_join_desc": "Compare traditional SQL JOINs with AxonQL graph traversal.",
   "search_graph_sql": "SELECT u2.name FROM users u1 JOIN friendships f1 ON u1.id = f1.user_id JOIN friendships f2 ON f1.friend_id = f2.user_id JOIN users u2 ON f2.friend_id = u2.id WHERE u1.id = 1;",
   "search_vector_python_sdk_title": "Python SDK Integration",
-  "search_vector_python_sdk_desc": "The Python SDK (pip install axonbase-sdk, Python 3.10 or later) provides AxonBaseVectorStore for async vector operations. With authentication on, call signin and then authenticate. Each vector must have exactly \"dimensions\" values. Call ensure_schema() only at creation, since redefining the index rebuilds it. The class does not filter by metadata.",
-  "search_vector_python_sdk_code": "import asyncio\nimport os\n\nfrom axonbase import Axon\nfrom axonbase.vectorstore import AxonBaseVectorStore, VectorRecord\n\nasync def main():\n    axon = await Axon.connect(\"ws://127.0.0.1:8000/rpc/ws\")\n    token = await axon.signin(\"root\", os.environ[\"AXON_ROOT_PASSWORD\"])\n    await axon.authenticate(token)\n    await axon.use(\"app\", \"main\")\n\n    store = AxonBaseVectorStore(\n        axon=axon,\n        collection=\"knowledge_chunks\",\n        dimensions=4,\n        distance=\"cosine\",\n    )\n    await store.ensure_schema()\n\n    record = VectorRecord(\n        id=\"doc1_chunk1\",\n        content=\"AxonBase supports HNSW indexes for ANN vector search\",\n        embedding=[0.12, 0.45, 0.78, 0.33],\n        metadata={\"source\": \"s3://docs/manual.pdf\", \"page\": 12},\n        source_uri=\"s3://docs/manual.pdf\",\n        chunk_index=0,\n    )\n    await store.upsert([record])\n\n    results = await store.similarity_search_by_vector(\n        vector=[0.11, 0.44, 0.76, 0.35],\n        limit=5,\n    )\n    for r in results:\n        print(f\"{r.id}: {r.content} (score: {r.score:.3f})\")\n\n    await axon.close()\n\nasyncio.run(main())",
+  "search_vector_python_sdk_desc": "With AxonBaseStore (pip install axonbase-sdk, Python 3.10 or newer) you store text and search with text, with no vectors generated in your application: the database calls the embedding provider. The table and the index are created on the first write. Every method has an asynchronous form with the a prefix, such as aadd_texts and asearch. The provider key stays in an environment variable of the server.",
+  "search_vector_python_sdk_code": "import os\nfrom axonbase.store import AxonBaseStore\n\nwith AxonBaseStore(\"http://127.0.0.1:8000\", password=os.environ[\"AXON_ROOT_PASSWORD\"],\n                   table=\"manual\") as store:\n    # only once: the server generates the vectors and reads OPENAI_API_KEY from its own environment\n    store.define_embedding(\"https://api.openai.com/v1/embeddings\",\n                           model=\"text-embedding-3-small\", dimensions=1536,\n                           key_env=\"OPENAI_API_KEY\")\n    store.add_texts([\"The backup runs every day at 2 a.m.\"], metadatas=[{\"area\": \"ops\"}])\n    for hit in store.search(\"when does the backup run?\", k=1, filter={\"area\": \"ops\"}):\n        print(hit.text, hit.score)",
   "search_vector_openai_title": "OpenAI Embeddings Integration",
   "search_vector_openai_desc": "Use the OpenAIEmbedder to convert text into vectors before storing and searching. It wraps the OpenAI API for async embedding generation.",
   "search_vector_openai_code": "import asyncio\nimport os\n\nfrom axonbase import Axon\nfrom axonbase.openai_embeddings import OpenAIEmbedder\nfrom axonbase.vectorstore import AxonBaseVectorStore, VectorRecord\n\nasync def main():\n    axon = await Axon.connect(\"ws://127.0.0.1:8000/rpc/ws\")\n    token = await axon.signin(\"root\", os.environ[\"AXON_ROOT_PASSWORD\"])\n    await axon.authenticate(token)\n    await axon.use(\"app\", \"main\")\n    embedder = OpenAIEmbedder(model=\"text-embedding-3-small\")\n\n    texts = [\"AxonBase vector search guide\", \"How to build RAG pipelines\"]\n    embeddings = await embedder.embed_documents(texts)\n\n    store = AxonBaseVectorStore(\n        axon=axon,\n        collection=\"openai_knowledge\",\n        dimensions=len(embeddings[0]),\n    )\n    await store.ensure_schema()\n\n    records = [\n        VectorRecord(f\"doc_{i}\", text, emb, {})\n        for i, (text, emb) in enumerate(zip(texts, embeddings))\n    ]\n    await store.upsert(records)\n\n    query_vec = await embedder.embed_query(\"vector search\")\n    results = await store.similarity_search_by_vector(query_vec, limit=5)\n    for r in results:\n        print(r.content, r.score)\n    await axon.close()\n\nasyncio.run(main())",
   "search_vector_langchain_title": "LangChain Adapter",
-  "search_vector_langchain_desc": "The optional LangChain adapter exposes an AxonBaseVectorStore as a VectorStore, async methods only. Install with: pip install \"axonbase-sdk[langchain]\". Pass ids to aadd_documents when documents have no id: otherwise the adapter uses the list position and a later load overwrites the earlier one.",
-  "search_vector_langchain_code": "import asyncio\nimport os\n\nfrom langchain_core.documents import Document\nfrom langchain_core.embeddings import Embeddings\nfrom axonbase import Axon\nfrom axonbase.vectorstore import AxonBaseVectorStore\nfrom axonbase.integrations.langchain import AxonBaseLangChainVectorStore\n\nclass MyEmbeddings(Embeddings):\n    def embed_documents(self, texts):\n        return [[1.0, 0.0] if \"axon\" in t.lower() else [0.0, 1.0] for t in texts]\n    def embed_query(self, text):\n        return [1.0, 0.0] if \"axon\" in text.lower() else [0.0, 1.0]\n\nasync def main():\n    axon = await Axon.connect(\"ws://127.0.0.1:8000/rpc/ws\")\n    token = await axon.signin(\"root\", os.environ[\"AXON_ROOT_PASSWORD\"])\n    await axon.authenticate(token)\n    await axon.use(\"app\", \"main\")\n    store = AxonBaseVectorStore(axon, \"langchain_docs\", dimensions=2)\n    await store.ensure_schema()\n\n    lc_store = AxonBaseLangChainVectorStore(store, MyEmbeddings())\n    await lc_store.aadd_documents(\n        [Document(page_content=\"AxonBase vector retrieval\", metadata={\"topic\": \"ai\"})],\n        ids=[\"doc_retrieval\"],\n    )\n\n    results = await lc_store.asimilarity_search(\"AxonBase search\", k=5)\n    for doc in results:\n        print(doc.page_content, doc.metadata)\n    await axon.close()\n\nasyncio.run(main())",
+  "search_vector_langchain_desc": "axonbase.langchain.AxonBaseVectorStore is a LangChain VectorStore, synchronous and asynchronous: from_texts, add_documents, similarity_search (with score and MMR), as_retriever, get_by_ids, delete and metadata filters. Without the embedding parameter, the database generates the vectors. Install with: pip install \"axonbase-sdk[langchain]\". If you wrote documents without ids using the 1.1.1 adapter, load them again, because each batch overwrote the previous one.",
+  "search_vector_langchain_code": "import os\nfrom langchain_openai import OpenAIEmbeddings\nfrom axonbase.langchain import AxonBaseVectorStore\n\nstore = AxonBaseVectorStore.from_texts(\n    [\"The backup runs every day at 2 a.m. and is kept for 7 days.\"],\n    OpenAIEmbeddings(model=\"text-embedding-3-small\"),\n    url=\"http://127.0.0.1:8000\", password=os.environ[\"AXON_ROOT_PASSWORD\"],\n    table=\"manual_langchain\",\n)\n\nretriever = store.as_retriever(search_kwargs={\"k\": 1})\nprint(retriever.invoke(\"how long are the copies kept?\")[0].page_content)",
   "search_vector_agno_title": "Agno Adapter",
-  "search_vector_agno_desc": "The optional Agno adapter exposes an AxonBaseVectorStore as a VectorDb, with async methods and vector search only, no filters. Install with: pip install \"axonbase-sdk[agno]\". Pass an embedder with an embed_query method (OpenAIEmbedder works).",
-  "search_vector_agno_code": "import asyncio\nimport os\n\nfrom agno.knowledge.document import Document as AgnoDocument\nfrom axonbase import Axon\nfrom axonbase.vectorstore import AxonBaseVectorStore\nfrom axonbase.integrations.agno import AxonBaseAgnoVectorDb\n\nclass DemoEmbedder:\n    async def embed_query(self, query):\n        return [1.0, 0.0]\n\nasync def main():\n    axon = await Axon.connect(\"ws://127.0.0.1:8000/rpc/ws\")\n    token = await axon.signin(\"root\", os.environ[\"AXON_ROOT_PASSWORD\"])\n    await axon.authenticate(token)\n    await axon.use(\"app\", \"main\")\n    store = AxonBaseVectorStore(axon, \"agno_knowledge\", dimensions=2)\n\n    agno_db = AxonBaseAgnoVectorDb(store, embedder=DemoEmbedder())\n    await agno_db.async_create()\n\n    doc = AgnoDocument(\n        id=\"axon_guide\",\n        name=\"axon_guide\",\n        content=\"AxonBase knowledge retrieval and RAG pipelines\",\n        meta_data={\"framework\": \"agno\"},\n    )\n    doc.embedding = [1.0, 0.0]\n    await agno_db.async_insert(content_hash=\"h1\", documents=[doc])\n\n    results = await agno_db.async_search(\"AxonBase knowledge\", limit=5)\n    for r in results:\n        print(r.content, r.meta_data)\n    await axon.close()\n\nasyncio.run(main())",
+  "search_vector_agno_desc": "axonbase.agno.AxonBaseVectorDb is an Agno VectorDb for Knowledge and Agent, synchronous and asynchronous, with metadata filters (EQ, IN, GT, CONTAINS, AND, OR, NOT) and per-user separation. Without the embedder parameter, the database generates the vectors. Install with: pip install \"axonbase-sdk[agno]\".",
+  "search_vector_agno_code": "import os\nfrom agno.agent import Agent\nfrom agno.knowledge.embedder.openai import OpenAIEmbedder\nfrom agno.knowledge.knowledge import Knowledge\nfrom agno.models.openai import OpenAIChat\nfrom axonbase.agno import AxonBaseVectorDb\n\nknowledge = Knowledge(vector_db=AxonBaseVectorDb(\n    \"http://127.0.0.1:8000\", password=os.environ[\"AXON_ROOT_PASSWORD\"],\n    table=\"manual_agno\", embedder=OpenAIEmbedder(),\n))\nknowledge.insert(name=\"backup\", text_content=\"The backup runs every day at 2 a.m. and is kept for 7 days.\")\n\nagent = Agent(model=OpenAIChat(id=\"gpt-4o-mini\"), knowledge=knowledge, search_knowledge=True)\nagent.print_response(\"How long are the copies kept?\")",
   "jdbc_translate_title": "SQL Translation (sql.translate=true)",
   "jdbc_translate_desc": "The JDBC driver can translate standard SQL to AxonQL automatically. Enable with sql.translate=true in the JDBC URL.",
   "jdbc_translate_code": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true",
@@ -2453,7 +2463,7 @@
   "jdbc_hibernate_title": "Dialeto Hibernate",
   "jdbc_hibernate_desc": "The AxonBaseDialect allows Hibernate ORM (version 6.5+) to persist and query entities through the AxonBase JDBC driver.",
   "jdbc_hibernate_url": "jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true",
-  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.1</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
+  "jdbc_hibernate_maven": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-jdbc</artifactId>\n  <version>1.1.2</version>\n</dependency>\n<dependency>\n  <groupId>org.hibernate.orm</groupId>\n  <artifactId>hibernate-core</artifactId>\n  <version>6.5.3.Final</version>\n  <scope>provided</scope>\n</dependency>",
   "jdbc_hibernate_props": "# Hibernate Configuration\nhibernate.connection.driver_class = com.axonbase.jdbc.AxonDriver",
   "jdbc_hibernate_entity": "@Entity\n@Table(name = \"person\")\npublic class Person {\n    @Id\n    public Long id;\n    @Column(name = \"name\")\n    public String name;\n    @Column(name = \"age\")\n    public Integer age;\n}",
   "jdbc_hibernate_crud": "SessionFactory sf = new Configuration()\n    .setProperty(\"hibernate.connection.driver_class\", \"com.axonbase.jdbc.AxonDriver\")\n    .setProperty(\"hibernate.connection.url\",\n        \"jdbc:axonbase:ws://127.0.0.1:8000/rpc/ws?ns=test&db=dev&sql.translate=true\")\n    .setProperty(\"hibernate.dialect\", \"com.axonbase.jdbc.hibernate.AxonBaseDialect\")\n    .setProperty(\"hibernate.hbm2ddl.auto\", \"create\")\n    .addAnnotatedClass(Person.class)\n    .buildSessionFactory();\n\ntry (Session s = sf.openSession()) {\n    s.beginTransaction();\n    Person p = new Person();\n    p.id = System.nanoTime();\n    p.name = \"Alice\";\n    p.age = 30;\n    s.persist(p);\n    s.getTransaction().commit();\n}\n\n// HQL\nList<Person> results = sf.createSession()\n    .createQuery(\"from Person where age > :min\", Person.class)\n    .setParameter(\"min\", 25)\n    .list();\n\nsf.close();",
@@ -2487,7 +2497,7 @@
   "spring_intro": "The spring-data-axonbase module offers a Spring Data repository and template for AxonBase using the WebSocket JSON-RPC SDK.",
   "spring_dep_title": "Maven Dependency",
   "spring_dep_desc": "Add the spring-data-axonbase module to the classpath. It depends on the axonbase-sdk-java module.",
-  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.1.1</version>\n</dependency>",
+  "spring_dep_code": "<dependency>\n  <groupId>com.axondatabase</groupId>\n  <artifactId>axonbase-spring-data</artifactId>\n  <version>1.1.2</version>\n</dependency>",
   "spring_repo_title": "Repository (CRUD)",
   "spring_repo_desc": "SimpleAxonBaseRepository<T, ID> implements Repository, CrudRepository, and PagingAndSortingRepository.",
   "spring_template_title": "AxonTemplate",
@@ -3188,7 +3198,7 @@
   ],
   "adminapi_ex_info_title": "Server information",
   "adminapi_ex_info_desc": "The response never includes the JWT secret, the root password or the S3 keys. The config object is shortened here.",
-  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.1.1\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
+  "adminapi_ex_info_code": "curl -s http://127.0.0.1:8000/admin/v1/info -H \"Authorization: Bearer $TOKEN\"\n\n# {\"version\":\"1.1.2\",\"nodeId\":\"local\",\"clusterId\":\"local\",\"role\":\"LEADER\",\n#  \"uptimeSeconds\":120,\"mode\":\"standalone\",\n#  \"config\":{\"path\":\"/data\",\"port\":8000,\"bind\":\"0.0.0.0\",\"requireAuth\":true,\n#            \"queryTimeoutMs\":30000,\"txnTimeoutMs\":300000,\"rateLimit\":0,\n#            \"tls\":false,\"httpThreads\":32,\"s3Configured\":false, ...}}",
   "adminapi_ex_catalog_title": "Namespaces and tables",
   "adminapi_ex_catalog_desc": "index.kind is one of standard, unique, search, vector, geo or columnar. schemaMode is SCHEMAFULL or SCHEMALESS.",
   "adminapi_ex_catalog_code": "curl -s http://127.0.0.1:8000/admin/v1/namespaces -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"app\",\"databases\":[\"main\",\"other\"]}]\n\ncurl -s http://127.0.0.1:8000/admin/v1/databases/app/main/tables -H \"Authorization: Bearer $TOKEN\"\n# [{\"name\":\"person\",\"schemaMode\":\"SCHEMAFULL\",\n#   \"fields\":[{\"name\":\"name\",\"type\":\"string\"}],\n#   \"indexes\":[{\"name\":\"idx_name\",\"columns\":[\"name\"],\"kind\":\"unique\"}]}]",
@@ -4848,11 +4858,11 @@
   "backup_chain_title": "Chained backup (format v2)",
   "backup_chain_desc": "The full backup and the incrementals form a chain. To restore, send the full backup followed by the incrementals, in order, in the same body. The engine validates everything before touching the database: the first segment must be a full one, and each incremental's since must equal the version of the previous segment. An incomplete, out-of-order, tampered or truncated chain answers BACKUP_CHAIN_INVALID, BACKUP_CHECKSUM or BACKUP_TRUNCATED and the database stays intact. Restoring a lone incremental is refused. Through AxonBase Enterprise the agent builds the chain and checks each link's sha256 before sending. v1 files are still accepted, but they do not escape COLUMNAR index keys and silently lose those lines: take v1 backups of tables with that index again.",
   "backup_chain_code": "# full, then incrementals from the watermark returned in X-Axon-Backup-Version\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=full\" -H \"Authorization: Bearer $TOKEN\" -D full.h -o full.axbak\nWM=$(grep -i x-axon-backup-version full.h | tr -d '\\r' | awk '{print $2}')\ncurl -s \"http://127.0.0.1:8000/admin/v1/backups/export?type=incremental&since=$WM\" -H \"Authorization: Bearer $TOKEN\" -o inc1.axbak\n\n# restore: the body is the concatenation in order\ncat full.axbak inc1.axbak | curl -s -X POST \"http://127.0.0.1:8000/admin/v1/backups/restore?confirm=true&force=true\" -H \"Authorization: Bearer $TOKEN\" -H 'Content-Type: application/octet-stream' --data-binary @-",
-  "nav_limitations": "1.1.1 limitations",
-  "notice_text": "Before using 1.1.1 in production, read the security limitations and the list of experimental features.",
+  "nav_limitations": "1.1.2 limitations",
+  "notice_text": "Before using 1.1.2 in production, read the security limitations and the list of experimental features.",
   "notice_link": "See limitations",
-  "limitations_title": "1.1.1 limitations",
-  "limitations_intro": "Read this page before using 1.1.1 in production. It gathers the known security limitations, the experimental features and what has not been verified yet.",
+  "limitations_title": "1.1.2 limitations",
+  "limitations_intro": "Read this page before using 1.1.2 in production. It gathers the known security limitations, the experimental features and what has not been verified yet.",
   "limitations_security_title": "Known security limitations",
   "limitations_warning": "Since 1.0.1 the read condition applies to reads by record id, FETCH, linked record reads, JOIN and LIVE SELECT. Even so, PERMISSIONS is still not a complete isolation boundary: see the cases below.",
   "limitations_col_issue": "Limitation",
@@ -4983,7 +4993,7 @@
     "CANCEL SAGA does not undo a write on a record whose key is a typed value, a list or an object: it returns an error and the saga stays in COMPENSATING.",
     "BEGIN SAGA with an undefined name is accepted, with no participants.",
     "The published Spring Data package has no repositories, template or annotations.",
-    "In 1.0.5, writing new records on a single node became about 12% slower with 1 thread and 6% with 8 threads, compared with 0.10.1. That number was not measured again on 1.1.1.",
+    "In 1.0.5, writing new records on a single node became about 12% slower with 1 thread and 6% with 8 threads, compared with 0.10.1. That number was not measured again on 1.1.2.",
     "The shard and resilience gates did not run on the code of this release, and disaster recovery was never tested against a real S3 store.",
     "In a COLUMNAR index on a table with text ids, two rows may get the same key, and one erases the other's entry: aggregates answered by the index count one row less, and equality may miss it. Recreating the index does not help.",
     "A query that is running while a COLUMNAR index is redefined or dropped may finish with partial results. Found by reading the code, not reproduced.",
@@ -4994,8 +5004,8 @@
     "SELECT * FROM an edge table returns an empty list: read edges by traversal.",
     "A live query does not notify when a record stops matching the WHERE."
   ],
-  "limitations_full": "The full list and the upgrade steps are in the 1.1.1 release notes",
-  "spring_notice": "Warning: in 1.1.1 the published axonbase-spring-data package has no repositories, template or annotations. What this page describes does not work with the Maven Central package. For Java, use the SDK or the JDBC driver.",
+  "limitations_full": "The full list and the upgrade steps are in the 1.1.2 release notes",
+  "spring_notice": "Warning: in 1.1.2 the published axonbase-spring-data package has no repositories, template or annotations. What this page describes does not work with the Maven Central package. For Java, use the SDK or the JDBC driver.",
   "nav_enterprise": "AxonBase Enterprise",
   "nav_data_agent": "Data Agent",
   "nav_data_dashboards": "Dashboards and schedules",
@@ -5010,7 +5020,7 @@
           "type": "ul",
           "items": [
             "AxonBase Enterprise 0.13.0.",
-            "AxonBase 1.0.2 or newer on the cluster; use 1.1.1 in production.",
+            "AxonBase 1.0.2 or newer on the cluster; use 1.1.2 in production.",
             "Cluster agent 0.12.0 or newer, with a credential allowed to create service tokens.",
             "A configured model provider: OpenAI, Anthropic, OpenRouter or Ollama."
           ]
@@ -5447,7 +5457,7 @@
         {
           "type": "ul",
           "items": [
-            "AxonBase 1.0.2 or newer for every feature; use 1.1.1 in production.",
+            "AxonBase 1.0.2 or newer for every feature; use 1.1.2 in production.",
             "Docker Compose to run the console.",
             "First access is user root with password root, and changing it is mandatory. Change it before exposing the console to the network."
           ]
